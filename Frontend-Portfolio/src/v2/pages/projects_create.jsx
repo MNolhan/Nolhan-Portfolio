@@ -137,7 +137,7 @@ export default function CreateProject() {
 
               <div className="create-project__group">
                 <label htmlFor="thumbnail" className="create-project__label">Image de présentation (URL)</label>
-                <input type="url" id="thumbnail" name="thumbnail" className="create-project__input" placeholder="https://…" value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} />
+                <input type="text" id="thumbnail" name="thumbnail" className="create-project__input" placeholder="https://…" value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} />
               </div>
 
               <div className="create-project__row">
@@ -169,9 +169,9 @@ export default function CreateProject() {
                 <button type="button" className="create-project__add-button" onClick={addTechnology}>+ Ajouter</button>
               </div>
 
-              {message && <p className={`create-project__message create-project__message--${messageType}`}>{message}</p>}
-
             </section>
+
+            {message && <p className={`create-project__message create-project__message--${messageType}`}>{message}</p>}
 
             <div className="create-project__actions">
               <Bouton as="a" href="/" variant="secondary">
