@@ -3,8 +3,6 @@ import { useState } from 'react'
 import { useAuth } from '../../context/AuthContext.jsx'
 import PersonneIcon from '../Icon/personne-icon'
 
-const API_URL = import.meta.env.VITE_API_URL
-
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const closeMenu = () => setIsOpen(false)
