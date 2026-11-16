@@ -14,6 +14,7 @@ export default function Contact() {
   const [message, SetMessage] = useState('')
   const [responseMessage, setResponseMessage] = useState('')
   const [submit, ISSubmitting] = useState(false)
+  const [messageType, setMessageType] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -35,11 +36,15 @@ export default function Contact() {
         SetEmail('')
         SetMessage('')
         setResponseMessage('Message envoyé avec succès !')
+        setMessageType('success')
       } else {
         setResponseMessage("Erreur lors de l'envoi du message.")
+        setMessageType('error')
       }
     } catch (err) {
       console.error(err)
+      setResponseMessage("Erreur lors de l'envoi du message.")
+      setMessageType('error')
     } finally {
       ISSubmitting(false)
     }
@@ -162,7 +167,7 @@ export default function Contact() {
               </Bouton>
 
               {responseMessage && (
-                <p className="contact-form__response">{responseMessage}</p>
+                <p className={`contact-form__message contact-form__message--${messageType}`}>{responseMessage}</p>
               )}
             </form>
           </div>

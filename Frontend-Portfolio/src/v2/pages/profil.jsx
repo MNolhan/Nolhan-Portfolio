@@ -43,6 +43,7 @@ export default function Profil() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [messageType, setMessageType] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -66,16 +67,19 @@ export default function Profil() {
 
       if (udapte.ok) {
         setMessage('Profil mis à jour avec succès')
+        setMessageType('success')
         setFirstname('')
         setName('')
         setEmail('')
         fetchUser()
       } else {
         setMessage(data.message || 'Une erreur est survenue')
+        setMessageType('error')
       }
     } catch (err) {
       console.error(err)
       setMessage('Une erreur est survenue')
+      setMessageType('error')
     }
   }
 
@@ -147,7 +151,7 @@ export default function Profil() {
               <button type="submit" className="profil__submit">
                 Confirmer la modification
               </button>
-              {message && <p className="profil__message">{message}</p>}
+              {message && <p className={`profil__message profil__message--${messageType}`}>{message}</p>}
             </form>
           </div>
         </div>

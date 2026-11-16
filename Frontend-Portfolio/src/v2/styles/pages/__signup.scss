@@ -114,6 +114,23 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    font-weight: $fw-bold;
+
+    &--success {
+      color: $textColor;
+    }
+
+    &--error {
+      color: $textred-soft;
+    }
+  }
+
+  &__show-password {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: $space-xs;
+    margin-top: $space-xs;
   }
 
   &__switch {
