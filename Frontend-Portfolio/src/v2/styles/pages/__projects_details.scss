@@ -98,6 +98,22 @@ hr {
     &::backdrop {
       background-color: rgba($bg, 0.9);
     }
+
+    &-message {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: $space-xl 0 0 0;
+      font-weight: $fw-bold;
+
+      &--success {
+        color: $textColor;
+      }
+
+      &--error {
+        color: $textred-soft;
+      }
+    }
   }
 
   &__delete-confirmation {

@@ -9,7 +9,7 @@ const API_URL = import.meta.env.VITE_API_URL
 export default function CreateProject() {
   const [name, setName] = useState("")
   const [type, setType] = useState('Autres')
-  const [status, setStatus] = useState("")
+  const [status, setStatus] = useState("Terminé")
   const [description, setDescription] = useState("")
   const [thumbnail, setThumbnail] = useState("")
   const [githubUrl, setGithubUrl] = useState("")
@@ -44,9 +44,9 @@ export default function CreateProject() {
           name,
           type,
           description,
-          thumbnail: thumbnail,
+          thumbnail: thumbnail.trim() || undefined,
           github_url: githubUrl,
-          live_url: liveUrl,
+          live_url: liveUrl.trim() || undefined,
           status,
           technologies,
         }),
@@ -63,7 +63,7 @@ export default function CreateProject() {
         setThumbnail('')
         setGithubUrl('')
         setLiveUrl('')
-        setStatus('')
+        setStatus('Terminé')
         setTechnologies([])
         setTimeout(() => {
           navigate(`/projects/${data.id}`)
