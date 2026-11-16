@@ -216,7 +216,7 @@ export default function UpdateProject() {
             {message && <p className={`update-project__message update-project__message--${messageType}`}>{message}</p>}
 
             <div className="update-project__actions">
-              <Bouton as="a" href="/" variant="secondary">
+              <Bouton as="a" href={`/projects/${project?.id}`} variant="secondary">
                 Annuler
               </Bouton>
               <Bouton type="submit" variant="primary">
