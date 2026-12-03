@@ -46,7 +46,7 @@ router.post("/", rateLimiter(5, 900), blockIfAuthenticated, async (req, res) => 
                 
                 const payload = { userId: user.id, role : user.role }; 
 
-                const token = jwt.sign(payload, SecretKey, { expiresIn: '1h' });
+                const token = jwt.sign(payload, SecretKey, { expiresIn: '24h' });
                 
                 res.cookie('token', token, { 
                     httpOnly: true,
