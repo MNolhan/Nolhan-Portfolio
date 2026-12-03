@@ -113,10 +113,19 @@
   }
 
   &__message {
-    margin: $space-xl-plus 0 0 0;
     display: flex;
     justify-content: center;
     align-items: center;
+    margin: $space-xl-plus 0 0 0;
+    font-weight: $fw-bold;
+
+    &--success {
+      color: $textColor;
+    }
+
+    &--error {
+      color: $textred-soft;
+    }
   }
 }
 

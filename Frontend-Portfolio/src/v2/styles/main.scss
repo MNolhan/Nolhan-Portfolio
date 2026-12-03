@@ -22,12 +22,13 @@
 @use './layouts/__carrousel' as *;
 @use './layouts/__pagenotfound' as *;
 @use './components/__notification' as *;
-@use './layouts/__banniere' as *;
 @use './components/__card_project_component' as *;
 @use './pages/__projects_details' as *;
 @use './pages/__profil' as *;
 @use './layouts/__headerback' as *;
 @use './components/__card_contact' as *;
+@use './pages/__projects_create' as *;
+@use './pages/__projects_edit' as *;
 
 *,
 *::before,
@@ -47,6 +48,10 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+button {
+  font: inherit;
 }
 
 // -- Scrollbar --

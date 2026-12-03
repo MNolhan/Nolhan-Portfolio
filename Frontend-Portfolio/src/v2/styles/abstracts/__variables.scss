@@ -26,6 +26,7 @@ $black: #000;
 
 // -- Radius --
 
+$radius-xs: 6px;
 $radius-sm: 10px;
 $radius-md: 16px;
 $radius-lg: 20px;
@@ -101,8 +102,8 @@ $shadow-md: 0 10px 30px rgba($black, 0.35);
 
 // -- Layout --
 $nav-height: 90px;
-$gutter: 50px;
-$gutter-sm: 20px;
+$gutter: 3rem;
+$gutter-sm: 1.25rem;
 
 // -- Z-index --
 $z-base: 2;

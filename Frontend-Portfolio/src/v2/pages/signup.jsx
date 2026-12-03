@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
 import confetti from 'canvas-confetti'
+import Bouton from '../components/ui/bouton.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -13,6 +14,7 @@ export default function Signup() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState('')
+  const [messageType, setMessageType] = useState('')
   const [submit, ISSubmitting] = useState(false)
 
   const handleSubmit = async (e) => {
@@ -33,7 +35,8 @@ export default function Signup() {
       const data = await response.json()
 
       if (response.ok) {
-        setMessage(data.message || 'Inscription réussie !')
+        setMessage(data.message)
+        setMessageType('success')
         confetti({
           particleCount: 100,
           spread: 70,
@@ -52,11 +55,13 @@ export default function Signup() {
         return
       } else {
         setPassword('')
-        setMessage(data.message || 'Une erreur est survenue')
+        setMessage(data.message)
+        setMessageType('error')
       }
     } catch (error) {
       console.error('Error during registration:', error)
       setMessage('Impossible de contacter le serveur.')
+      setMessageType('error')
     } finally {
       ISSubmitting(false)
     }
@@ -144,7 +149,7 @@ export default function Signup() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
-                <div className="login__show-password">
+                <div className="signup__show-password">
                   <input
                     type="checkbox"
                     id="showPassword"
@@ -152,19 +157,21 @@ export default function Signup() {
                   />
                   <label
                     htmlFor="showPassword"
-                    className="login__label--password"
+                    className="signup__label--password"
                   >
                     Afficher le mot de passe
                   </label>
                 </div>
               </div>
 
-              <button type="submit" disabled={submit} className="signup__submit">
+              <Bouton type="submit" disabled={submit} variant="primary">
                 S'inscrire
-              </button>
+              </Bouton>
+
             </form>
 
-            {message && <p className="signup__message">{message}</p>}
+            {message && <p className={`signup__message signup__message--${messageType}`}>{message}</p>}
+            
             <p className="signup__switch">
               {' '}
               Déjà un compte ?{' '}

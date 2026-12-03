@@ -15,6 +15,7 @@
     padding: $space-lg 0;
     transition: $transition-base;
     margin: 0 0 0 $space-lg;
+    font-size: $fs-md;
 
     &:hover {
       color: $textred-soft;
@@ -27,6 +28,7 @@
   .header-back {
     &__nav {
       margin: 0;
+      font-size: $fs-sm;
     }
   }
 }

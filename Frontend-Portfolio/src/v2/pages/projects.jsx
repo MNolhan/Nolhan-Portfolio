@@ -1,15 +1,24 @@
 import { useEffect, useState } from 'react'
 import CardProject from '../components/ui/card_project'
+import PlusIcon from '../components/Icon/plus-icon'
+import { useAuth } from '../context/AuthContext.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
 export default function Projects() {
+  const [message, setMessage] = useState('')
+
+  // Test pour savoir si l'utilisateur est connecté
+
+  const { isAdmin } = useAuth()
+
   // Lire les Projets
 
   const [projects, setProjects] = useState([])
-  const [message, setMessage] = useState('')
 
   useEffect(() => {
+    setMessage('Chargement des projets...')
+
     const fetchProjects = async () => {
       try {
         const response = await fetch(`${API_URL}/projects`, {
@@ -19,12 +28,12 @@ export default function Projects() {
 
         if (response.ok) {
           setProjects(data)
+          setMessage('Aucun projet trouvé pour cette catégorie')
         } else {
           setMessage('Erreur lors du chargement des projets')
         }
       } catch (error) {
-        console.error(error)
-        setMessage('Impossible de contacter le serveur.')
+        setMessage('Impossible de contacter le serveur')
       }
     }
 
@@ -50,25 +59,30 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="projects__filter">
-          <button
-            className={filter === 'all' ? 'active' : ''}
-            onClick={() => handleFilterChange('all')}
-          >
-            Tous
-          </button>
-          <button
-            className={filter === 'Développement Web' ? 'active' : ''}
-            onClick={() => handleFilterChange('Développement Web')}
-          >
-            Web
-          </button>
-          <button
-            className={filter === 'Développement Application' ? 'active' : ''}
-            onClick={() => handleFilterChange('Développement Application')}
-          >
-            Mobile
-          </button>
+        <div className="projects__toolbar">
+          <div className="projects__filter">
+            <button
+              className={`projects__toolbar-button ${filter === 'all' ? 'active' : ''}`}
+              onClick={() => handleFilterChange('all')}
+            >
+              Tous
+            </button>
+            <button
+              className={`projects__toolbar-button ${filter === 'Développement Web' ? 'active' : ''}`}
+              onClick={() => handleFilterChange('Développement Web')}
+            >
+              Web
+            </button>
+            <button 
+              className={`projects__toolbar-button ${filter === 'Développement Application' ? 'active' : ''}`}
+              onClick={() => handleFilterChange('Développement Application')}
+            >
+              Mobile
+            </button>
+          </div>
+          {isAdmin && (
+            <a href="/projects/new" className="projects__toolbar-button projects__add"><PlusIcon /> Ajouter un projet</a>
+          )}
         </div>
 
         <div className="projects__cards">
@@ -88,7 +102,7 @@ export default function Projects() {
           {projects.filter(
             (project) => filter === 'all' || project.type === filter
           ).length === 0 && (
-            <p className="projects__message">Aucun projet disponible...</p>
+            <p className="projects__message">{message}</p>
           )}
         </div>
       </div>

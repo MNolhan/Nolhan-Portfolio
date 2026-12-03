@@ -72,13 +72,3 @@
     }
   }
 }
-
-@media (max-width: $mobileScreen) {
-  .card-contact {
-    padding: $space-md;
-
-    &__value {
-      overflow-wrap: anywhere;
-    }
-  }
-}

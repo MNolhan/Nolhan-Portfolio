@@ -114,6 +114,23 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    font-weight: $fw-bold;
+
+    &--success {
+      color: $textColor;
+    }
+
+    &--error {
+      color: $textred-soft;
+    }
+  }
+
+  &__show-password {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: $space-xs;
+    margin-top: $space-xs;
   }
 
   &__switch {
@@ -151,7 +168,10 @@ input[type='checkbox'] {
 
 @media (max-width: $mobileScreen) {
   .signup {
+    min-height: 0vh;
+
     &__content {
+      margin: $space-xs auto 0 auto;
       width: 100%;
     }
 
