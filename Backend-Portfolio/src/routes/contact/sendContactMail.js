@@ -20,8 +20,10 @@ router.post("/", rateLimiter(3, 3600), async (req, res) => {
         return res.status(400).json({ message: "Données de contact invalides" });
     }
 
+    const { nom, email, message } = data.data;
+
     try{
-        await sendContactMail({nom: data.nom, email: data.email, message: data.message});
+        await sendContactMail({nom, email, message});
 
         return res.status(200).json({message : "Message Envoyé"});
 
