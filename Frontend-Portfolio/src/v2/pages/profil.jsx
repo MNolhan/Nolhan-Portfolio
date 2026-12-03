@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
+import Bouton from '../components/ui/bouton.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -44,9 +45,11 @@ export default function Profil() {
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState('')
+  const [submit, ISSubmitting] = useState(false)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    ISSubmitting(true)
 
     try {
       const udapte = await fetch(`${API_URL}/users`, {
@@ -80,6 +83,8 @@ export default function Profil() {
       console.error(err)
       setMessage('Une erreur est survenue')
       setMessageType('error')
+    } finally {
+      ISSubmitting(false)
     }
   }
 
@@ -146,9 +151,11 @@ export default function Profil() {
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
-              <button type="submit" className="profil__submit">
+              
+              <Bouton type="submit" disabled={submit} variant="primary">
                 Confirmer la modification
-              </button>
+              </Bouton>
+
               {message && <p className={`profil__message profil__message--${messageType}`}>{message}</p>}
             </form>
           </div>

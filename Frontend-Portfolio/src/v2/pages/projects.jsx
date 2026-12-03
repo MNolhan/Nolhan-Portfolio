@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import CardProject from '../components/ui/card_project'
 import PlusIcon from '../components/Icon/plus-icon'
 import { useAuth } from '../context/AuthContext.jsx'
+import { Link } from 'react-router-dom'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -81,7 +82,7 @@ export default function Projects() {
             </button>
           </div>
           {isAdmin && (
-            <a href="/projects/new" className="projects__toolbar-button projects__add"><PlusIcon /> Ajouter un projet</a>
+            <Link to="/projects/new" className="projects__toolbar-button projects__add"><PlusIcon /> Ajouter un projet</Link>
           )}
         </div>
 

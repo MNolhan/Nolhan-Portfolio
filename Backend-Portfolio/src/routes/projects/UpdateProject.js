@@ -16,13 +16,13 @@ const projectSchema = z.object({
     description: z.string().min(1).max(5000).optional(),
     status: z.enum(["Terminé", "En cours", "Archivé"]).optional(),
     thumbnail: z.string().max(500).nullable().optional(),
-    github_url: z.string().url().max(500).nullable().optional(),
+    github_url: z.string().url().max(500).optional(),
     live_url: z.string().url().max(500).nullable().optional(),
     technologies: z.array(z.string().max(50)).max(20).optional(),
     featured: z.boolean().optional(),
 });
 
-router.put("/:id", auth, admin, async (req, res) => {
+router.patch("/:id", auth, admin, async (req, res) => {
 
     const idValidation = idSchema.safeParse({ id: Number(req.params.id) });
 

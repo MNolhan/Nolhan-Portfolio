@@ -2,6 +2,7 @@ import Bouton from '../ui/bouton'
 import { useState } from 'react'
 import { useAuth } from '../../context/AuthContext.jsx'
 import PersonneIcon from '../Icon/personne-icon'
+import { Link } from 'react-router-dom'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -26,10 +27,10 @@ export default function Header() {
   } else if (!isLogged) {
     userbutton = (
       <div className="nav__auth">
-        <Bouton variant="secondary" as="a" href="/login">
+        <Bouton variant="secondary" as={Link} to="/login">
           Login
         </Bouton>
-        <Bouton variant="primary" as="a" href="/signup">
+        <Bouton variant="primary" as={Link} to="/signup">
           Sign Up
         </Bouton>
       </div>
@@ -42,9 +43,9 @@ export default function Header() {
             <PersonneIcon /> Compte
           </Bouton>
           <div className="nav__dropdown">
-            <a href="/profil" className="nav__dropdown-link nav__dropdown-link--profil">
+            <Link to="/profil" className="nav__dropdown-link nav__dropdown-link--profil">
               Profil
-            </a>
+            </Link>
             <a
               onClick={() => {
                 handleLogout()

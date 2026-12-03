@@ -2,6 +2,7 @@ import Bouton from './bouton'
 import CardProjectComponent from './card_project_component'
 import StarsIcon from '../Icon/stars-icons'
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export default function CardProject({
   id,
@@ -54,13 +55,13 @@ export default function CardProject({
 
       <div className="card-project__buttons">
         {live_url ? (
-          <Bouton variant="primary" as="a" href={live_url}>
+          <Bouton variant="primary" as={Link} to={live_url}>
             Découvrez le projet
           </Bouton>
         ) : null}
 
         {github_url ? (
-          <Bouton variant="secondary" as="a" href={`/projects/${id}`}>
+          <Bouton variant="secondary" as={Link} to={`/projects/${id}`}>
             Détails
           </Bouton>
         ) : null}

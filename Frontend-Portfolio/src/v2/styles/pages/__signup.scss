@@ -69,6 +69,14 @@
     color: $textColor-dim;
     text-transform: uppercase;
     margin-bottom: $space-xs;
+
+    &--password {
+      font-family: $font-family;
+      font-size: $fs-sm;
+      font-weight: $fw-bold;
+      color: $textColor-dim;
+      text-transform: uppercase;
+    }
   }
 
   &__input {

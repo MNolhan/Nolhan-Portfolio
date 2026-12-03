@@ -59,7 +59,7 @@ export default function Signup() {
         setMessageType('error')
       }
     } catch (error) {
-      console.error('Error during registration:', error)
+      console.error('Erreur lors de l\'inscription:', error)
       setMessage('Impossible de contacter le serveur.')
       setMessageType('error')
     } finally {
