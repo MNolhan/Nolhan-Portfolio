@@ -2,7 +2,7 @@
 
 .profil {
   font-family: $font-family;
-  min-height: 90vh;
+  min-height: 95vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -94,22 +94,7 @@
   }
 
   &__submit {
-    padding: $space-md;
-    font-size: $fs-md;
-    font-family: $font-family;
-    background-color: $textred;
-    border: 1px solid $textred;
-    border-radius: $radius-lg;
-    color: $textColor;
-    font-weight: $fw-bold;
     margin-top: $space-md;
-    transition: $transition-base;
-
-    &:hover {
-      background-color: $textred-soft;
-      transform: scale(1.025);
-      cursor: pointer;
-    }
   }
 
   &__message {

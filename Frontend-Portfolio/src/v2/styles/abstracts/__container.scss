@@ -12,7 +12,7 @@
 
   @media (max-width: $DesktopScreen) {
     max-width: $LaptopScreen;
-    padding: $gutter $space-4xl;
+    padding: $space-2xl $space-4xl;
   }
 
   @media (max-width: $LaptopScreen) {
@@ -26,7 +26,7 @@
   }
 
   @media (max-width: $mobileScreen) {
-    padding: $space-xl $gutter-sm;
+    padding: $space-xl $space-lg;
   }
 }
 
@@ -37,7 +37,7 @@
   padding: $space-6xl $gutter $space-5xl $gutter;
 
   @media (max-width: $wideScreen) {
-    padding: $space-5xl $space-4xl;
+    padding: $space-3xl $space-4xl;
   }
 
   @media (max-width: $DesktopScreen) {
@@ -47,7 +47,7 @@
 
   @media (max-width: $LaptopScreen) {
     max-width: $tabletScreen;
-    padding: $space-2xl-plus $gutter;
+    padding: $space-2xl-plus $space-2xl;
   }
 
   @media (max-width: $tabletScreen) {
@@ -56,14 +56,14 @@
   }
 
   @media (max-width: $mobileScreen) {
-    padding: $space-2xl $gutter-sm;
+    padding: $space-2xl $space-lg;
   }
 
   &-2 {
     width: 100%;
     max-width: $DesktopScreen - 100px;
     margin: 0 auto;
-    padding: $space-md $gutter;
+    padding: $space-md $space-2xl;
 
     @media (max-width: $wideScreen) {
       padding: $space-xl 0px;
@@ -71,12 +71,12 @@
 
     @media (max-width: $DesktopScreen) {
       max-width: $LaptopScreen;
-      padding: $space-xl $gutter;
+      padding: $space-xl $space-2xl;
     }
 
     @media (max-width: $LaptopScreen) {
       max-width: $tabletScreen;
-      padding: $space-xl $gutter;
+      padding: $space-xl $space-2xl;
     }
 
     @media (max-width: $tabletScreen) {
@@ -85,24 +85,20 @@
     }
 
     @media (max-width: $mobileScreen) {
-      padding: $space-md $gutter-sm;
+      padding: $space-md $space-lg;
     }
   }
 }
 
 .navcontainer {
   width: 100%;
-  max-width: $DesktopScreen + 400px;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 0 $gutter;
+  padding: 0 $space-2xl;
 
   @media (max-width: $tabletScreen) {
     max-width: $mobileScreen;
     padding: 0 $space-lg;
-  }
-
-  @media (max-width: $mobileScreen) {
-    padding: 0 $gutter-sm;
   }
 }
 
@@ -110,15 +106,11 @@
   width: 100%;
   max-width: 1400px;
   margin: $space-2xl auto 0 auto;
-  padding: 0 $gutter;
+  padding: 0 $space-2xl;
 
   @media (max-width: $tabletScreen) {
     max-width: $mobileScreen;
     padding: 0 $space-lg;
-  }
-
-  @media (max-width: $mobileScreen) {
-    padding: 0 $gutter-sm;
   }
 }
 
@@ -126,25 +118,12 @@
 .detailsprojectcontainer,
 .admincontainer {
   width: 100%;
-  max-width: $DesktopScreen + 575px;
+  max-width: 1875px;
   margin: 0 auto;
-  padding: 0;
-
-  @media (max-width: $wideScreen) {
-    padding: 0 $gutter;
-  }
-
-  @media (max-width: $LaptopScreen) {
-    max-width: $tabletScreen;
-    padding: 0 $gutter;
-  }
+  padding: 0 $space-2xl;
 
   @media (max-width: $tabletScreen) {
     max-width: $mobileScreen;
     padding: 0 $space-lg;
-  }
-
-  @media (max-width: $mobileScreen) {
-    padding: 0 $gutter-sm;
   }
 }

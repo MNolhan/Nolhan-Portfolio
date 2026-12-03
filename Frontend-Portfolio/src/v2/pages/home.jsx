@@ -5,11 +5,11 @@ import Me from '../../assets/NolhanPortfolioPDP.webp'
 import CV from '../../assets/CV.pdf'
 
 export default function Home() {
-  const date = new Date().toLocaleTimeString()
+  const date = new Date().getHours()
 
   let message
 
-  if (date > '19:00' || date < '00:00') {
+  if (date >= 19) {
     message = 'Bonsoir'
   } else {
     message = 'Salut'

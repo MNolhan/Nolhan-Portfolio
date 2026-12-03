@@ -62,12 +62,12 @@ app.use('/reload', ReadReload);
 //Routes Contact
 app.use('/contact', SendContact)
 
-app.listen(process.env.PORT, () => {
-    console.log(`Server is running on port ${process.env.PORT}`);
-});
-
 try {
     await ensureRedisConnected();
 } catch (error) {
     console.error("Erreur lors de la connexion à Redis:", error);
 }
+
+app.listen(process.env.PORT, () => {
+    console.log(`Server is running on port ${process.env.PORT}`);
+});

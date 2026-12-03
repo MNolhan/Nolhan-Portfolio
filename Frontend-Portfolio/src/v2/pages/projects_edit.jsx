@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-
+import { Link } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
 import Bouton from '../components/ui/bouton'
 
@@ -88,7 +88,7 @@ export default function UpdateProject() {
 
     try {
       const response = await fetch(`${API_URL}/projects/${id}`, {
-        method: 'PUT',
+        method: 'PATCH',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -216,7 +216,7 @@ export default function UpdateProject() {
             {message && <p className={`update-project__message update-project__message--${messageType}`}>{message}</p>}
 
             <div className="update-project__actions">
-              <Bouton as="a" href={`/projects/${project?.id}`} variant="secondary">
+              <Bouton as={Link} to={`/projects/${project?.id}`} variant="secondary">
                 Annuler
               </Bouton>
               <Bouton type="submit" variant="primary">

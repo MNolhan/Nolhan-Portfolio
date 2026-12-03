@@ -11,39 +11,38 @@ const idSchema = z.object({
 });
 
 const projectSchema = z.object({
-    name: z.string().min(1).optional(),
+    name: z.string().min(1).max(255).optional(),
     type: z.enum(["Développement Web", "Développement Application", "Autres"]).optional(),
-    description: z.string().min(1).optional(),
+    description: z.string().min(1).max(5000).optional(),
     status: z.enum(["Terminé", "En cours", "Archivé"]).optional(),
-    thumbnail: z.string().nullable().optional(),
-    github_url: z.string().url().nullable().optional(),
-    live_url: z.string().url().nullable().optional(),
-    technologies: z.array(z.string()).optional(),
+    thumbnail: z.string().max(500).nullable().optional(),
+    github_url: z.string().url().max(500).optional(),
+    live_url: z.string().url().max(500).nullable().optional(),
+    technologies: z.array(z.string().max(50)).max(20).optional(),
     featured: z.boolean().optional(),
 });
 
-router.put("/:id", auth, admin, async (req, res) => {
-    let id;
-    let name, type, description, thumbnail, github_url, live_url, status, technologies, featured;
+router.patch("/:id", auth, admin, async (req, res) => {
 
-    try {
-        ({ id } = idSchema.parse({ id: Number(req.params.id) }));
-    } catch (error) {
-        console.error("ID de projet invalide :", error);
-        res.status(400);
-        res.json({ message: "ID de projet invalide" });
-        return;
+    const idValidation = idSchema.safeParse({ id: Number(req.params.id) });
+
+    if (!idValidation.success) {
+        console.error("ID de projet invalide :", idValidation.error);
+        return res.status(400).json({ message: "ID de projet invalide" });
     }
 
-    try {
-        ({ name, type, description, thumbnail, github_url, live_url, status, technologies, featured } = projectSchema.parse(req.body ?? {}));
-    } catch (error) {
-        res.status(400).json({
+    const data = projectSchema.safeParse(req.body);
+
+    if (!data.success) {
+        console.error("Données invalides :", data.error);
+        return res.status(400).json({
             message: "Données invalides",
-            errors: error.flatten().fieldErrors
+            errors: data.error.flatten().fieldErrors
         });
-        return;
     }
+
+    const id = idValidation.data.id;
+    const { name, type, description, status, live_url, thumbnail, github_url, technologies, featured } = data.data;
 
     try {
         const [rows] = await pool.query(
@@ -58,10 +57,10 @@ router.put("/:id", auth, admin, async (req, res) => {
             name,
             type,
             description,
+            status,
             thumbnail,
             github_url,
             live_url,
-            status,
             technologies,
             featured,
         };
@@ -77,9 +76,7 @@ router.put("/:id", auth, admin, async (req, res) => {
         }
 
         if (updates.length === 0) {
-            res.status(400);
-            res.json({ message: "Aucune donnée à mettre à jour" });
-            return;
+            return res.status(400).json({ message: "Aucune donnée à mettre à jour" });
         }
 
         values.push(id);
@@ -88,21 +85,15 @@ router.put("/:id", auth, admin, async (req, res) => {
             `UPDATE projects SET ${updates.join(", ")} WHERE id = ?`, values
         );
 
-        res.status(200)
-        res.json({ message: "Projet mis à jour avec succès" });
-        return;
+        return res.status(200).json({ message: "Projet mis à jour avec succès" });
 
     } catch (error) {
-
         if (error.code === 'ER_DUP_ENTRY') {
-            res.status(409);
-            res.json({ message: "Un projet avec ce nom existe déjà" });
-            return;
+            return res.status(409).json({ message: "Un projet avec ce nom existe déjà" });
         }
 
         console.error("Erreur lors de la mise à jour du projet :", error);
-        res.status(500);
-        res.json({ message: "Erreur Serveur lors de la mise à jour du projet" });
+        return res.status(500).json({ message: "Erreur Serveur lors de la mise à jour du projet" });
     }
 });
 

@@ -2,6 +2,7 @@ import HeaderBack from '../components/layouts/headerback'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Bouton from '../components/ui/bouton.jsx'
+import { Link } from 'react-router-dom'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -174,7 +175,7 @@ export default function CreateProject() {
             {message && <p className={`create-project__message create-project__message--${messageType}`}>{message}</p>}
 
             <div className="create-project__actions">
-              <Bouton as="a" href="/" variant="secondary">
+              <Bouton as={Link} to="/" variant="secondary">
                 Annuler
               </Bouton>
               <Bouton type="submit" variant="primary">

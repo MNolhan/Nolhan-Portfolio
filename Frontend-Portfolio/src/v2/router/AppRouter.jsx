@@ -47,6 +47,8 @@ export default function AppRouter() {
             </>
           }
         />
+
+        //! Login
         <Route
           path="/login"
           element={
@@ -56,6 +58,8 @@ export default function AppRouter() {
             </PublicOnlyRoute>
           }
         />
+
+        //! Signup
         <Route
           path="/signup"
           element={
@@ -65,9 +69,32 @@ export default function AppRouter() {
             </PublicOnlyRoute>
           }
         />
-        <Route path="/projects/:id" element={<ProjectDetails />} />
-        <Route path="/profil" element={<Profil />} />
+
+        //! Project Details
+        <Route 
+          path="/projects/:id" 
+          element={
+            <>
+              <ProjectDetails />
+              <Footer />
+            </>
+          } 
+        />
+
+        //! Profil
+        <Route 
+          path="/profil" 
+          element={
+            <>
+              <Profil />
+              <Footer />
+            </>
+          } />
+
+        //! PageNotFound
         <Route path="/*" element={<PagenotFound />} />
+
+        //! Create Project
         <Route 
           path="/projects/new"
           element={
@@ -77,6 +104,8 @@ export default function AppRouter() {
             </AdminOnlyRoute>
           }
         />
+
+        //! Update Project
         <Route 
           path="/projects/:id/edit"
           element={
@@ -86,6 +115,7 @@ export default function AppRouter() {
             </AdminOnlyRoute>
           }
         />
+
       </Routes>
     </BrowserRouter>
   )

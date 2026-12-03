@@ -7,10 +7,10 @@ import HeaderBack from '../components/layouts/headerback'
 import Bouton from '../components/ui/bouton'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import Footer from '../components/layouts/footer'
 import UpdateIcon from '../components/Icon/update-icon'
 import TrashIcon from '../components/Icon/trash-icon'
 import ArrowLeftIcon from '../components/Icon/arrowleft-icon'
+import { Link } from 'react-router-dom'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -137,7 +137,7 @@ export default function ProjectDetails() {
                 </p>
                 {isAdmin && (
                   <div className="project-details__admin">
-                    <a href={`/projects/${project.id}/edit`} className="project-details__admin-button project-details__update"><UpdateIcon /> Mettre à jour le projet</a>
+                    <Link to={`/projects/${project.id}/edit`} className="project-details__admin-button project-details__update"><UpdateIcon /> Mettre à jour le projet</Link>
                     <button command="show-modal" commandfor="delete-dialog" className="project-details__admin-button project-details__delete"><TrashIcon /> Supprimer le projet</button>
                   </div>
                 )}
@@ -259,7 +259,6 @@ export default function ProjectDetails() {
           <p className="project-details__message">{message}</p>
 
         </div>
-        <Footer />
       </div>
     </>
   )

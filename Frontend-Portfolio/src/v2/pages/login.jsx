@@ -51,6 +51,7 @@ export default function Login() {
       }
 
     } catch (error) {
+      console.error('Erreur lors de la connexion:', error)
       setMessage('Impossible de contacter le serveur.')
       setMessageType('error')
     } finally {

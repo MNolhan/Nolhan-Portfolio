@@ -72,7 +72,7 @@
 
   &__message {
     display: flex;
-    font-size: $fs-2xl;
+    font-size: $fs-md;
     color: $textColor-dim;
     font-family: $font-family;
     grid-column: 1 / -1;
@@ -110,7 +110,7 @@
     }
 
     &__message {
-      font-size: $fs-lg;
+      font-size: $fs-sm;
     }
   }
 }

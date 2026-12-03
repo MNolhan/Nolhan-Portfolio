@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 
 const API_URL = import.meta.env.VITE_API_URL
 
-export default function apropos() {
+export default function Apropos() {
   // -- Count Project
 
   const [count, setCount] = useState('')
@@ -15,7 +15,7 @@ export default function apropos() {
     })
       .then((res) => res.json())
       .then((data) => setCount(data.count))
-      .catch(() => setCount('ERROR'))
+      .catch(() => setCount('-'))
   }, [])
 
   if (count > 1) {
@@ -35,7 +35,7 @@ export default function apropos() {
     })
       .then((res) => res.json())
       .then((data) => setCountStack(data.count))
-      .catch(() => setCountStack('ERROR'))
+      .catch(() => setCountStack('-'))
   }, [])
 
   if (countStack > 1) {

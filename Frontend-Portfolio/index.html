@@ -8,26 +8,42 @@
       href="./src/assets/Logo NolhanDev.png"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>NolhanDev</title>
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
-      name="description"
-      content="Nolhan, développeur full-stack basé à Tours. Applications web React, Node.js et Laravel — du design à la mise en production."
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: https:;
+        connect-src 'self' %VITE_API_URL% https://api.nolhandev.fr https://api.github.com;
+        base-uri 'self';
+        form-action 'self';
+        object-src 'none';
+      "
     />
 
+    <title>NolhanDev</title>
+
+    <meta
+      name="description"
+      content="Nolhan, développeur full-stack basé à Tours. Applications web React, Node.js et Laravel, du design à la mise en production."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="NolhanDev — Développeur Full-Stack" />
+    <meta property="og:title" content="NolhanDev - Développeur Full-Stack" />
     <meta
       property="og:description"
-      content="Applications web React, Node.js, Laravel — basé à Tours."
+      content="Applications web React, Node.js, Laravel - basé à Tours."
     />
     <meta property="og:image" content="https://www.nolhandev.fr/preview.png" />
     <meta property="og:url" content="https://www.nolhandev.fr/" />
-
     <meta name="twitter:card" content="summary_large_image" />
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
+
 </html>

@@ -4,7 +4,7 @@ const rateLimiter = (limit, BanTime) => async (req, res, next) => {
 
     try {
         const ip = req.ip;
-        const key = `rate:${req.originalUrl}:${ip}`;
+        const key = `rate:${req.baseUrl}:${req.path}:${ip}`;
         const requests = await redisClient.incr(key);
 
         if (requests === 1) {
