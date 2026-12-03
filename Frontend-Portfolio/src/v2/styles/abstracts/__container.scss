@@ -92,7 +92,7 @@
 
 .navcontainer {
   width: 100%;
-  max-width: $DesktopScreen + 400px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 0 $space-2xl;
 
@@ -118,13 +118,9 @@
 .detailsprojectcontainer,
 .admincontainer {
   width: 100%;
-  max-width: $DesktopScreen + 575px;
+  max-width: 1875px;
   margin: 0 auto;
-  padding: 0;
-
-  @media (max-width: $wideScreen) {
-    padding: 0 $space-2xl;
-  }
+  padding: 0 $space-2xl;
 
   @media (max-width: $tabletScreen) {
     max-width: $mobileScreen;
