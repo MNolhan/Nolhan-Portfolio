@@ -11,14 +11,14 @@ const idSchema = z.object({
 });
 
 const projectSchema = z.object({
-    name: z.string().min(1).optional(),
+    name: z.string().min(1).max(255).optional(),
     type: z.enum(["Développement Web", "Développement Application", "Autres"]).optional(),
-    description: z.string().min(1).optional(),
+    description: z.string().min(1).max(5000).optional(),
     status: z.enum(["Terminé", "En cours", "Archivé"]).optional(),
-    thumbnail: z.string().nullable().optional(),
-    github_url: z.string().url().nullable().optional(),
-    live_url: z.string().url().nullable().optional(),
-    technologies: z.array(z.string()).optional(),
+    thumbnail: z.string().max(500).nullable().optional(),
+    github_url: z.string().url().max(500).nullable().optional(),
+    live_url: z.string().url().max(500).nullable().optional(),
+    technologies: z.array(z.string().max(50)).max(20).optional(),
     featured: z.boolean().optional(),
 });
 
