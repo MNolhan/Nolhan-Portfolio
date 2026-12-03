@@ -27,13 +27,13 @@ export default function AppRouter() {
   return (
     <BrowserRouter>
       <ScrollWatcher />
-      <Loader />
       <ReloadTracker />
       <Routes>
         <Route
           path="/"
           element={
             <>
+              <Loader />
               <Header />
               <Home />
               <Carroursel />
@@ -48,7 +48,6 @@ export default function AppRouter() {
           }
         />
 
-        //! Login
         <Route
           path="/login"
           element={
@@ -59,7 +58,6 @@ export default function AppRouter() {
           }
         />
 
-        //! Signup
         <Route
           path="/signup"
           element={
@@ -70,7 +68,6 @@ export default function AppRouter() {
           }
         />
 
-        //! Project Details
         <Route 
           path="/projects/:id" 
           element={
@@ -81,7 +78,6 @@ export default function AppRouter() {
           } 
         />
 
-        //! Profil
         <Route 
           path="/profil" 
           element={
@@ -91,10 +87,8 @@ export default function AppRouter() {
             </>
           } />
 
-        //! PageNotFound
         <Route path="/*" element={<PagenotFound />} />
 
-        //! Create Project
         <Route 
           path="/projects/new"
           element={
@@ -105,7 +99,6 @@ export default function AppRouter() {
           }
         />
 
-        //! Update Project
         <Route 
           path="/projects/:id/edit"
           element={

@@ -3,9 +3,9 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Bouton from '../components/ui/bouton.jsx'
 import { Link } from 'react-router-dom'
+import Loader from '../components/ui/loader.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
-
 
 export default function CreateProject() {
   const [name, setName] = useState("")
@@ -85,6 +85,7 @@ export default function CreateProject() {
 
   return (
     <>
+      <Loader />
       <title>NolhanDev - Ajouter un projet</title>
       <div className="authcontainer">
         <HeaderBack />

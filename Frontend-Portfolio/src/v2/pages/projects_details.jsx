@@ -11,6 +11,7 @@ import UpdateIcon from '../components/Icon/update-icon'
 import TrashIcon from '../components/Icon/trash-icon'
 import ArrowLeftIcon from '../components/Icon/arrowleft-icon'
 import { Link } from 'react-router-dom'
+import Loader from '../components/ui/loader.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -121,6 +122,7 @@ export default function ProjectDetails() {
 
   return (
     <>
+      <Loader />
       <title>NolhanDev - Projet</title>
       <div className="detailsprojectcontainer">
         <HeaderBack />

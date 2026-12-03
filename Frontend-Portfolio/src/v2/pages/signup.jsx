@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
 import confetti from 'canvas-confetti'
 import Bouton from '../components/ui/bouton.jsx'
+import Loader from '../components/ui/loader.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -69,6 +70,7 @@ export default function Signup() {
 
   return (
     <>
+      <Loader />
       <title>NolhanDev - Inscription</title>
       <div className="authcontainer">
         <div className="signup">
