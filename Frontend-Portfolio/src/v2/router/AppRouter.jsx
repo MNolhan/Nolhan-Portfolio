@@ -53,7 +53,6 @@ export default function AppRouter() {
           element={
             <PublicOnlyRoute>
               <Login />
-              <Footer />
             </PublicOnlyRoute>
           }
         />
@@ -63,7 +62,6 @@ export default function AppRouter() {
           element={
             <PublicOnlyRoute>
               <Signup />
-              <Footer />
             </PublicOnlyRoute>
           }
         />
@@ -83,7 +81,6 @@ export default function AppRouter() {
           element={
             <>
               <Profil />
-              <Footer />
             </>
           } />
 
