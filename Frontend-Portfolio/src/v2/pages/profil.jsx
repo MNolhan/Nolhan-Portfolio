@@ -88,9 +88,7 @@ export default function Profil() {
       <title>NolhanDev - Profil</title>
       <div className="authcontainer">
         <div className="profil">
-          <div className="profil__header">
-            <HeaderBack />
-          </div>
+          <HeaderBack />
 
           <div className="profil__content">
             <h2 className="profil__logo">

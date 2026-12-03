@@ -1,6 +1,9 @@
 @use '../abstracts/_variables' as *;
 
 .card-apropos {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 100%;
   height: 200px;
   background-color: $bg-soft;
@@ -17,9 +20,10 @@
     color: $textColor;
     font-family: $font-family;
     font-weight: $fw-bold;
-    margin-bottom: $space-xs;
+    margin: $space-xs 0;
 
     &--red {
+      margin-bottom: 0;
       font-size: $fs-sm;
     }
   }
@@ -30,6 +34,7 @@
     font-family: $font-family;
     font-weight: $fw-regular;
     line-height: $lh-relaxed;
+    margin: $space-xs 0;
 
     &--red {
       font-size: $fs-4xl;
@@ -57,22 +62,18 @@
 
 @media (max-width: $wideScreen) {
   .card-apropos {
-    height: 200px;
-    padding: $space-md $space-lg;
+    height: 190px;
 
     &__title {
       font-size: $fs-3xl;
-
       &--red {
-        font-size: $fs-xs;
+        font-size: $fs-md;
       }
     }
 
     &__description {
-      font-size: $fs-xs;
-
       &--red {
-        font-size: $fs-2xl;
+        font-size: $fs-3xl;
       }
     }
   }
@@ -81,21 +82,17 @@
 @media (max-width: $LaptopScreen) {
   .card-apropos {
     height: 150px;
-    padding: $space-md $space-lg;
 
     &__title {
       font-size: $fs-2xl;
-
       &--red {
-        font-size: $fs-xs;
+        font-size: $fs-md;
       }
     }
 
     &__description {
-      font-size: $fs-xs;
-
       &--red {
-        font-size: $fs-xl;
+        font-size: $fs-2xl;
       }
     }
   }
@@ -104,21 +101,18 @@
 @media (max-width: $tabletScreen) {
   .card-apropos {
     height: 130px;
-    padding: $space-md $space-lg;
 
     &__title {
       font-size: $fs-xl;
-
       &--red {
-        font-size: $fs-xs;
+        font-size: $fs-sm;
       }
     }
 
     &__description {
       font-size: $fs-sm;
-
       &--red {
-        font-size: $fs-md;
+        font-size: $fs-xl;
       }
     }
   }

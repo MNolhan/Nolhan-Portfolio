@@ -14,8 +14,8 @@
     gap: $space-xs;
     border: $border;
     border-radius: $radius-pill;
-    padding: $space-sm $space-md $space-sm $space-md;
-    font-size: $fs-sm;
+    padding: $space-sm $space-md;
+    font-size: $fs-xs;
     font-family: $font-family;
     color: $textColor-dim;
     margin: 0 0 $space-xl 0;
@@ -31,7 +31,7 @@
   }
 
   &__title {
-    margin: 0;
+    margin: $space-xl 0 $space-lg 0;
     font-size: $fs-hero;
     font-family: $font-family;
     color: $textColor;
@@ -44,7 +44,7 @@
   }
 
   &__subtitle {
-    margin: $space-xl 0 0 0;
+    margin: 0;
     font-size: $fs-3xl;
     font-family: $font-family;
     color: $textColor-dim;
@@ -60,7 +60,7 @@
   }
 
   &__description {
-    max-width: 550px;
+    width: 90%;
     font-size: $fs-lg;
     font-family: $font-family;
     line-height: $lh-relaxed;
@@ -75,9 +75,10 @@
   }
 
   &__contact {
+    margin: 0 auto;
     color: $textColor-dim;
     font-family: $font-family;
-    font-size: $fs-sm;
+    font-size: $fs-xs;
   }
 
   &__right {
@@ -137,7 +138,7 @@
     border-radius: $radius-pill;
     font-size: $fs-sm;
     font-weight: $fw-semibold;
-    background: rgba(20, 20, 24, 0.85);
+    background: rgba($bg-soft, 0.85);
     border: $border;
     backdrop-filter: blur(8px);
     color: $textColor;
@@ -226,10 +227,6 @@
   .home {
     gap: $space-xl;
 
-    &__badge {
-      font-size: $fs-xs;
-    }
-
     &__title {
       font-size: $fs-6xl;
     }
@@ -245,24 +242,11 @@
     &__actions {
       gap: $space-sm;
     }
-
-    &__contact {
-      font-size: $fs-xs;
-    }
-
-    &__right {
-      width: min(300px, 80%);
-      aspect-ratio: 1 / 1.12;
-    }
   }
 }
 
 @media (max-width: $LaptopScreen) {
   .home {
-    &__badge {
-      font-size: $fs-xs;
-    }
-
     &__title {
       font-size: $fs-5xl;
     }
@@ -278,15 +262,6 @@
     &__actions {
       gap: $space-xs;
     }
-
-    &__contact {
-      font-size: $fs-xs;
-    }
-
-    &__right {
-      width: min(300px, 80%);
-      aspect-ratio: 1 / 1.12;
-    }
   }
 }
 
@@ -300,18 +275,15 @@
     }
 
     &__badge {
-      margin: 0 auto $space-lg auto;
+      margin: 0 auto;
     }
 
     &__title {
       font-size: $fs-4xl;
     }
 
-    &__subtitle {
-      font-size: $fs-xl;
-    }
-
     &__description {
+      width: 100%;
       font-size: $fs-sm;
       text-align: justify;
     }
@@ -321,13 +293,24 @@
       gap: $space-xs;
     }
 
-    &__right {
-      width: min(300px, 80%);
-      aspect-ratio: 1 / 1.12;
+    &__scroll {
+      margin: $space-4xl 0 0 0;
+    }
+  }
+}
+
+@media (max-width: $mobileScreen) {
+  .home {
+    &__right{
+      display: none;
+    }
+
+    &__contact {
+      display: none;
     }
 
     &__scroll {
-      margin: $space-4xl 0 0 0;
+      margin: $space-md 0 0 0;
     }
   }
 }

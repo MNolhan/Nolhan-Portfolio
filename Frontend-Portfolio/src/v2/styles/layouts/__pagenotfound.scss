@@ -36,3 +36,51 @@
     color: $textColor-dim;
   }
 }
+
+@media (max-width: $wideScreen){
+  .page-not-found {
+    &__logo {
+      font-size: $fs-3xl;
+    }
+
+    &__title {
+      font-size: $fs-5xl;
+    }
+
+    &__message {
+      font-size: $fs-xl;
+    }
+  }
+}
+
+@media (max-width: $LaptopScreen){
+  .page-not-found {
+    &__logo {
+      font-size: $fs-2xl;
+    }
+
+    &__title {
+      font-size: $fs-4xl;
+    }
+
+    &__message {
+      font-size: $fs-lg;
+    }
+  }
+}
+
+@media (max-width: $tabletScreen){
+  .page-not-found {
+    &__logo {
+      font-size: $fs-xl;
+    }
+
+    &__title {
+      font-size: $fs-3xl;
+    }
+
+    &__message {
+      font-size: $fs-md;
+    }
+  }
+}

@@ -11,7 +11,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: $space-md;
   }
 
   &__stars {
@@ -37,6 +36,7 @@
     color: $textColor-dim;
     font-family: $font-family;
     line-height: $lh-base;
+    margin-top: 0;
   }
 
   &__buttons {
@@ -48,11 +48,7 @@
   &:hover {
     border-color: $textred-soft;
     box-shadow: 0 4px 20px rgba($textred-soft, 0.5);
-    background: linear-gradient(
-      180deg,
-      rgba($textred-soft, 0.12) 0%,
-      $bg-soft 100%
-    );
+    background: linear-gradient(180deg,rgba($textred-soft, 0.12) 0%,$bg-soft 100%);
   }
 }
 
@@ -75,10 +71,6 @@
     &__title {
       font-size: $fs-lg;
     }
-
-    &__description {
-      font-size: $fs-sm;
-    }
   }
 }
 
@@ -88,10 +80,6 @@
 
     &__title {
       font-size: $fs-md;
-    }
-
-    &__description {
-      font-size: $fs-sm;
     }
   }
 }

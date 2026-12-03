@@ -5,7 +5,7 @@
   color: $textColor;
   max-width: 55rem;
   margin: 0 auto;
-  padding: $space-2xl 0 $space-2xl 0;
+  padding: $space-xl 0 $space-xl 0;
   display: flex;
   flex-direction: column;
   gap: $space-xl;
@@ -276,36 +276,44 @@ select:open::picker-icon {
   rotate: 180deg;
 }
 
-@media (max-width: $tabletScreen) {
+@media (max-width: $wideScreen) {
   .update-project {
-    &__title {
-      font-size: $fs-5xl;
-    }
+    gap: $space-lg;
 
-    &__section {
-      padding: $space-lg;
+    &__title {
+      font-size: $fs-6xl;
     }
   }
 }
 
-@media (max-width: $mobileScreen) {
+@media (max-width: $LaptopScreen) {
+  .update-project {
+    gap: $space-md;
+
+    &__title {
+      font-size: $fs-5xl;
+    }
+
+    &__subtitle {
+      font-size: $fs-sm;
+    }
+
+    &__section {
+      &-title {
+        font-size: $fs-lg;
+      }
+    }
+  }
+}
+
+@media (max-width: $tabletScreen) {
   .update-project {
     &__title {
       font-size: $fs-3xl;
     }
 
-    &__label {
-      font-size: $fs-xs;
-    }
-
-    &__input {
-      font-size: $fs-sm;
-    }
-
-    &__cancel,
-    &__submit {
-      flex: 1 1 100%;
-      text-align: center;
+    &__section {
+      padding: $space-lg;
     }
   }
 }

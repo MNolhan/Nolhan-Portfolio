@@ -169,7 +169,10 @@ input[type='checkbox'] {
 
 @media (max-width: $mobileScreen) {
   .login {
+    min-height: 0vh;
+
     &__content {
+      margin-top: $space-xs;
       width: 100%;
     }
 

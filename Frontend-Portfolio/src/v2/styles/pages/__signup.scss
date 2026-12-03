@@ -168,7 +168,10 @@ input[type='checkbox'] {
 
 @media (max-width: $mobileScreen) {
   .signup {
+    min-height: 0vh;
+
     &__content {
+      margin: $space-xs auto 0 auto;
       width: 100%;
     }
 

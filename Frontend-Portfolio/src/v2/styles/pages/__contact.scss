@@ -15,7 +15,7 @@
     color: $textColor;
     font-family: $font-family;
     font-weight: $fw-extrabold;
-    margin: $space-xs 0 $space-xl-plus 0;
+    margin: 0 0 $space-xl-plus 0;
 
     &-accent {
       color: $textred-soft;
@@ -77,7 +77,7 @@
   }
 
   &__info {
-    max-width: 90%;
+    max-width: 80%;
     margin: 0;
     font-size: $fs-md;
     font-family: $font-family;
@@ -92,7 +92,6 @@
   }
 
   &__location {
-    max-width: 90%;
     margin: 0;
     font-size: $fs-md;
     font-family: $font-family;
@@ -125,8 +124,7 @@
     margin: 0;
     color: $textColor-dim;
     margin-bottom: $space-md;
-    max-width: 90%;
-    font-size: $fs-sm;
+    font-size: $fs-md;
   }
 
   &__row {
@@ -166,7 +164,7 @@
 
   &__response {
     align-self: center;
-    font-size: $fs-sm;
+    font-size: $fs-md;
     color: $textColor-dim;
     margin-top: $space-md;
     margin-bottom: $space-sm;
@@ -237,7 +235,7 @@
 @media (max-width: $wideScreen) {
   .contact {
     &__title {
-      font-size: $fs-5xl;
+      font-size: $fs-6xl;
       margin-bottom: $space-lg;
     }
   }
@@ -246,7 +244,7 @@
 @media (max-width: $LaptopScreen) {
   .contact {
     &__title {
-      font-size: $fs-4xl;
+      font-size: $fs-5xl;
       margin-bottom: $space-md;
     }
 
@@ -256,6 +254,7 @@
   }
 
   .contact-card {
+    &__header,
     &__info,
     &__location {
       font-size: $fs-sm;
@@ -265,6 +264,18 @@
   .contact-form {
     &__title {
       font-size: $fs-xl;
+    }
+
+    &__subtitle{
+      font-size: $fs-sm;
+    }
+
+    &__input {
+      font-size: $fs-sm;
+
+      &--textarea {
+        font-size: $fs-sm;
+      }
     }
   }
 }
