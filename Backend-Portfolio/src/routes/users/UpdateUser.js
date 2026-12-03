@@ -14,41 +14,35 @@ const UpdateSchema = z.object({
 
 router.patch("/", auth, rateLimiter(3, 3600), async (req, res) => {
 
-    let firstname, name, email;
+    const data = UpdateSchema.safeParse(req.body);
 
-    try {
-        ({ firstname, name, email } = UpdateSchema.parse(req.body));
-    } catch (error) {
-        console.error("Données de mise à jour invalides :", error);
-        res.status(400);
-        res.json({ message: "Données de mise à jour invalides" });
+    if (!data.success) {
+        console.error("Données de mise à jour invalides :", data.error);
+        return res.status(400).json({ message: "Données de mise à jour invalides" });
     }
 
     try {
         const userId = req.user.userId;
-
         const fieldsToUpdate = [];
         const values = [];
 
-        if (firstname){
+        if (data.firstname){
             fieldsToUpdate.push("firstname = ?");
-            values.push(firstname);
+            values.push(data.firstname);
         }
 
-        if (name){
+        if (data.name){
             fieldsToUpdate.push("name = ?");
-            values.push(name);
+            values.push(data.name);
         }
 
-        if (email){
+        if (data.email){
             fieldsToUpdate.push("email = ?");
-            values.push(email);
+            values.push(data.email);
         }
 
         if (fieldsToUpdate.length === 0) {
-            res.status(400)
-            res.json({ message: "Aucun champ à mettre à jour" });
-            return;
+            return res.status(400).json({ message: "Aucun champ à mettre à jour" });
         }
 
         values.push(userId);
@@ -58,20 +52,16 @@ router.patch("/", auth, rateLimiter(3, 3600), async (req, res) => {
             values
         );
         
-        res.status(200);
-        res.json({ message: "Informations de l'utilisateur mises à jour avec succès" });
+        return res.status(200).json({ message: "Informations de l'utilisateur mises à jour avec succès" });
 
     } catch (err) {
         if (err.code === 'ER_DUP_ENTRY') {
             console.error("Erreur lors de la mise à jour des informations de l'utilisateur :", err);
-            res.status(409);
-            res.json({ message: "L'email est déjà utilisé" });
-            return;
+            return res.status(409).json({ message: "L'email est déjà utilisé" });
         }
 
         console.error("Erreur lors de la mise à jour des informations de l'utilisateur :", err);
-        res.status(500);
-        res.json({ message: "Erreur lors de la mise à jour des informations de l'utilisateur" });
+        return res.status(500).json({ message: "Erreur lors de la mise à jour des informations de l'utilisateur" });
     }
 });
 

@@ -16,14 +16,11 @@ const LoginSchema = z.object({
 
 router.post("/", rateLimiter(5, 900), blockIfAuthenticated, async (req, res) => {
 
-    let email, password;
-
-    try {
-        ({ email, password } = LoginSchema.parse(req.body));
-    } catch (error) {
-        console.error("Données de connexion invalides :", error);
-        res.status(400);
-        res.json({ message: "Données de connexion invalides" });
+    const data = LoginSchema.safeParse(req.body);
+    
+    if (!data.success) {
+        console.error("Données de connexion invalides :", data.error);
+        return res.status(400).json({ message: "Données de connexion invalides" });
     }
 
     try {
@@ -33,43 +30,31 @@ router.post("/", rateLimiter(5, 900), blockIfAuthenticated, async (req, res) => 
         );
 
         if (rows.length === 0) { 
-            res.status(401);
-            res.json({ message : "Email ou mot de passe incorrect" });
-            return;
+            return res.status(401).json({ message : "Email ou mot de passe incorrect" });
+        } 
 
-        } else { 
+        const user = rows[0]; 
+        const decryptpassword = await bcrypt.compare(password, user.password);
 
-            const user = rows[0]; 
-            const decryptpassword = await bcrypt.compare(password, user.password);
-
-            if (decryptpassword){
+        if (decryptpassword){
+            const payload = { userId: user.id, role : user.role }; 
+            const token = jwt.sign(payload, SecretKey, { expiresIn: '24h' });
                 
-                const payload = { userId: user.id, role : user.role }; 
+            res.cookie('token', token, { 
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                maxAge: 3600000 
+            }); 
 
-                const token = jwt.sign(payload, SecretKey, { expiresIn: '24h' });
-                
-                res.cookie('token', token, { 
-                    httpOnly: true,
-                    secure: process.env.NODE_ENV === 'production',
-                    maxAge: 3600000 
-                }); 
+            return res.status(200).json({ message: "Connexion réussie" });
 
-                res.status(200);
-                res.json({ message: "Connexion réussie" });
-
-                return;
-
-            } else {
-                res.status(401);
-                res.json({ message: "Email ou mot de passe incorrect" });
-                return;
-            }
+        } else {
+            return res.status(401).json({ message: "Email ou mot de passe incorrect" });
         }
 
     } catch (error) {
         console.error("Erreur lors de la connexion de l'utilisateur :", error);
-        res.status(500);
-        res.json({ message: "Erreur Serveur lors de la connexion de l'utilisateur" });
+        return res.status(500).json({ message: "Erreur Serveur lors de la connexion de l'utilisateur" });
     }
 });
 

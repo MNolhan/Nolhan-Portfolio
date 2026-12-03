@@ -19,15 +19,14 @@ const projectSchema = z.object({
 });
 
 router.post("/", auth, admin, async (req, res) => {
-    let name, type, description, status, live_url, thumbnail, github_url, technologies, featured;
 
-    try {
-        ({ name, type, description, status, live_url, thumbnail, github_url, technologies, featured } = projectSchema.parse(req.body));
-    } catch (error) {
-        res.status(400)
-        res.json({ 
-            message: "Données invalides", 
-            errors: error.flatten().fieldErrors 
+    const data = projectSchema.safeParse(req.body);
+
+    if (!data.success) {
+        console.error("Données invalides :", data.error);
+        return res.status(400).json({
+            message: "Données invalides",
+            errors: data.error.flatten().fieldErrors
         });
     }
 
@@ -36,15 +35,15 @@ router.post("/", auth, admin, async (req, res) => {
             `INSERT INTO projects (name, type, description, status, live_url, thumbnail, github_url, technologies, featured)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
-                name,
-                type,
-                description,
-                status,
-                live_url ?? null,
-                thumbnail ?? null,
-                github_url,
-                technologies,
-                featured,
+                data.name,
+                data.type,
+                data.description,
+                data.status,
+                data.live_url ?? null,
+                data.thumbnail ?? null,
+                data.github_url,
+                data.technologies,
+                data.featured,
             ]
         );
 
@@ -55,8 +54,7 @@ router.post("/", auth, admin, async (req, res) => {
 
     } catch (error) {
         console.error("Erreur lors de la création du projet :", error);
-        res.status(500);
-        res.json({ message : "Erreur Serveur lors de la création du projet" });
+        return res.status(500).json({ message : "Erreur Serveur lors de la création du projet" });
     }
 });
 

@@ -23,31 +23,27 @@ const projectSchema = z.object({
 });
 
 router.put("/:id", auth, admin, async (req, res) => {
-    let id;
-    let name, type, description, thumbnail, github_url, live_url, status, technologies, featured;
 
-    try {
-        ({ id } = idSchema.parse({ id: Number(req.params.id) }));
-    } catch (error) {
-        console.error("ID de projet invalide :", error);
-        res.status(400);
-        res.json({ message: "ID de projet invalide" });
-        return;
+    const idValidation = idSchema.safeParse({ id: Number(req.params.id) });
+
+    if (!idValidation.success) {
+        console.error("ID de projet invalide :", idValidation.error);
+        return res.status(400).json({ message: "ID de projet invalide" });
     }
 
-    try {
-        ({ name, type, description, thumbnail, github_url, live_url, status, technologies, featured } = projectSchema.parse(req.body ?? {}));
-    } catch (error) {
-        res.status(400).json({
+    const data = projectSchema.safeParse(req.body);
+
+    if (!data.success) {
+        console.error("Données invalides :", data.error);
+        return res.status(400).json({
             message: "Données invalides",
-            errors: error.flatten().fieldErrors
+            errors: data.error.flatten().fieldErrors
         });
-        return;
     }
 
     try {
         const [rows] = await pool.query(
-            `SELECT * FROM projects WHERE id = ?`, [id]
+            `SELECT * FROM projects WHERE id = ?`, [idValidation.id]
         );
 
         if (rows.length === 0) {
@@ -55,15 +51,15 @@ router.put("/:id", auth, admin, async (req, res) => {
         }
 
         const fields = {
-            name,
-            type,
-            description,
-            thumbnail,
-            github_url,
-            live_url,
-            status,
-            technologies,
-            featured,
+            name: data.name,
+            type: data.type,
+            description: data.description,
+            thumbnail: data.thumbnail,
+            github_url: data.github_url,
+            live_url: data.live_url,
+            status: data.status,
+            technologies: data.technologies,
+            featured: data.featured,
         };
 
         const updates = [];
@@ -77,32 +73,24 @@ router.put("/:id", auth, admin, async (req, res) => {
         }
 
         if (updates.length === 0) {
-            res.status(400);
-            res.json({ message: "Aucune donnée à mettre à jour" });
-            return;
+            return res.status(400).json({ message: "Aucune donnée à mettre à jour" });
         }
 
-        values.push(id);
+        values.push(idValidation.id);
 
         await pool.execute(
             `UPDATE projects SET ${updates.join(", ")} WHERE id = ?`, values
         );
 
-        res.status(200)
-        res.json({ message: "Projet mis à jour avec succès" });
-        return;
+        return res.status(200).json({ message: "Projet mis à jour avec succès" });
 
     } catch (error) {
-
         if (error.code === 'ER_DUP_ENTRY') {
-            res.status(409);
-            res.json({ message: "Un projet avec ce nom existe déjà" });
-            return;
+            return res.status(409).json({ message: "Un projet avec ce nom existe déjà" });
         }
 
         console.error("Erreur lors de la mise à jour du projet :", error);
-        res.status(500);
-        res.json({ message: "Erreur Serveur lors de la mise à jour du projet" });
+        return res.status(500).json({ message: "Erreur Serveur lors de la mise à jour du projet" });
     }
 });
 
