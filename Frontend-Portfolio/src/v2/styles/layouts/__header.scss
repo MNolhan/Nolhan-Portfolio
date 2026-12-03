@@ -13,7 +13,7 @@
   &__menu {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-sm $gutter;
+    gap: $space-2xl;
     justify-content: center;
 
     &-auth {
@@ -186,11 +186,7 @@
 @media (max-width: $DesktopScreen) {
   .nav {
     &__menu {
-      gap: $space-sm $gutter-sm;
-    }
-
-    &__link {
-      font-size: $fs-xs;
+      gap: $space-lg;
     }
   }
 }
@@ -205,7 +201,6 @@
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      gap: $space-xl;
       background-color: $bg;
       z-index: $z-dropdown;
 
@@ -235,10 +230,6 @@
           transform: translate(-50%, 0);
         }
       }
-    }
-
-    &__link {
-      font-size: $fs-md;
     }
 
     &__auth {
@@ -280,10 +271,6 @@
           width: 100%;
         }
       }
-    }
-
-    &__link {
-      font-size: $fs-md;
     }
 
     &__auth {

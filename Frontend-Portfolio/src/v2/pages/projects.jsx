@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 const API_URL = import.meta.env.VITE_API_URL
 
 export default function Projects() {
+  const [message, setMessage] = useState('')
 
   // Test pour savoir si l'utilisateur est connecté
 
@@ -16,6 +17,8 @@ export default function Projects() {
   const [projects, setProjects] = useState([])
 
   useEffect(() => {
+    setMessage('Chargement des projets...')
+
     const fetchProjects = async () => {
       try {
         const response = await fetch(`${API_URL}/projects`, {
@@ -25,12 +28,12 @@ export default function Projects() {
 
         if (response.ok) {
           setProjects(data)
+          setMessage('Aucun projet trouvé pour cette catégorie')
         } else {
-          console.error('Erreur lors du chargement des projets')
+          setMessage('Erreur lors du chargement des projets')
         }
       } catch (error) {
-        console.error(error)
-        console.error('Impossible de contacter le serveur.')
+        setMessage('Impossible de contacter le serveur')
       }
     }
 
@@ -99,7 +102,7 @@ export default function Projects() {
           {projects.filter(
             (project) => filter === 'all' || project.type === filter
           ).length === 0 && (
-            <p className="projects__message">Aucun projet disponible...</p>
+            <p className="projects__message">{message}</p>
           )}
         </div>
       </div>

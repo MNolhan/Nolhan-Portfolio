@@ -15,7 +15,7 @@
     color: $textColor;
     font-family: $font-family;
     font-weight: $fw-extrabold;
-    margin: $space-xs 0 $space-xl-plus 0;
+    margin: 0 0 $space-xl-plus 0;
 
     &-accent {
       color: $textred-soft;
@@ -40,11 +40,11 @@
   }
 
   &__right {
-    margin-top: $space-xl;
     display: grid;
+    align-content: center;
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: min-content;
-    gap: $space-xl;
+    gap: $space-md;
     justify-items: center;
   }
 
@@ -56,7 +56,7 @@
 @media (max-width: $wideScreen) {
   .apropos {
     &__title {
-      font-size: $fs-5xl;
+      font-size: $fs-6xl;
       margin-bottom: $space-lg;
     }
 
@@ -66,12 +66,11 @@
 
     &__description {
       font-size: $fs-md;
+      max-width: 90%;
     }
 
     &__right {
-      margin-top: $space-sm;
       grid-template-columns: 1fr 1fr;
-      gap: $space-md;
     }
   }
 }
@@ -79,33 +78,13 @@
 @media (max-width: $LaptopScreen) {
   .apropos {
     &__title {
-      font-size: $fs-4xl;
+      font-size: $fs-5xl;
       margin-bottom: $space-md;
     }
 
     &__content {
       grid-template-columns: 1fr;
       gap: $space-xl;
-    }
-
-    &__right {
-      margin-top: 0;
-      grid-template-columns: 1fr 1fr;
-      gap: $space-md;
-    }
-  }
-}
-
-@media (max-width: $tabletScreen) {
-  .apropos {
-    &__title {
-      font-size: $fs-3xl;
-      margin-bottom: $space-md;
-    }
-
-    &__content {
-      grid-template-columns: 1fr;
-      gap: $space-md;
     }
 
     &__left {
@@ -115,11 +94,27 @@
 
     &__description {
       font-size: $fs-sm;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (max-width: $tabletScreen) {
+  .apropos {
+    &__title {
+      font-size: $fs-3xl;
+    }
+
+    &__content {
+      gap: $space-md;
+    }
+
+    &__description {
+      font-size: $fs-sm;
     }
 
     &__right {
       grid-template-columns: 1fr;
-      gap: $space-md;
     }
   }
 }

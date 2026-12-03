@@ -10,17 +10,19 @@ const projectSchema = z.object({
     name: z.string().min(1),
     type: z.enum(["Développement Web", "Développement Application", "Autres"]).default("Autres"),
     description: z.string().min(1),
-    thumbnail: z.string().url().optional(),
-    github_url: z.string().url().optional(),
+    status: z.enum(["Terminé", "En cours", "Archivé"]).default("Terminé"),
+    live_url: z.string().url().optional(),
+    thumbnail: z.string().optional(),
+    github_url: z.string().url(),
     technologies: z.array(z.string()).optional(),
     featured: z.boolean().default(false),
 });
 
 router.post("/", auth, admin, async (req, res) => {
-    let name, type, description, thumbnail, github_url, technologies, featured;
+    let name, type, description, status, live_url, thumbnail, github_url, technologies, featured;
 
     try {
-        ({ name, type, description, thumbnail, github_url, technologies, featured } = projectSchema.parse(req.body));
+        ({ name, type, description, status, live_url, thumbnail, github_url, technologies, featured } = projectSchema.parse(req.body));
     } catch (error) {
         res.status(400)
         res.json({ 
@@ -31,13 +33,15 @@ router.post("/", auth, admin, async (req, res) => {
 
     try {
         const [result] = await pool.execute(
-            `INSERT INTO projects (name, type, description, thumbnail, github_url, technologies, featured)
-             VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            `INSERT INTO projects (name, type, description, status, live_url, thumbnail, github_url, technologies, featured)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 name,
                 type,
                 description,
-                thumbnail,
+                status,
+                live_url ?? null,
+                thumbnail ?? null,
                 github_url,
                 technologies,
                 featured,

@@ -14,6 +14,7 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState('')
+  const [messageType, setMessageType] = useState('')
   const [submit, ISSubmitting] = useState(false)
 
   const handleSubmit = async (e) => {
@@ -33,7 +34,8 @@ export default function Login() {
       const data = await response.json()
 
       if (response.ok) {
-        setMessage(data.message || 'Connexion réussie !')
+        setMessage(data.message)
+        setMessageType('success')
         setEmail('')
         setPassword('')
         setTimeout(async() => {
@@ -44,11 +46,13 @@ export default function Login() {
 
       } else {
         setPassword('')
-        setMessage(data.message || 'Une erreur est survenue')
+        setMessage(data.message)
+        setMessageType('error')
       }
 
     } catch (error) {
       setMessage('Impossible de contacter le serveur.')
+      setMessageType('error')
     } finally {
       ISSubmitting(false)
     }
@@ -124,7 +128,7 @@ export default function Login() {
 
             </form>
 
-            {message && <p className="login__message">{message}</p>}
+            {message && <p className={`login__message login__message--${messageType}`}>{message}</p>}
             <p className="login__switch">
               {' '}
               Pas encore de compte ?{' '}

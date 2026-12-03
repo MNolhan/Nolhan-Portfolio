@@ -33,7 +33,7 @@ export default function Stack() {
               <span className="stack__category-accent">01</span>
               Front-End
             </h2>
-            <hr></hr>
+            <hr className="stack__separator"></hr>
             <div className="stack__list">
               {Stack.filter(
                 (s) => s.category.toLowerCase() === 'front-end'
@@ -47,7 +47,7 @@ export default function Stack() {
               <span className="stack__category-accent">02</span>
               Back-End
             </h2>
-            <hr></hr>
+            <hr className="stack__separator"></hr>
             <div className="stack__list">
               {Stack.filter((s) => s.category.toLowerCase() === 'back-end').map(
                 (s) => (
@@ -61,7 +61,7 @@ export default function Stack() {
               <span className="stack__category-accent">03</span>
               Outils & Design
             </h2>
-            <hr></hr>
+            <hr className="stack__separator"></hr>
             <div className="stack__list">
               {Stack.filter(
                 (s) => s.category.toLowerCase() === 'outils & design'

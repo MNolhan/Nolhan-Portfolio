@@ -19,11 +19,10 @@ export default function ProjectDetails() {
   const [project, setProject] = useState(null)
   const [readme, setReadme] = useState(null)
   const [message, setMessage] = useState('')
+  const [messageType, setMessageType] = useState('')
 
   const navigate = useNavigate()
   const dialogRef = useRef(null)
-  const contentRef = useRef(null)
-  const confirmRef = useRef(null)
 
   // Test pour savoir si l'utilisateur est admin
   
@@ -69,8 +68,8 @@ export default function ProjectDetails() {
         })
 
         if (response.ok) {
-            contentRef.current.style.display = "none";
-            confirmRef.current.style.display = "flex";
+            setMessage("Le projet a été supprimé avec succès.")
+            setMessageType("success")
             setTimeout(() => {
               dialogRef.current.close()
               navigate("/")
@@ -80,9 +79,13 @@ export default function ProjectDetails() {
 
         const data = await response.json()
         console.log(data.message)
+        setMessage("Le projet n'a pas pu être supprimé.")
+        setMessageType("error")
 
     } catch (error) {
         console.log(error.message)
+        setMessage("Une erreur est survenue lors de la suppression du projet.")
+        setMessageType("error")
     } 
   }
 
@@ -141,8 +144,7 @@ export default function ProjectDetails() {
               </div>
 
               <dialog ref={dialogRef} className="project-details__dialog" id="delete-dialog">
-                <div ref={contentRef}>
-                  <div className="project-details__dialog-icon"> <TrashIcon /> </div>
+                  <div className="project-details__dialog-icon"><TrashIcon /></div>
                   <h1 className="project-details__dialog-title">Supprimer le <span className="project-details__dialog-title--accent">projet</span> ?</h1>
                   <p className="project-details__dialog-text">"{project.name}" sera définitivement supprimé supprimé du site. Cette action est irréversible.</p>
                   <div className="project-details__dialog-actions">
@@ -153,11 +155,11 @@ export default function ProjectDetails() {
                       <TrashIcon /> Supprimer définitivement
                     </Bouton>
                   </div>
-                </div>
-                <div ref={confirmRef} className="project-details__delete-confirmation">
-                  <div className="project-details__dialog-icon"> <TrashIcon /> </div>
-                  <p className="project-details__dialog-text">Le projet a été supprimé avec succès.</p>
-                </div>
+                  {message && (
+                    <p className={`project-details__dialog-message project-details__dialog-message--${messageType}`}>
+                      {message}
+                    </p>
+                  )}
               </dialog>
 
               <h1 className="project-details__title">
