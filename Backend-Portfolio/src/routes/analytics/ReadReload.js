@@ -1,10 +1,9 @@
 import express from "express";
 import pool from '../../infra/db.js';
-import rateLimiter from "../../middlewares/RateLimiting.js"
 
 const router = express.Router();
 
-router.get("/",rateLimiter(10, 60), async (req , res) => {
+router.get("/", async (req , res) => {
 
     try {
         const [rows] = await pool.execute(
