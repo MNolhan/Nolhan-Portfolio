@@ -37,17 +37,17 @@ export default function Carroursel() {
       <div className="carrousel__group">
 
         <div className="carrousel__card image">Nombre de refresh : {reload}</div>
-        <div className="carrousel__card">Portfolio en ligne depuis {nbjour} {message}</div>
+        <div className="carrousel__card">en ligne depuis {nbjour} {message}</div>
         <div className="carrousel__card">Nolhan Code depuis 2023</div>
-        <div className="carrousel__card">Du besoin métier au déploiement</div>
+        <div className="carrousel__card">De l'idée à la production</div>
         
       </div>
       <div aria-hidden className="carrousel__group">
 
         <div className="carrousel__card image">Nombre de refresh : {reload}</div>
-        <div className="carrousel__card">Portfolio en ligne depuis {nbjour} {message}</div>
+        <div className="carrousel__card">en ligne depuis {nbjour} {message}</div>
         <div className="carrousel__card">Nolhan Code depuis 2023</div>
-        <div className="carrousel__card">Du besoin métier au déploiement</div>
+        <div className="carrousel__card">De l'idée à la production</div>
         
       </div>
     </div>
