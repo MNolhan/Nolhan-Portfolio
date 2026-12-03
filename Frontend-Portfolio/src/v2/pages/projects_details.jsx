@@ -7,7 +7,6 @@ import HeaderBack from '../components/layouts/headerback'
 import Bouton from '../components/ui/bouton'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import Footer from '../components/layouts/footer'
 import UpdateIcon from '../components/Icon/update-icon'
 import TrashIcon from '../components/Icon/trash-icon'
 import ArrowLeftIcon from '../components/Icon/arrowleft-icon'
@@ -259,7 +258,6 @@ export default function ProjectDetails() {
           <p className="project-details__message">{message}</p>
 
         </div>
-        <Footer />
       </div>
     </>
   )
