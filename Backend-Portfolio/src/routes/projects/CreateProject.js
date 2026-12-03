@@ -7,14 +7,14 @@ import admin from '../../middlewares/admin.js';
 const router = express.Router();
 
 const projectSchema = z.object({
-    name: z.string().min(1),
+    name: z.string().min(1).max(255),
     type: z.enum(["Développement Web", "Développement Application", "Autres"]).default("Autres"),
-    description: z.string().min(1),
+    description: z.string().min(1).max(5000),
     status: z.enum(["Terminé", "En cours", "Archivé"]).default("Terminé"),
-    live_url: z.string().url().optional(),
-    thumbnail: z.string().optional(),
-    github_url: z.string().url(),
-    technologies: z.array(z.string()).optional(),
+    live_url: z.string().url().optional().max(500),
+    thumbnail: z.string().optional().max(500),
+    github_url: z.string().url().max(500),
+    technologies: z.array(z.string().max(50)).max(20).optional(),
     featured: z.boolean().default(false),
 });
 

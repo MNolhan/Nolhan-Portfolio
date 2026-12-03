@@ -8,10 +8,10 @@ import rateLimiter from "../../middlewares/RateLimiting.js";
 const router = express.Router();
 
 const CreateUserSchema = z.object({
-    name : z.string().min(1),
-    firstname : z.string().min(1),
-    email : z.string().email(),
-    password : z.string().min(6),
+    name : z.string().min(1).max(100),
+    firstname : z.string().min(1).max(100),
+    email : z.string().email().max(255),
+    password : z.string().min(6).max(72),
 });
 
 router.post("/", rateLimiter(3, 3600), blockIfAuthenticated, async (req, res) => {

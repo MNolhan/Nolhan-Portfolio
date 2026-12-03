@@ -10,8 +10,8 @@ const SecretKey = process.env.JWTKEY;
 const router = express.Router();
 
 const LoginSchema = z.object({
-    email: z.string().email(),
-    password: z.string().min(6),
+    email: z.string().email().max(255),
+    password: z.string().min(6).max(72),
 });
 
 router.post("/", rateLimiter(5, 900), blockIfAuthenticated, async (req, res) => {

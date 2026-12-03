@@ -6,9 +6,9 @@ import rateLimiter from "../../middlewares/RateLimiting.js";
 const router = express.Router();
 
 const contactSchema = z.object({
-    nom: z.string().min(1),
-    email: z.string().email(),
-    message: z.string().min(1),
+    nom: z.string().min(1).max(50),
+    email: z.string().email().max(255),
+    message: z.string().min(1).max(250),
 });
 
 router.post("/", rateLimiter(3, 3600), async (req, res) => {

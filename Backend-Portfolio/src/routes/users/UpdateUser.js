@@ -7,9 +7,9 @@ import rateLimiter from "../../middlewares/RateLimiting.js"
 const router = express.Router();
 
 const UpdateSchema = z.object({
-    firstname: z.string().trim().optional(),
-    name: z.string().trim().optional(),
-    email: z.string().trim().email().optional().or(z.literal(""))
+    firstname: z.string().trim().optional().max(100),
+    name: z.string().trim().optional().max(100),
+    email: z.string().trim().email().optional().max(255).or(z.literal(""))
 });
 
 router.patch("/", auth, rateLimiter(3, 3600), async (req, res) => {
