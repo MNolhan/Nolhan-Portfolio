@@ -42,7 +42,7 @@ export default function Header() {
             <PersonneIcon /> Compte
           </Bouton>
           <div className="nav__dropdown">
-            <a href="/profil" className="nav__dropdown-link">
+            <a href="/profil" className="nav__dropdown-link nav__dropdown-link--profil">
               Profil
             </a>
             <a
