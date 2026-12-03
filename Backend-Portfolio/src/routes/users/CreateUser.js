@@ -8,23 +8,22 @@ import rateLimiter from "../../middlewares/RateLimiting.js";
 const router = express.Router();
 
 const CreateUserSchema = z.object({
-    name : z.string().min(1),
-    firstname : z.string().min(1),
-    email : z.string().email(),
-    password : z.string().min(6),
+    name : z.string().min(1).max(100),
+    firstname : z.string().min(1).max(100),
+    email : z.string().email().max(255),
+    password : z.string().min(6).max(72),
 });
 
 router.post("/", rateLimiter(3, 3600), blockIfAuthenticated, async (req, res) => {
 
-    let name, firstname, email, password;
+    const data = CreateUserSchema.safeParse(req.body);
 
-    try {
-        ({ name, firstname, email, password} = CreateUserSchema.parse(req.body));
-    } catch (error) {
-        console.error("Données utilisateur invalides :", error);
-        res.status(400);
-        res.json({ message: "Données invalides" });
+    if (!data.success) {
+        console.error("Données de création d'utilisateur invalides :", data.error);
+        return res.status(400).json({ message: "Données de création d'utilisateur invalides" });
     }
+
+    const {name, firstname, email, password} = data.data;
 
     try {
         const hashpassword = await bcrypt.hash(password, 10);
@@ -34,22 +33,16 @@ router.post("/", rateLimiter(3, 3600), blockIfAuthenticated, async (req, res) =>
             [name, firstname, email, hashpassword]
         );
 
-        res.status(201);
-        res.json({ message: "L'utilisateur a été créé avec succès", id: result.insertId });
+        return res.status(201).json({ message: "L'utilisateur a été créé avec succès", id: result.insertId });
 
     } catch (error) {
-
         if (error.code === 'ER_DUP_ENTRY') {
             console.error("Erreur lors de la création de l'utilisateur :", error);
-            res.status(409);
-            res.json({ message: "L'email est déjà utilisé" });
-            return;
+            return res.status(409).json({ message: "L'email est déjà utilisé" });
         }
 
         console.error("Erreur lors de la création de l'utilisateur :", error);
-        res.status(500)
-        res.json({ message: "Erreur Serveur lors de la création de l'utilisateur" });
-
+        return res.status(500).json({ message: "Erreur Serveur lors de la création de l'utilisateur" });
     }
 });
 

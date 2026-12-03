@@ -4,18 +4,16 @@ const SecretKey = process.env.JWTKEY;
 
 export default function blockIfAuthenticated(req, res, next) {
 
-    const authHeader = req.headers.authorization;
+    const token = req.cookies.token;
 
-    if (!authHeader) {
+    if (!token) {
         return next();
     }
 
-    const token = authHeader.slice(7);
-
-    jwt.verify(token, SecretKey, (err, user) => {
+    jwt.verify(token, SecretKey, (err) => {
         if (err) {
             return next();
         }
-        res.status(403).json({ message: "Vous êtes déjà authentifié" });
+        return res.status(403).json({ message: "Vous êtes déjà authentifié" });
     });
 }

@@ -6,33 +6,30 @@ import rateLimiter from "../../middlewares/RateLimiting.js";
 const router = express.Router();
 
 const contactSchema = z.object({
-    nom: z.string().min(1),
-    email: z.string().email(),
-    message: z.string().min(1),
+    nom: z.string().min(1).max(50),
+    email: z.string().email().max(255),
+    message: z.string().min(1).max(250),
 });
 
 router.post("/", rateLimiter(3, 3600), async (req, res) => {
     
-    let nom, email, message;
+    const data = contactSchema.safeParse(req.body);
 
-    try {
-        ({ nom, email, message} = contactSchema.parse(req.body));
-    } catch (err) {
-        console.error("Données invalides :", err);
-        res.status(400);
-        res.json({ message: "Données invalides" });
+    if (!data.success) {
+        console.error("Données de contact invalides :", data.error);
+        return res.status(400).json({ message: "Données de contact invalides" });
     }
+
+    const { nom, email, message } = data.data;
 
     try{
         await sendContactMail({nom, email, message});
 
-        res.status(200);
-        res.json({message : "Message Envoyé"});
+        return res.status(200).json({message : "Message Envoyé"});
 
     } catch (err) {
         console.log(err)
-        res.status(500);
-        res.json({message : "Erreur lors de l'envoi du message"});
+        return res.status(500).json({message : "Erreur lors de l'envoi du message"});
     }
 });
 
