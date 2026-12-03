@@ -23,6 +23,8 @@ router.post("/", rateLimiter(5, 900), blockIfAuthenticated, async (req, res) => 
         return res.status(400).json({ message: "Données de connexion invalides" });
     }
 
+    const { email, password } = data.data;
+
     try {
         const [rows] = await pool.query( 
             "SELECT id, name, firstname, email, password, role FROM users WHERE email = ?", 
@@ -43,7 +45,8 @@ router.post("/", rateLimiter(5, 900), blockIfAuthenticated, async (req, res) => 
             res.cookie('token', token, { 
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                maxAge: 3600000 
+                sameSite: 'lax',
+                maxAge: 50400000
             }); 
 
             return res.status(200).json({ message: "Connexion réussie" });

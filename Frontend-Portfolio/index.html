@@ -17,7 +17,7 @@
         style-src 'self' https://fonts.googleapis.com;
         font-src 'self' https://fonts.gstatic.com;
         img-src 'self' data: https:;
-        connect-src 'self' https://api.nolhandev.fr https://api.github.com;
+        connect-src 'self' %VITE_API_URL% https://api.nolhandev.fr https://api.github.com;
         base-uri 'self';
         form-action 'self';
         object-src 'none';

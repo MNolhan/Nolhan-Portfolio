@@ -34,10 +34,12 @@ router.get("/:id", async (req , res) => {
         console.error("ID de projet invalide :", idValidation.error);
         return res.status(400).json({ message: "ID de projet invalide" });
     }
+
+    const id = idValidation.data.id;
     
     try {
         const [rows] = await pool.execute(
-            `Select * from projects where id = ?`, [idValidation.id]
+            `Select * from projects where id = ?`, [id]
         );
 
         if (rows.length === 0) {

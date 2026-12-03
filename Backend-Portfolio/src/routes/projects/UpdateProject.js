@@ -41,9 +41,12 @@ router.put("/:id", auth, admin, async (req, res) => {
         });
     }
 
+    const id = idValidation.data.id;
+    const { name, type, description, status, live_url, thumbnail, github_url, technologies, featured } = data.data;
+
     try {
         const [rows] = await pool.query(
-            `SELECT * FROM projects WHERE id = ?`, [idValidation.id]
+            `SELECT * FROM projects WHERE id = ?`, [id]
         );
 
         if (rows.length === 0) {
@@ -51,15 +54,15 @@ router.put("/:id", auth, admin, async (req, res) => {
         }
 
         const fields = {
-            name: data.name,
-            type: data.type,
-            description: data.description,
-            thumbnail: data.thumbnail,
-            github_url: data.github_url,
-            live_url: data.live_url,
-            status: data.status,
-            technologies: data.technologies,
-            featured: data.featured,
+            name,
+            type,
+            description,
+            status,
+            thumbnail,
+            github_url,
+            live_url,
+            technologies,
+            featured,
         };
 
         const updates = [];
@@ -76,7 +79,7 @@ router.put("/:id", auth, admin, async (req, res) => {
             return res.status(400).json({ message: "Aucune donnée à mettre à jour" });
         }
 
-        values.push(idValidation.id);
+        values.push(id);
 
         await pool.execute(
             `UPDATE projects SET ${updates.join(", ")} WHERE id = ?`, values

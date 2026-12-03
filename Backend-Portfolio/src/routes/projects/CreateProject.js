@@ -30,20 +30,22 @@ router.post("/", auth, admin, async (req, res) => {
         });
     }
 
+    const { name, type, description, status, live_url, thumbnail, github_url, technologies, featured } = data.data;
+
     try {
         const [result] = await pool.execute(
             `INSERT INTO projects (name, type, description, status, live_url, thumbnail, github_url, technologies, featured)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
-                data.name,
-                data.type,
-                data.description,
-                data.status,
-                data.live_url ?? null,
-                data.thumbnail ?? null,
-                data.github_url,
-                data.technologies,
-                data.featured,
+                name,
+                type,
+                description,
+                status,
+                live_url ?? null,
+                thumbnail ?? null,
+                github_url,
+                technologies,
+                featured,
             ]
         );
 

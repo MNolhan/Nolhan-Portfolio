@@ -23,12 +23,14 @@ router.post("/", rateLimiter(3, 3600), blockIfAuthenticated, async (req, res) =>
         return res.status(400).json({ message: "Données de création d'utilisateur invalides" });
     }
 
+    const {name, firstname, email, password} = data.data;
+
     try {
-        const hashpassword = await bcrypt.hash(data.password, 10);
+        const hashpassword = await bcrypt.hash(password, 10);
 
         const [result] = await pool.query(
             "INSERT INTO users (name, firstname, email, password) VALUES (?, ?, ?, ?)",
-            [data.name, data.firstname, data.email, hashpassword]
+            [name, firstname, email, hashpassword]
         );
 
         return res.status(201).json({ message: "L'utilisateur a été créé avec succès", id: result.insertId });

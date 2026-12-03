@@ -21,24 +21,26 @@ router.patch("/", auth, rateLimiter(3, 3600), async (req, res) => {
         return res.status(400).json({ message: "Données de mise à jour invalides" });
     }
 
+    const { firstname, name, email } = data.data;
+
     try {
         const userId = req.user.userId;
         const fieldsToUpdate = [];
         const values = [];
 
-        if (data.firstname){
+        if (firstname){
             fieldsToUpdate.push("firstname = ?");
-            values.push(data.firstname);
+            values.push(firstname);
         }
 
-        if (data.name){
+        if (name){
             fieldsToUpdate.push("name = ?");
-            values.push(data.name);
+            values.push(name);
         }
 
-        if (data.email){
+        if (email){
             fieldsToUpdate.push("email = ?");
-            values.push(data.email);
+            values.push(email);
         }
 
         if (fieldsToUpdate.length === 0) {
