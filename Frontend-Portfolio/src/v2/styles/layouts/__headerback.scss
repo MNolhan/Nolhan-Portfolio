@@ -3,6 +3,8 @@
 .header-back {
   display: flex;
   font-family: $font-family;
+  padding: $space-xl $space-2xl;
+  justify-content: space-between;
 
   &__nav {
     display: flex;
@@ -12,14 +14,25 @@
     width: 100%;
     text-decoration: none;
     color: $textColor-dim;
-    padding: $space-lg 0;
     transition: $transition-base;
-    margin: 0 0 0 $space-lg;
     font-size: $fs-md;
 
     &:hover {
       color: $textred-soft;
       cursor: pointer;
+    }
+  }
+
+  &__logo {
+    text-decoration: none;
+    color: $textColor;
+    font-family: $font-family;
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    z-index: $z-header;
+
+    &-accent {
+      color: $textred;
     }
   }
 }

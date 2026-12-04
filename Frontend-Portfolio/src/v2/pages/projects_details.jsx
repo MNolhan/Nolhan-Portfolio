@@ -147,7 +147,7 @@ export default function ProjectDetails() {
               <dialog ref={dialogRef} className="project-details__dialog" id="delete-dialog">
                   <div className="project-details__dialog-icon"><TrashIcon /></div>
                   <h1 className="project-details__dialog-title">Supprimer le <span className="project-details__dialog-title--accent">projet</span> ?</h1>
-                  <p className="project-details__dialog-text">"{project.name}" sera définitivement supprimé supprimé du site. Cette action est irréversible.</p>
+                  <p className="project-details__dialog-text">"{project.name}" sera définitivement supprimé du site. Cette action est irréversible.</p>
                   <div className="project-details__dialog-actions">
                     <Bouton variant="secondary" commandfor="delete-dialog" command="close">
                       <ArrowLeftIcon /> Annuler
