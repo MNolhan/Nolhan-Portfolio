@@ -62,6 +62,10 @@ router.post("/", auth, admin, async (req, res) => {
         });
 
     } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ message: "Un projet avec ce nom existe déjà" });
+        }
+
         console.error("Erreur lors de la création du projet :", error);
         return res.status(500).json({ message : "Erreur Serveur lors de la création du projet" });
     }
