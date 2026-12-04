@@ -67,8 +67,8 @@ export default function UpdateProject() {
     }
   }
 
-  const removeTech = (tech) => {
-    setTechnologies(technologies.filter((t) => t !== tech))
+  const removeTech = (index) => {
+    setTechnologies(technologies.filter((_,i) => i !== index))
   }
 
   // -- Modification du Projet
