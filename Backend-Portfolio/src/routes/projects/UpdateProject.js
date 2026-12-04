@@ -53,6 +53,11 @@ router.patch("/:id", auth, admin, async (req, res) => {
             return res.status(404).json({ message: "Projet introuvable" });
         }
 
+        let techValue;
+        if (technologies) {
+            techValue = JSON.stringify(technologies);
+        }
+
         const fields = {
             name,
             type,
@@ -61,7 +66,7 @@ router.patch("/:id", auth, admin, async (req, res) => {
             thumbnail,
             github_url,
             live_url,
-            technologies,
+            technologies: techValue,
             featured,
         };
 
@@ -71,7 +76,7 @@ router.patch("/:id", auth, admin, async (req, res) => {
         for (const [column, value] of Object.entries(fields)) {
             if (value !== undefined) {
                 updates.push(`${column} = ?`);
-                values.push(Array.isArray(value) ? JSON.stringify(value) : value);
+                values.push(value);
             }
         }
 

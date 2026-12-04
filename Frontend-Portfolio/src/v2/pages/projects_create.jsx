@@ -3,9 +3,9 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Bouton from '../components/ui/bouton.jsx'
 import { Link } from 'react-router-dom'
+import Loader from '../components/ui/loader.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
-
 
 export default function CreateProject() {
   const [name, setName] = useState("")
@@ -15,22 +15,22 @@ export default function CreateProject() {
   const [thumbnail, setThumbnail] = useState("")
   const [githubUrl, setGithubUrl] = useState("")
   const [liveUrl, setLiveUrl] = useState("")
-  const [newTechnology, setNewTechnology] = useState("")
+  const [techInput, setTechInput] = useState("")
   const [technologies, setTechnologies] = useState([])
   const [message, setMessage] = useState("")
   const [messageType, setMessageType] = useState("") 
 
   const navigate = useNavigate()
 
-  const addTechnology = () => {
-    if (newTechnology.trim() !== "") {
-      setTechnologies([...technologies, newTechnology.trim()])
-      setNewTechnology("")
+  const addTech = () => {
+    if (techInput.trim() && !technologies.includes(techInput.trim())) {
+      setTechnologies([...technologies, techInput.trim()])
+      setTechInput('')
     }
   }
 
-  const removeTechnology = (tech) => {
-    setTechnologies(technologies.filter((t) => t !== tech))
+  const removeTech = (index) => {
+    setTechnologies(technologies.filter((_,i) => i !== index))
   }
 
   const handleSubmit = async (e) => {
@@ -85,6 +85,7 @@ export default function CreateProject() {
 
   return (
     <>
+      <Loader />
       <title>NolhanDev - Ajouter un projet</title>
       <div className="authcontainer">
         <HeaderBack />
@@ -160,14 +161,14 @@ export default function CreateProject() {
                 {technologies.map((tech, index) => (
                   <span key={index} className="create-project__tech">
                     {tech}
-                    <button type="button" className="create-project__tech-remove" aria-label={`Retirer ${tech}`} onClick={() => removeTechnology(index)}>X</button>
+                    <button type="button" className="create-project__tech-remove" aria-label="Retirer" onClick={() => removeTech(index)}>X</button>
                   </span>
                 ))}
               </div>
 
               <div className="create-project__add">
-                <input type="text" id="techno" className="create-project__input" placeholder="Ajouter une technologie (ex. : Docker)" aria-label="Ajouter une technologie" value={newTechnology} onChange={(e) => setNewTechnology(e.target.value)} />
-                <button type="button" className="create-project__add-button" onClick={addTechnology}>+ Ajouter</button>
+                <input type="text" id="techno" className="create-project__input" placeholder="Ajouter une technologie (ex. : Docker)" aria-label="Ajouter une technologie" value={techInput} onChange={(e) => setTechInput(e.target.value)} />
+                <button type="button" className="create-project__add-button" onClick={addTech}>+ Ajouter</button>
               </div>
 
             </section>

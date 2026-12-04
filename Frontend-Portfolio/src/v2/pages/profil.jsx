@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
 import Bouton from '../components/ui/bouton.jsx'
+import Loader from '../components/ui/loader.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -90,6 +91,7 @@ export default function Profil() {
 
   return (
     <>
+      <Loader />
       <title>NolhanDev - Profil</title>
       <div className="authcontainer">
         <div className="profil">

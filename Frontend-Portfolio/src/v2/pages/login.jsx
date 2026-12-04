@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
 import { useAuth } from '../context/AuthContext.jsx'
 import Bouton from '../components/ui/bouton.jsx'
+import Loader from '../components/ui/loader.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -61,6 +62,7 @@ export default function Login() {
 
   return (
     <>
+      <Loader />
       <title>NolhanDev - Connexion</title>
       <div className="authcontainer">
         <div className="login">

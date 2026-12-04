@@ -46,7 +46,7 @@ router.post("/", rateLimiter(5, 900), blockIfAuthenticated, async (req, res) => 
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
                 sameSite: 'lax',
-                maxAge: 50400000
+                maxAge: 86400000
             }); 
 
             return res.status(200).json({ message: "Connexion réussie" });

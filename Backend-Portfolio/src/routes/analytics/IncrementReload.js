@@ -4,7 +4,7 @@ import rateLimiter from '../../middlewares/RateLimiting.js';
 
 const router = express.Router();
 
-router.post("/", rateLimiter, async (req , res) => {
+router.post("/", rateLimiter(10, 60), async (req , res) => {
 
     try {
         const [rows] = await pool.execute(

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Link } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
 import Bouton from '../components/ui/bouton'
+import Loader from '../components/ui/loader.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -66,8 +67,8 @@ export default function UpdateProject() {
     }
   }
 
-  const removeTech = (tech) => {
-    setTechnologies(technologies.filter((t) => t !== tech))
+  const removeTech = (index) => {
+    setTechnologies(technologies.filter((_,i) => i !== index))
   }
 
   // -- Modification du Projet
@@ -117,6 +118,7 @@ export default function UpdateProject() {
 
   return (
     <>
+      <Loader />
       <title>NolhanDev - Modifier un projet</title>
       <div className="authcontainer">
         <HeaderBack />
@@ -190,10 +192,10 @@ export default function UpdateProject() {
               <h2 className="update-project__section-title">Technologies</h2>
 
               <div className="update-project__techs">
-                {technologies.map((tech) => (
-                  <span key={tech} className="update-project__tech">
+                {technologies.map((tech, index) => (
+                  <span key={index} className="update-project__tech">
                     {tech}
-                    <button type="button" className="update-project__tech-remove" aria-label="Retirer" onClick={() => removeTech(tech)}>X</button>
+                    <button type="button" className="update-project__tech-remove" aria-label="Retirer" onClick={() => removeTech(index)}>X</button>
                   </span>
                 ))}
               </div>
