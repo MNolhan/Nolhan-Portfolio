@@ -7,8 +7,10 @@ import CV from '../../assets/CV.pdf'
 export default function Home() {
   const date = new Date().getHours()
 
+  const offsetMinutes = -new Date().getTimezoneOffset();
+  const offsetHeures = offsetMinutes / 60;
+  
   let message
-
   if (date >= 19) {
     message = 'Bonsoir'
   } else {
@@ -21,7 +23,7 @@ export default function Home() {
         <div className="home__left">
           <p className="home__badge">
             <span className="home__badge-dot"></span>
-            Disponible - Fuseau Horaires : UTC+2 (France)
+            Disponible - Fuseau Horaires : UTC+{offsetHeures} (Paris, France)
           </p>
           <h1 className="home__title">
             {message}, je suis <br></br> Nolhan
