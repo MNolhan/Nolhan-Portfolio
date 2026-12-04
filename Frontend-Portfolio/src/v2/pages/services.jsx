@@ -6,7 +6,7 @@ import Developpement from '../components/Icon/devweb-icon'
 import Optimisation from '../components/Icon/optimisation-icon'
 import Mobile from '../components/Icon/mobiledev-icon'
 
-export default function services() {
+export default function Services() {
   return (
     <div className="container--small" id="services">
       <div className="services">
