@@ -192,10 +192,10 @@ export default function UpdateProject() {
               <h2 className="update-project__section-title">Technologies</h2>
 
               <div className="update-project__techs">
-                {technologies.map((tech) => (
-                  <span key={tech} className="update-project__tech">
+                {technologies.map((tech, index) => (
+                  <span key={index} className="update-project__tech">
                     {tech}
-                    <button type="button" className="update-project__tech-remove" aria-label="Retirer" onClick={() => removeTech(tech)}>X</button>
+                    <button type="button" className="update-project__tech-remove" aria-label="Retirer" onClick={() => removeTech(index)}>X</button>
                   </span>
                 ))}
               </div>
