@@ -114,8 +114,34 @@
   }
 }
 
+@media (max-width: $LaptopScreen) {
+  .profil {
+    &__subtitle {
+      font-size: $fs-sm;
+    }
+
+    &__submit {
+      font-size: $fs-sm;
+    }
+
+    &__label {
+      font-size: $fs-sm;
+    }
+
+    &__input {
+      font-size: $fs-sm;
+    }
+  }
+}
+
 @media (max-width: $tabletScreen) {
   .profil {
+
+    &__title {
+      font-size: $fs-3xl;
+      margin: $space-xs 0 0 0;
+    }
+
     &__content {
       width: 90%;
     }
@@ -130,25 +156,16 @@
 
     &__title {
       font-size: $fs-2xl;
+      text-align: center;
       margin: $space-xs 0 0 0;
     }
 
     &__subtitle {
-      font-size: $fs-sm;
       margin: $space-xs 0 $space-md 0;
     }
 
     &__submit {
       padding: $space-sm;
-      font-size: $fs-sm;
-    }
-
-    &__label {
-      font-size: $fs-xs;
-    }
-
-    &__input {
-      font-size: $fs-sm;
     }
   }
 }

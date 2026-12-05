@@ -45,3 +45,9 @@
     }
   }
 }
+
+@media (max-width: $tabletScreen) {
+  .header-back {
+    padding: $space-lg 0 $space-md 0;
+  }
+}

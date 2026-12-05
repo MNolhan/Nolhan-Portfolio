@@ -165,36 +165,13 @@ input[type='checkbox'] {
   }
 }
 
-@media (max-width: $tabletScreen) {
+@media (max-width: $LaptopScreen) {
   .signup {
-    &__content {
-      margin: 0 auto $space-xl auto;
-      width: 90%;
-    }
-  }
-}
-
-@media (max-width: $mobileScreen) {
-  .signup {
-    min-height: 0vh;
-
-    &__content {
-      margin: $space-xs auto 0 auto;
-      width: 100%;
-    }
-
-    &__title {
-      font-size: $fs-2xl;
-      margin: $space-xs 0 0 0;
-    }
-
     &__subtitle {
       font-size: $fs-sm;
-      margin: $space-xs 0 $space-md 0;
     }
 
     &__submit {
-      padding: $space-sm;
       font-size: $fs-sm;
     }
 
@@ -204,6 +181,43 @@ input[type='checkbox'] {
 
     &__input {
       font-size: $fs-sm;
+    }
+  }
+}
+
+@media (max-width: $tabletScreen) {
+  .signup {
+    &__content {
+      margin: $space-xs auto $space-xl auto;
+      width: 90%;
+    }
+
+    &__title {
+      font-size: $fs-3xl;
+    }
+  }
+}
+
+@media (max-width: $mobileScreen) {
+  .signup {
+    min-height: 0vh;
+    margin-bottom: $space-lg;
+
+    &__content {
+      width: 100%;
+    }
+
+    &__title {
+      font-size: $fs-2xl;
+      margin: $space-xs 0 0 0;
+    }
+
+    &__subtitle {
+      margin: $space-xs 0 $space-md 0;
+    }
+
+    &__submit {
+      padding: $space-sm;
     }
   }
 }

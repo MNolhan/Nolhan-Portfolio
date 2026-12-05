@@ -416,11 +416,19 @@ hr {
       font-size: $fs-3xl;
       overflow-wrap: break-word;
     }
+
+    &__toolbar {
+      flex-direction: column;
+      align-items: flex-start; 
+    }
     
     &__admin {
+      align-self: center;
+
       &-button {
         display: flex;
         flex-direction: column;
+        text-align: center;
       }
     }
 

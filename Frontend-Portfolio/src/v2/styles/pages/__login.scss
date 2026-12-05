@@ -159,10 +159,35 @@ input[type='checkbox'] {
   height: 1rem;
 }
 
+@media (max-width: $LaptopScreen) {
+  .login {
+
+    &__subtitle {
+      font-size: $fs-sm;
+    }
+
+    &__submit {
+      font-size: $fs-sm;
+    }
+
+    &__label {
+      font-size: $fs-sm;
+    }
+
+    &__input {
+      font-size: $fs-sm;
+    }
+  }
+}
+
 @media (max-width: $tabletScreen) {
   .login {
     &__content {
       width: 90%;
+    }
+
+    &__title {
+      font-size: $fs-3xl;
     }
   }
 }
@@ -182,21 +207,11 @@ input[type='checkbox'] {
     }
 
     &__subtitle {
-      font-size: $fs-sm;
       margin: $space-xs 0 $space-md 0;
     }
 
     &__submit {
       padding: $space-sm;
-      font-size: $fs-sm;
-    }
-
-    &__label {
-      font-size: $fs-xs;
-    }
-
-    &__input {
-      font-size: $fs-sm;
     }
   }
 }
