@@ -34,8 +34,8 @@
 
   &__title {
     font-size: $fs-4xl;
-    font-weight: $fw-semibold;
     margin: $space-md 0 0 0;
+    text-align: center;
     font-weight: $fw-extrabold;
 
     &-accent {
@@ -93,10 +93,6 @@
     }
   }
 
-  &__submit {
-    margin-top: $space-md;
-  }
-
   &__message {
     display: flex;
     justify-content: center;
@@ -114,8 +110,34 @@
   }
 }
 
+@media (max-width: $LaptopScreen) {
+  .profil {
+    &__subtitle {
+      font-size: $fs-sm;
+    }
+
+    &__submit {
+      font-size: $fs-sm;
+    }
+
+    &__label {
+      font-size: $fs-sm;
+    }
+
+    &__input {
+      font-size: $fs-sm;
+    }
+  }
+}
+
 @media (max-width: $tabletScreen) {
   .profil {
+
+    &__title {
+      font-size: $fs-3xl;
+      margin: $space-xs 0 0 0;
+    }
+
     &__content {
       width: 90%;
     }
@@ -134,21 +156,11 @@
     }
 
     &__subtitle {
-      font-size: $fs-sm;
       margin: $space-xs 0 $space-md 0;
     }
 
     &__submit {
       padding: $space-sm;
-      font-size: $fs-sm;
-    }
-
-    &__label {
-      font-size: $fs-xs;
-    }
-
-    &__input {
-      font-size: $fs-sm;
     }
   }
 }

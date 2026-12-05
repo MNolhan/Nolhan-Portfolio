@@ -277,6 +277,10 @@
         font-size: $fs-sm;
       }
     }
+
+    &__submit {
+      font-size: $fs-sm;
+    }
   }
 }
 
@@ -295,18 +299,6 @@
 }
 
 @media (max-width: $mobileScreen) {
-  .contact {
-    &__title {
-      font-size: $fs-2xl;
-    }
-  }
-
-  .contact-card {
-    &__header {
-      font-size: $fs-sm;
-    }
-  }
-
   .contact-form {
     &__title {
       font-size: $fs-lg;
@@ -315,10 +307,6 @@
     &__subtitle,
     &__label {
       font-size: $fs-xs;
-    }
-
-    &__submit {
-      font-size: $fs-sm;
     }
   }
 }

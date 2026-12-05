@@ -260,10 +260,28 @@ select:open::picker-icon {
       font-size: $fs-sm;
     }
 
+    &__form {
+      gap: $space-md;
+    }
+
     &__section {
+      gap: $space-md;
+
       &-title {
         font-size: $fs-lg;
       }
+    }
+
+    &__add {
+      font-size: $fs-sm;
+
+      &-button {
+        font-size: $fs-sm;
+      }
+    }
+
+    &__input {
+      font-size: $fs-sm;
     }
   }
 }

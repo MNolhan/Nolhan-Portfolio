@@ -96,11 +96,3 @@
     }
   }
 }
-
-@media (max-width: $mobileScreen) {
-  .stack {
-    &__title {
-      font-size: $fs-2xl;
-    }
-  }
-}

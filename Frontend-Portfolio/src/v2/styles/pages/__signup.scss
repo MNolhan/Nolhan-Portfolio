@@ -30,8 +30,8 @@
 
   &__title {
     font-size: $fs-4xl;
-    font-weight: $fw-semibold;
     margin: $space-md 0 0 0;
+    text-align: center;
     font-weight: $fw-extrabold;
 
     &-accent {
@@ -47,6 +47,7 @@
     font-weight: $fw-regular;
     margin: $space-xs 0 $space-lg 0;
     color: $textColor-dim;
+    text-align: center;
   }
 
   &__form {
@@ -94,30 +95,6 @@
     }
   }
 
-  &__submit {
-    padding: $space-md;
-    font-size: $fs-md;
-    font-family: $font-family;
-    background-color: $textred;
-    border: 1px solid $textred;
-    border-radius: $radius-lg;
-    color: $textColor;
-    font-weight: $fw-bold;
-    margin-top: $space-md;
-    transition: $transition-base;
-
-    &:hover {
-      background-color: $textred-soft;
-      transform: scale(1.025);
-      cursor: pointer;
-    }
-
-    &:disabled {
-      background-color: $textred-soft;
-      opacity: 0.6;
-    }
-  }
-
   &__message {
     display: flex;
     justify-content: center;
@@ -155,12 +132,34 @@
 
 input[type='checkbox'] {
   accent-color: $textred;
+  width: 1rem;
+  height: 1rem;
 }
 
 @media (max-width: $wideScreen) {
   .signup {
     &__content {
-      margin: 0 auto $space-3xl auto;
+      margin: 0 auto $space-2xl-plus auto;
+    }
+  }
+}
+
+@media (max-width: $LaptopScreen) {
+  .signup {
+    &__subtitle {
+      font-size: $fs-sm;
+    }
+
+    &__submit {
+      font-size: $fs-sm;
+    }
+
+    &__label {
+      font-size: $fs-sm;
+    }
+
+    &__input {
+      font-size: $fs-sm;
     }
   }
 }
@@ -168,18 +167,22 @@ input[type='checkbox'] {
 @media (max-width: $tabletScreen) {
   .signup {
     &__content {
-      margin: 0 auto $space-xl auto;
+      margin: $space-xs auto $space-xl auto;
       width: 90%;
+    }
+
+    &__title {
+      font-size: $fs-3xl;
     }
   }
 }
 
 @media (max-width: $mobileScreen) {
   .signup {
-    min-height: 0vh;
+    min-height: 0;
+    margin-bottom: $space-lg;
 
     &__content {
-      margin: $space-xs auto 0 auto;
       width: 100%;
     }
 
@@ -189,21 +192,11 @@ input[type='checkbox'] {
     }
 
     &__subtitle {
-      font-size: $fs-sm;
       margin: $space-xs 0 $space-md 0;
     }
 
     &__submit {
       padding: $space-sm;
-      font-size: $fs-sm;
-    }
-
-    &__label {
-      font-size: $fs-xs;
-    }
-
-    &__input {
-      font-size: $fs-sm;
     }
   }
 }
