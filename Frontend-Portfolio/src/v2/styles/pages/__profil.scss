@@ -34,8 +34,8 @@
 
   &__title {
     font-size: $fs-4xl;
-    font-weight: $fw-semibold;
     margin: $space-md 0 0 0;
+    text-align: center;
     font-weight: $fw-extrabold;
 
     &-accent {
@@ -91,10 +91,6 @@
       outline: none;
       border-color: $textred-soft;
     }
-  }
-
-  &__submit {
-    margin-top: $space-md;
   }
 
   &__message {
@@ -156,7 +152,6 @@
 
     &__title {
       font-size: $fs-2xl;
-      text-align: center;
       margin: $space-xs 0 0 0;
     }
 

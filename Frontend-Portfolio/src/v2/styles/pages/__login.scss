@@ -30,8 +30,8 @@
 
   &__title {
     font-size: $fs-4xl;
-    font-weight: $fw-semibold;
     margin: $space-md 0 0 0;
+    text-align: center;
     font-weight: $fw-extrabold;
 
     &-accent {
@@ -47,6 +47,7 @@
     font-weight: $fw-regular;
     margin: $space-xs 0 $space-lg 0;
     color: $textColor-dim;
+    text-align: center;
   }
 
   &__form {
@@ -100,30 +101,6 @@
     justify-content: flex-start;
     gap: $space-xs;
     margin-top: $space-xs;
-  }
-
-  &__submit {
-    padding: $space-md;
-    font-size: $fs-md;
-    font-family: $font-family;
-    background-color: $textred;
-    border: 1px solid $textred;
-    border-radius: $radius-lg;
-    color: $textColor;
-    font-weight: $fw-bold;
-    margin-top: $space-md;
-    transition: $transition-base;
-
-    &:hover {
-      background-color: $textred-soft;
-      transform: scale(1.025);
-      cursor: pointer;
-    }
-
-    &:disabled {
-      background-color: $textred-soft;
-      opacity: 0.6;
-    }
   }
 
   &__message {
