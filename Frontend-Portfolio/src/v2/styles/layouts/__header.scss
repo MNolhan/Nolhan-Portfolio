@@ -114,6 +114,7 @@
     color: $textColor;
     opacity: 0;
     visibility: hidden;
+    z-index: $z-dropdown;
     transform: translateY(-10px);
     transition:
       opacity 0.25s ease-in-out,
