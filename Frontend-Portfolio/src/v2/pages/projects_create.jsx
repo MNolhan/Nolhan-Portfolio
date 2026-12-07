@@ -173,8 +173,6 @@ export default function CreateProject() {
 
             </section>
 
-            {message && <p className={`create-project__message create-project__message--${messageType}`}>{message}</p>}
-
             <div className="create-project__actions">
               <Bouton as={Link} to="/" variant="secondary">
                 Annuler
@@ -183,6 +181,9 @@ export default function CreateProject() {
                 Ajouter le projet
               </Bouton>
             </div>
+
+            {message && <p className={`create-project__message create-project__message--${messageType}`}>{message}</p>}
+            
           </form>
         </div>
       </div>
