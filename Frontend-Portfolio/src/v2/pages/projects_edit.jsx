@@ -215,8 +215,6 @@ export default function UpdateProject() {
               </div>
             </section>
 
-            {message && <p className={`update-project__message update-project__message--${messageType}`}>{message}</p>}
-
             <div className="update-project__actions">
               <Bouton as={Link} to={`/projects/${project?.id}`} variant="secondary">
                 Annuler
@@ -225,6 +223,9 @@ export default function UpdateProject() {
                 Enregistrer les modifications
               </Bouton>
             </div>
+
+            {message && <p className={`update-project__message update-project__message--${messageType}`}>{message}</p>}
+            
           </form>
         </div>
       </div>

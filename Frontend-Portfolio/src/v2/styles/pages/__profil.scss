@@ -132,7 +132,6 @@
 
 @media (max-width: $tabletScreen) {
   .profil {
-
     &__title {
       font-size: $fs-3xl;
       margin: $space-xs 0 0 0;
@@ -146,6 +145,8 @@
 
 @media (max-width: $mobileScreen) {
   .profil {
+    min-height: 0;
+
     &__content {
       width: 100%;
     }
