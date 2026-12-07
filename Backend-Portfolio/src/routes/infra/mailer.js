@@ -11,7 +11,7 @@ export async function sendContactMail({ nom, email, message }) {
 
     await resend.emails.send({
         from: 'no-reply@nolhandev.fr',
-        to: 'nolhan.marteau@gmail.com',
+        to: 'contact@nolhandev.fr',
         subject: `Nouveau message de ${espace_nom} (portfolio)`,
         html: `<p>Message de ${espace_nom} (${espace_email}) :</p><p>${espace_message}</p>`
     });
