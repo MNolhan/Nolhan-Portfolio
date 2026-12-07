@@ -28,15 +28,21 @@ export default function Parcours() {
           />
           <CardParcours
             date="2024 - 2026"
-            title="Développeur Low-Code"
+            title="Développeur d'applications métier"
             sub="SKF Saint-Cyr-sur-Loire"
-            description="Alternance en développement d'applications métier low-code, au service d'un environnement industriel — automatisation de processus internes et intégration avec les systèmes existants."
+            description="Alternance en développement d'applications métier low-code, au service d'un environnement industriel, automatisation de processus internes et intégration avec les systèmes existants."
           />
           <CardParcours
             date="2025 - 2026"
             title="Spécialisation Ingénierie du Web"
             sub="3e année à l'ESGI"
             description="Spécialisation en développement web full-stack : architectures modernes, frameworks front-end et back-end, méthodologies de gestion de projet."
+          />
+          <CardParcours
+            date="2026 - 2026"
+            title="Mastère Ingénierie du Web"
+            sub="4e année à l'ESGI"
+            description="Mastère en alternance orienté développement full-stack, mis en pause faute de contrat. Je recherche une alternance pour reprendre ce cursus en septembre 2027."
           />
         </div>
       </div>
