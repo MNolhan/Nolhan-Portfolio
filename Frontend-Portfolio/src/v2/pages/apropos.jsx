@@ -83,7 +83,7 @@ export default function Apropos() {
           <p className="apropos__description">
             Passionné par le développement web depuis plusieurs années, je me
             suis spécialisé dans la conception d'applications modernes,
-            performantes et évolutives — en explorant aussi bien le front-end
+            performantes et évolutives, en explorant aussi bien le front-end
             que le back-end.<br></br>
             <br></br>
             Je travaille principalement avec{' '}

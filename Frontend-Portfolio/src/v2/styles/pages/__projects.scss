@@ -39,6 +39,7 @@
       font-family: $font-family;
       font-size: $fs-sm;
       color: $textColor-dim;
+      max-height: 35px;
 
       &:hover {
         color: $textColor;
@@ -62,6 +63,8 @@
     align-items: center;
     gap: $space-xs;
     text-decoration: none;
+    padding: $space-xs;
+    width: 35px;
   }
 
   &__cards {
