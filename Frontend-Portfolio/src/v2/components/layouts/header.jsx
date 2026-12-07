@@ -2,20 +2,78 @@ import Bouton from '../ui/bouton'
 import { useState } from 'react'
 import { useAuth } from '../../context/AuthContext.jsx'
 import PersonneIcon from '../Icon/personne-icon'
+import BoxArrowRightIcon from '../Icon/Boxarrownright-icon.jsx'
+import ChevronUpIcon from '../Icon/chevronup-icon.jsx'
 import { Link } from 'react-router-dom'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const closeMenu = () => setIsOpen(false)
 
-  // Test pour savoir si l'utilisateur est connecté
-
-  const { isLogged, loading, logout } = useAuth()
-
-  // --- Logout ---
+  const { user, isLogged, loading, logout } = useAuth()
 
   const handleLogout = async () => {
     await logout()  
+  }
+
+  const NotLogged = () => {
+    return (
+      <>
+      <Bouton variant="secondary" as={Link} to="/login">
+        Login
+      </Bouton>
+      <Bouton variant="primary" as={Link} to="/signup">
+        Sign Up
+      </Bouton>
+      </>
+    )
+  }
+
+  const Logged = () => {
+
+    const initials = `${user?.firstname?.[0] ?? ''}${user?.name?.[0] ?? ''}`.toUpperCase()
+    const identity = `${user?.firstname} ${user?.name}`
+
+    return (
+      <>
+        <div className="nav__profile-trigger">
+          <Bouton variant="secondary" as="a">
+            {user?.firstname}
+            <span className="nav__chevron">
+              <ChevronUpIcon />
+            </span>
+          </Bouton>
+        </div>
+        <div className="nav__dropdown">
+
+          <div className="nav__dropdown--header">
+            <span className="nav__dropdown--initials">{initials}</span>
+            <div className="nav__dropdown--info">
+              <span className="nav__dropdown--name">{identity}</span>
+              <span className="nav__dropdown--email">{user?.email}</span>
+            </div>
+            <span className={`nav__dropdown-role nav__dropdown-role--${user?.role}`}>{user?.role}</span>
+          </div>
+
+          <div className="nav__dropdown--links">
+            <Link to="/profil" className="nav__dropdown-link nav__dropdown-link--profil">
+              <PersonneIcon/>
+              Mon profil
+            </Link>
+            <a
+              onClick={() => {
+                handleLogout()
+              }}
+              className="nav__dropdown-link nav__dropdown-link--logout"
+            >
+              <BoxArrowRightIcon />
+              Se déconnecter
+            </a>
+          </div>
+
+        </div>
+      </>
+    )
   }
 
   // --- User Button ---
@@ -27,34 +85,14 @@ export default function Header() {
   } else if (!isLogged) {
     userbutton = (
       <div className="nav__auth">
-        <Bouton variant="secondary" as={Link} to="/login">
-          Login
-        </Bouton>
-        <Bouton variant="primary" as={Link} to="/signup">
-          Sign Up
-        </Bouton>
+        <NotLogged />
       </div>
     )
   } else {
     userbutton = (
       <div className="nav__auth">
         <div className="nav__profile">
-          <Bouton variant="secondary" as="a">
-            <PersonneIcon /> Compte
-          </Bouton>
-          <div className="nav__dropdown">
-            <Link to="/profil" className="nav__dropdown-link nav__dropdown-link--profil">
-              Profil
-            </Link>
-            <a
-              onClick={() => {
-                handleLogout()
-              }}
-              className="nav__dropdown-link nav__dropdown-link--logout"
-            >
-              Logout
-            </a>
-          </div>
+          <Logged />
         </div>
       </div>
     )
@@ -86,26 +124,28 @@ export default function Header() {
           className={`nav__menu ${isOpen ? 'nav__menu--open' : ''}`}
           id="nav-menu"
         >
-          <a href="#apropos" className="nav__link" onClick={closeMenu}>
-            À Propos
-          </a>
-          <a href="#services" className="nav__link" onClick={closeMenu}>
-            Mes Services
-          </a>
-          <a href="#stack" className="nav__link" onClick={closeMenu}>
-            Stack
-          </a>
-          <a href="#parcours" className="nav__link" onClick={closeMenu}>
-            Parcours
-          </a>
-          <a href="#projets" className="nav__link" onClick={closeMenu}>
-            Projets
-          </a>
-          <a href="#contact" className="nav__link" onClick={closeMenu}>
-            Contact
-          </a>
+          <div className="nav__menu-inner">
+            <a href="#apropos" className="nav__link" onClick={closeMenu}>
+              À Propos
+            </a>
+            <a href="#services" className="nav__link" onClick={closeMenu}>
+              Mes Services
+            </a>
+            <a href="#stack" className="nav__link" onClick={closeMenu}>
+              Stack
+            </a>
+            <a href="#parcours" className="nav__link" onClick={closeMenu}>
+              Parcours
+            </a>
+            <a href="#projets" className="nav__link" onClick={closeMenu}>
+              Projets
+            </a>
+            <a href="#contact" className="nav__link" onClick={closeMenu}>
+              Contact
+            </a>
 
-          <div className="nav__menu-auth">{userbutton}</div>
+            <div className="nav__menu-auth">{userbutton}</div>
+          </div>
         </nav>
 
         {userbutton}

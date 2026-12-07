@@ -13,8 +13,8 @@
   &__menu {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-2xl;
     justify-content: center;
+    gap: $space-2xl;
 
     &-auth {
       display: none;
@@ -23,12 +23,12 @@
 
   &__link {
     position: relative;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 6px;
     color: $textColor-dim;
     font-family: $font-family;
     font-size: $fs-sm;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 6px;
     transition: $transition-base;
 
     &::after {
@@ -46,21 +46,21 @@
 
     &:hover {
       color: $textColor;
-    }
 
-    &:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
+      &::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
     }
   }
 
   &__logo {
-    text-decoration: none;
+    z-index: $z-header;
     color: $textColor;
     font-family: $font-family;
     font-size: $fs-xl;
     font-weight: $fw-bold;
-    z-index: $z-header;
+    text-decoration: none;
 
     &-accent {
       color: $textred;
@@ -70,58 +70,125 @@
   &__auth {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-sm;
     flex-shrink: 0;
+    gap: $space-sm;
+  }
 
-    @at-root .nav__dropdown .nav__dropdown-link {
-      padding: $space-sm;
-    }
+  &__profile {
+    position: relative;
+    display: inline-block;
 
-    @at-root .nav__profile:hover .nav__dropdown,
-      .nav__profile:focus-within .nav__dropdown {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
+    &:hover,
+    &:focus-within {
+      .nav__dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .nav__chevron {
+        transform: rotate(180deg);
+      }
     }
+  }
+
+  &__chevron {
+    display: inline-block;
+    margin-left: $space-2xs;
+    transition: transform 0.3s ease-in-out;
   }
 
   &__dropdown {
     position: absolute;
-    background-color: $bg-soft;
-    top: 110%;
-    left: 0;
+    right: 0;
     display: flex;
     flex-direction: column;
-    border: 1px solid $surface;
-    border-radius: $radius-sm;
-    opacity: 0;
+    gap: $space-sm;
+    min-width: 275px;
+    margin-top: $space-xs;
+    padding: $space-sm $space-md;
     overflow: hidden;
-    width: 140px;
+    border: $border;
+    border-radius: $radius-sm;
+    background-color: $bg-soft;
+    color: $textColor;
+    opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
-    padding:$space-sm;
-    gap: $space-xs;
     transition:
       opacity 0.25s ease-in-out,
       transform 0.25s ease-in-out,
       visibility 0.25s ease-in-out;
 
-    &-link {
+    &--header {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
+      padding: $space-sm 0 $space-lg;
+      border-bottom: $border;
       font-family: $font-family;
+    }
+
+    &--initials {
       display: flex;
       justify-content: center;
-      padding: $space-xs $space-sm;
-      color: $textColor;
-      text-decoration: none;
-      border-radius: $radius-sm;
-      border: 1px solid transparent;
-      transition: $transition-base;
+      align-items: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: $surface-2;
+      font-weight: $fw-bold;
+    }
+
+    &--info {
+      display: flex;
+      flex-direction: column;
+      gap: $space-2xs;
       font-size: $fs-sm;
+    }
+
+    &--links {
+      display: flex;
+      flex-direction: column;
+      gap: $space-xs;
+    }
+
+    &-role {
+      margin-left: $space-md;
+      padding: $space-2xs $space-xs;
+      border-radius: $radius-xs;
+      background-color: $surface-2;
+      color: $textColor-dim;
+      font-size: $fs-xs;
+      font-weight: $fw-semibold;
+
+      &--ADMIN {
+        color: $textred-soft;
+      }
+
+      &--USER {
+        color: $textColor;
+      }
+    }
+
+    &-link {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+      padding: $space-sm;
+      border: 1px solid transparent;
+      border-radius: $radius-sm;
+      color: $textColor;
+      font-family: $font-family;
+      font-size: $fs-sm;
+      text-decoration: none;
+      transition: $transition-base;
 
       &:hover {
+        border-color: $textred;
         background-color: transparent;
         color: $textred;
-        border: 1px solid $textred;
         cursor: pointer;
       }
 
@@ -130,14 +197,14 @@
       }
 
       &--logout {
-        background-color: $textred;
+        border: $border;
+        color: $textred-soft;
       }
     }
   }
 
-  &__profile {
-    position: relative;
-    display: inline-block;
+  &__menu-inner {
+    display: contents;
   }
 
   &__burger {
@@ -145,22 +212,22 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
     gap: $space-2xs;
     width: 44px;
     height: 44px;
     padding: 0;
+    z-index: $z-header;
     border: none;
     background: transparent;
     cursor: pointer;
-    z-index: $z-header;
-    flex-shrink: 0;
 
     span {
       display: block;
       width: 26px;
       height: 2px;
-      background-color: $textColor;
       border-radius: 2px;
+      background-color: $textColor;
       transition:
         transform 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55),
         opacity 0.2s ease,
@@ -189,10 +256,8 @@
 }
 
 @media (max-width: $DesktopScreen) {
-  .nav {
-    &__menu {
-      gap: $space-lg;
-    }
+  .nav__menu {
+    gap: $space-lg;
   }
 }
 
@@ -202,39 +267,69 @@
       display: none;
       position: fixed;
       inset: 0;
-      flex-direction: column;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      background-color: $bg;
       z-index: $z-dropdown;
+      overflow-y: auto;
+      background-color: $bg;
 
       &--open {
-        display: flex;
+        display: block;
       }
 
       &-auth {
         display: block;
-        margin-top: $space-md;
-
-        .nav__auth {
-          display: flex;
-          flex-direction: column;
-          gap: $space-md;
-          width: 100%;
-        }
-
-        .nav__dropdown {
-          left: 50%;
-          right: auto;
-          transform: translate(-50%, -10px);
-        }
-
-        .nav__profile:hover .nav__dropdown,
-        .nav__profile:focus-within .nav__dropdown {
-          transform: translate(-50%, 0);
-        }
+        width: 340px;
+        margin-top: auto;
+        padding-top: $space-xl;
       }
+    }
+
+    &__menu-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $space-sm;
+      width: 100%;
+      max-width: 1200px;
+      min-height: 100%;
+      margin: 0 auto;
+      padding: 120px $space-xl $space-2xl;
+    }
+
+    &__link {
+      color: $textColor-dim;
+      font-size: $fs-5xl;
+      font-weight: $fw-bold;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+
+      &:hover {
+        color: $textColor;
+      }
+    }
+
+    &__menu-auth &__auth {
+      display: flex;
+      flex-direction: column;
+      gap: $space-sm;
+      width: 100%;
+    }
+
+    &__menu-auth &__profile {
+      display: block;
+    }
+
+    &__menu-auth &__profile-trigger {
+      display: none;
+    }
+
+    &__menu-auth &__dropdown {
+      position: static;
+      width: 100%;
+      min-width: 0;
+      margin-top: 0;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
     }
 
     &__auth {
@@ -249,41 +344,66 @@
 
 @media (max-width: $tabletScreen) {
   .nav {
-    &__menu {
-      display: none;
-      position: fixed;
-      inset: 0;
-      flex-direction: column;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      gap: $space-xl;
-      background-color: $bg;
-      z-index: $z-dropdown;
+    &__menu-inner {
+      max-width: $mobileScreen;
+    }
 
-      &--open {
-        display: flex;
+    &__link {
+      font-size: $fs-4xl;
+    }
+  }
+}
+
+@media (max-width: $mobileScreen) {
+  .nav {
+    &__menu-inner {
+      gap: $space-xs;
+      padding: 100px $space-lg $space-lg;
+    }
+
+    &__menu-auth {
+      width: 100%;
+    }
+
+    &__link {
+      font-size: $fs-2xl;
+    }
+
+    &__menu-auth &__dropdown {
+      gap: $space-xs;
+      padding: $space-xs $space-sm;
+
+      &--header {
+        gap: $space-xs;
+        padding: $space-xs 0 $space-md;
       }
 
-      &-auth {
-        display: block;
-        margin-top: $space-md;
+      &--initials {
+        width: 36px;
+        height: 36px;
+        font-size: $fs-xs;
+      }
 
-        .nav__auth {
-          display: flex;
-          flex-direction: column;
-          gap: $space-md;
-          width: 100%;
+      &--info {
+        min-width: 0;
+        font-size: $fs-xs;
+
+        span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
       }
-    }
 
-    &__auth {
-      display: none;
-    }
+      &-role {
+        margin-left: auto;
+        font-size: $fs-xs;
+      }
 
-    &__burger {
-      display: flex;
+      &-link {
+        padding: $space-xs $space-sm;
+        font-size: $fs-xs;
+      }
     }
   }
 }
