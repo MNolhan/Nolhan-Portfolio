@@ -134,7 +134,6 @@
   .profil {
     &__title {
       font-size: $fs-3xl;
-      margin: $space-xs 0 0 0;
     }
 
     &__content {
@@ -149,6 +148,7 @@
 
     &__content {
       width: 100%;
+      margin-top: $space-xs;
     }
 
     &__title {
