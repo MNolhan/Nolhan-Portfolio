@@ -297,7 +297,7 @@
 
     &__link {
       color: $textColor-dim;
-      font-size: 44px;
+      font-size: $fs-5xl;
       font-weight: $fw-bold;
       letter-spacing: -0.02em;
       line-height: 1.1;
@@ -349,12 +349,12 @@
     }
 
     &__link {
-      font-size: 40px;
+      font-size: $fs-4xl;
     }
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: $mobileScreen) {
   .nav {
     &__menu-inner {
       gap: $space-xs;
@@ -366,7 +366,7 @@
     }
 
     &__link {
-      font-size: 28px;
+      font-size: $fs-2xl;
     }
 
     &__menu-auth &__dropdown {
