@@ -91,6 +91,12 @@
       margin-bottom: $space-md;
     }
 
+    &__list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     &__content {
       grid-template-columns: 1fr;
     }

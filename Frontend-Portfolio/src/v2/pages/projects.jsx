@@ -82,7 +82,7 @@ export default function Projects() {
             </button>
           </div>
           {isAdmin && (
-            <Link to="/projects/new" className="projects__toolbar-button projects__add"><PlusIcon /> Ajouter un projet</Link>
+            <Link to="/projects/new" className="projects__toolbar-button projects__add"><PlusIcon /></Link>
           )}
         </div>
 

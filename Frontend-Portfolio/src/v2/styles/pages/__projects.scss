@@ -125,8 +125,6 @@
     &__toolbar {
       align-items: start;
       margin-bottom: $space-lg;
-      flex-direction: column;
-      gap: $space-md;
 
       &-button {
         padding: $space-xs $space-sm;

@@ -138,7 +138,7 @@
 
 @media (max-width: $LaptopScreen) {
   .card-services {
-    width: 75%;
+    width: 70%;
 
     &__title {
       font-size: $fs-2xl;
@@ -148,7 +148,7 @@
 
 @media (max-width: $tabletScreen) {
   .card-services {
-    width: 100%;
+    width: 85%;
 
     &__title {
       font-size: $fs-xl;
@@ -158,5 +158,12 @@
     &__description {
       font-size: $fs-sm;
     }
+  }
+}
+
+@media (max-width: $mobileScreen) {
+  .card-services {
+    width: 100%;
+    padding: $space-lg $space-md;
   }
 }

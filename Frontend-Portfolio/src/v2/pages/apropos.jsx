@@ -39,9 +39,9 @@ export default function Apropos() {
   }, [])
 
   if (countStack > 1) {
-    stacks = 'Technologies maîtrisées'
+    stacks = 'Technologies'
   } else {
-    stacks = 'Technologie maîtrisée'
+    stacks = 'Technologie'
   }
 
   // -- Years of Experience

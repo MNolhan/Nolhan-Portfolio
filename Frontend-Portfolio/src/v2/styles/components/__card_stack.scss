@@ -49,10 +49,17 @@
 
 @media (max-width: $tabletScreen) {
   .card-stack {
+    width: 85%;
     padding: $space-sm $space-md;
 
     &__title {
       font-size: $fs-sm;
     }
+  }
+}
+
+@media (max-width: $mobileScreen) {
+  .card-stack {
+    width: 100%;
   }
 }

@@ -243,6 +243,13 @@
 
 @media (max-width: $LaptopScreen) {
   .contact {
+    &__left,
+    &__right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     &__title {
       font-size: $fs-5xl;
       margin-bottom: $space-md;
@@ -254,6 +261,8 @@
   }
 
   .contact-card {
+    width: 70%;
+
     &__header,
     &__info,
     &__location {
@@ -262,6 +271,8 @@
   }
 
   .contact-form {
+    width: 70%;
+
     &__title {
       font-size: $fs-xl;
     }
@@ -291,7 +302,13 @@
     }
   }
 
+  .contact-card {
+    width: 85%;
+  }
+
   .contact-form {
+    width: 85%;
+
     &__row {
       grid-template-columns: 1fr;
     }
@@ -299,7 +316,13 @@
 }
 
 @media (max-width: $mobileScreen) {
+  .contact-card {
+    width: 100%;
+  }
+
   .contact-form {
+    width: 100%;
+
     &__title {
       font-size: $fs-lg;
     }

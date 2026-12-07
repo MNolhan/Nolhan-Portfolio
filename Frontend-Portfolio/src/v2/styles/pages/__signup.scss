@@ -14,7 +14,7 @@
     background-color: $bg-soft;
     border: $border;
     border-radius: $radius-lg;
-    width: 30rem;
+    width: 27rem;
     margin: auto;
     padding: $space-xl;
     color: $textColor;
@@ -168,7 +168,6 @@ input[type='checkbox'] {
   .signup {
     &__content {
       margin: $space-xs auto $space-xl auto;
-      width: 90%;
     }
 
     &__title {
