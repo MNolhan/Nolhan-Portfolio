@@ -283,7 +283,9 @@
     }
 
     &__description {
-      width: 100%;
+      max-width: 85%;
+      margin-inline: auto;
+      text-align: center;
       font-size: $fs-sm;
       text-align: justify;
     }
@@ -307,6 +309,10 @@
 
     &__contact {
       display: none;
+    }
+
+    &__description {
+      max-width: 100%;
     }
 
     &__scroll {

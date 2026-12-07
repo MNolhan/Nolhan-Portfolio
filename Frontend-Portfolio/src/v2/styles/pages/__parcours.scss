@@ -65,6 +65,10 @@
       font-size: $fs-5xl;
     }
 
+    &__divider {
+      width: 80%;
+    }
+
     &__intro {
       margin-bottom: $space-xl;
       font-size: $fs-sm;
@@ -82,8 +86,20 @@
       font-size: $fs-3xl;
     }
 
+    &__divider {
+      width: 90%;
+    }
+
     &__timeline {
       gap: $space-sm;
+    }
+  }
+}
+
+@media (max-width: $mobileScreen) {
+  .parcours {
+    &__divider {
+      width: 100%;
     }
   }
 }

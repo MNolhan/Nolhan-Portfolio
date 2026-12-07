@@ -14,7 +14,7 @@
     background-color: $bg-soft;
     border: $border;
     border-radius: $radius-lg;
-    width: 30rem;
+    width: 27rem;
     margin: auto;
     padding: $space-xl;
     color: $textColor;
@@ -159,10 +159,6 @@ input[type='checkbox'] {
 
 @media (max-width: $tabletScreen) {
   .login {
-    &__content {
-      width: 90%;
-    }
-
     &__title {
       font-size: $fs-3xl;
     }

@@ -65,10 +65,23 @@
 
 @media (max-width: $LaptopScreen) {
   .card-contact {
+    width: 70%;
     padding: $space-md $space-lg;
-
+    
     &__value {
       font-size: $fs-sm;
     }
+  }
+}
+
+@media (max-width: $tabletScreen) {
+  .card-contact {
+    width: 85%;
+  }
+}
+
+@media (max-width: $mobileScreen) {
+  .card-contact {
+    width: 100%;
   }
 }

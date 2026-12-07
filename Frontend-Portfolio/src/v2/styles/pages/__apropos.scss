@@ -31,6 +31,12 @@
     gap: $space-4xl;
   }
 
+  &__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   &__description {
     font-size: $fs-lg;
     color: $textColor-dim;
@@ -68,10 +74,6 @@
       font-size: $fs-md;
       max-width: 90%;
     }
-
-    &__right {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 }
 
@@ -90,6 +92,10 @@
     &__left {
       display: flex;
       text-align: justify;
+    }
+
+    &__right {
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
     }
 
     &__description {
@@ -111,10 +117,6 @@
 
     &__description {
       font-size: $fs-sm;
-    }
-
-    &__right {
-      grid-template-columns: 1fr;
     }
   }
 }

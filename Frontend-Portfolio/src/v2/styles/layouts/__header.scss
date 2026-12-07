@@ -349,8 +349,6 @@ body:has(.nav__menu--open) {
 @media (max-width: $tabletScreen) {
   .nav {
     &__menu-inner {
-      max-width: $mobileScreen;
-      margin: 0 auto;
       padding: $space-5xl $space-lg $space-lg;
     }
 
@@ -364,7 +362,7 @@ body:has(.nav__menu--open) {
   .nav {
     &__menu-inner {
       gap: $space-xs;
-      padding: 100px $space-lg $space-lg;
+      padding: $space-5xl $space-lg $space-lg;
     }
 
     &__menu-auth {

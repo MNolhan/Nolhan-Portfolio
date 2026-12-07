@@ -364,6 +364,13 @@ hr {
 }
 
 @media (max-width: $DesktopScreen) {
+  .project-details {
+    &__toolbar {
+      margin: 0;
+      padding: 0;
+    }
+  }
+
   .project-image {
     height: 520px;
   }
@@ -409,7 +416,7 @@ hr {
     }
 
     &__content {
-      padding: $space-sm 0;
+      padding: 0 0 $space-sm;
     }
 
     &__title {
@@ -476,10 +483,6 @@ hr {
   }
 
   .project-details {
-    &__badge {
-      margin-top: $space-xs;
-    }
-
     &__content {
       gap: $space-sm;
       padding: $space-xs 0;
