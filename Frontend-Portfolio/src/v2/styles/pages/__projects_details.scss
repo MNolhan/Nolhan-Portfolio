@@ -120,7 +120,7 @@ hr {
     align-items: center;
     justify-content: flex-start;
     gap: $space-md;
-    padding: $space-md 0;
+    padding: 0 0 $space-xs ;
     flex-wrap: wrap;
 
     &-button {
@@ -462,7 +462,6 @@ hr {
     &__actions,
     &__admin {
       gap: $space-sm;
-      padding: $space-sm 0;
 
       > * {
         max-width: 100%;
