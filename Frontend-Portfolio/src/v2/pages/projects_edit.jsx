@@ -123,110 +123,112 @@ export default function UpdateProject() {
       <div className="authcontainer">
         <HeaderBack />
 
-        <div className="update-project">
-          <div className="update-project__header">
-            <h1 className="update-project__title">
-              Modifier le <span className="update-project__title-accent">projet</span>.
-            </h1>
-          </div>
-
-          <form className="update-project__form" onSubmit={handleSubmit}>
-            <section className="update-project__section">
-              <h2 className="update-project__section-title">Informations</h2>
-
-              <div className="update-project__group">
-                <label htmlFor="name" className="update-project__label">Nom du projet</label>
-                <input type="text" id="name" className="update-project__input" placeholder={project?.name || ''} value={name} onChange={(e) => setName(e.target.value)} />
-              </div>
-
-              <div className="update-project__row">
-                <div className="update-project__group">
-                  <label htmlFor="type" className="update-project__label">Type</label>
-                  <select id="type" className="update-project__input" value={type} onChange={(e) => setType(e.target.value)}>
-                    <option value="">{project?.type || 'Type'} (actuel)</option>
-                    <option value="Développement Web">Développement Web</option>
-                    <option value="Développement Application">Développement Application</option>
-                    <option value="Autres">Autres</option>
-                  </select>
-                </div>
-                <div className="update-project__group">
-                  <label htmlFor="status" className="update-project__label">Statut</label>
-                  <select id="status" className="update-project__input" value={status} onChange={(e) => setStatus(e.target.value)}>
-                    <option value="">{project?.status || 'Statut'} (actuel)</option>
-                    <option value="Terminé">Terminé</option>
-                    <option value="En cours">En cours</option>
-                    <option value="Archivé">Archivé</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="update-project__group">
-                <label htmlFor="description" className="update-project__label">Description</label>
-                <textarea id="description" rows="5" className="update-project__input update-project__input--textarea" placeholder={project?.description || ''} value={description} onChange={(e) => setDescription(e.target.value)} />
-              </div>
-            </section>
-
-            <section className="update-project__section">
-              <h2 className="update-project__section-title">Liens et image</h2>
-
-              <div className="update-project__media">
-                <div className="update-project__group update-project__group--grow">
-                  <label htmlFor="thumbnail" className="update-project__label">Image de présentation (URL)</label>
-                  <input type="text" id="thumbnail" className="update-project__input" placeholder={project?.thumbnail || ''} value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} />
-                </div>
-              </div>
-
-              <div className="update-project__row">
-                <div className="update-project__group">
-                  <label htmlFor="github_url" className="update-project__label">Lien GitHub</label>
-                  <input type="url" id="github_url" className="update-project__input" placeholder={project?.github_url || ''} value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} />
-                </div>
-                <div className="update-project__group">
-                  <label htmlFor="live_url" className="update-project__label">Site en ligne</label>
-                  <input type="url" id="live_url" className="update-project__input" placeholder={project?.live_url || ''} value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} />
-                </div>
-              </div>
-            </section>
-
-            <section className="update-project__section">
-              <h2 className="update-project__section-title">Technologies</h2>
-
-              <div className="update-project__techs">
-                {technologies.map((tech, index) => (
-                  <span key={index} className="update-project__tech">
-                    {tech}
-                    <button type="button" className="update-project__tech-remove" aria-label="Retirer" onClick={() => removeTech(index)}>X</button>
-                  </span>
-                ))}
-              </div>
-
-              <div className="update-project__add">
-                <input
-                  type="text"
-                  id="techno"
-                  className="update-project__input"
-                  placeholder="Ajouter une technologie"
-                  aria-label="Ajouter une technologie"
-                  value={techInput}
-                  onChange={(e) => setTechInput(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())}
-                />
-                <button type="button" className="update-project__add-button" onClick={addTech}>+ Ajouter</button>
-              </div>
-            </section>
-
-            <div className="update-project__actions">
-              <Bouton as={Link} to={`/projects/${project?.id}`} variant="secondary">
-                Annuler
-              </Bouton>
-              <Bouton type="submit" variant="primary">
-                Enregistrer les modifications
-              </Bouton>
+        <div className="container--small-2">
+          <div className="update-project">
+            <div className="update-project__header">
+              <h1 className="update-project__title">
+                Modifier le <span className="update-project__title-accent">projet</span>.
+              </h1>
             </div>
 
-            {message && <p className={`update-project__message update-project__message--${messageType}`}>{message}</p>}
-            
-          </form>
+            <form className="update-project__form" onSubmit={handleSubmit}>
+              <section className="update-project__section">
+                <h2 className="update-project__section-title">Informations</h2>
+
+                <div className="update-project__group">
+                  <label htmlFor="name" className="update-project__label">Nom du projet</label>
+                  <input type="text" id="name" className="update-project__input" placeholder={project?.name || ''} value={name} onChange={(e) => setName(e.target.value)} />
+                </div>
+
+                <div className="update-project__row">
+                  <div className="update-project__group">
+                    <label htmlFor="type" className="update-project__label">Type</label>
+                    <select id="type" className="update-project__input" value={type} onChange={(e) => setType(e.target.value)}>
+                      <option value="">{project?.type || 'Type'} (actuel)</option>
+                      <option value="Développement Web">Développement Web</option>
+                      <option value="Développement Application">Développement Application</option>
+                      <option value="Autres">Autres</option>
+                    </select>
+                  </div>
+                  <div className="update-project__group">
+                    <label htmlFor="status" className="update-project__label">Statut</label>
+                    <select id="status" className="update-project__input" value={status} onChange={(e) => setStatus(e.target.value)}>
+                      <option value="">{project?.status || 'Statut'} (actuel)</option>
+                      <option value="Terminé">Terminé</option>
+                      <option value="En cours">En cours</option>
+                      <option value="Archivé">Archivé</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="update-project__group">
+                  <label htmlFor="description" className="update-project__label">Description</label>
+                  <textarea id="description" rows="5" className="update-project__input update-project__input--textarea" placeholder={project?.description || ''} value={description} onChange={(e) => setDescription(e.target.value)} />
+                </div>
+              </section>
+
+              <section className="update-project__section">
+                <h2 className="update-project__section-title">Liens et image</h2>
+
+                <div className="update-project__media">
+                  <div className="update-project__group update-project__group--grow">
+                    <label htmlFor="thumbnail" className="update-project__label">Image de présentation (URL)</label>
+                    <input type="text" id="thumbnail" className="update-project__input" placeholder={project?.thumbnail || ''} value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} />
+                  </div>
+                </div>
+
+                <div className="update-project__row">
+                  <div className="update-project__group">
+                    <label htmlFor="github_url" className="update-project__label">Lien GitHub</label>
+                    <input type="url" id="github_url" className="update-project__input" placeholder={project?.github_url || ''} value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} />
+                  </div>
+                  <div className="update-project__group">
+                    <label htmlFor="live_url" className="update-project__label">Site en ligne</label>
+                    <input type="url" id="live_url" className="update-project__input" placeholder={project?.live_url || ''} value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} />
+                  </div>
+                </div>
+              </section>
+
+              <section className="update-project__section">
+                <h2 className="update-project__section-title">Technologies</h2>
+
+                <div className="update-project__techs">
+                  {technologies.map((tech, index) => (
+                    <span key={index} className="update-project__tech">
+                      {tech}
+                      <button type="button" className="update-project__tech-remove" aria-label="Retirer" onClick={() => removeTech(index)}>X</button>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="update-project__add">
+                  <input
+                    type="text"
+                    id="techno"
+                    className="update-project__input"
+                    placeholder="Ajouter une technologie"
+                    aria-label="Ajouter une technologie"
+                    value={techInput}
+                    onChange={(e) => setTechInput(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())}
+                  />
+                  <button type="button" className="update-project__add-button" onClick={addTech}>+ Ajouter</button>
+                </div>
+              </section>
+
+              <div className="update-project__actions">
+                <Bouton as={Link} to={`/projects/${project?.id}`} variant="secondary">
+                  Annuler
+                </Bouton>
+                <Bouton type="submit" variant="primary">
+                  Enregistrer les modifications
+                </Bouton>
+              </div>
+
+              {message && <p className={`update-project__message update-project__message--${messageType}`}>{message}</p>}
+              
+            </form>
+          </div>
         </div>
       </div>
     </>

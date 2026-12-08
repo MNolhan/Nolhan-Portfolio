@@ -32,16 +32,6 @@ hr {
     }
   }
 
-  &__toolbar {
-    margin: $space-md 0 0 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: $space-md;
-    padding: $space-md 0;
-    flex-wrap: wrap;
-  }
-
   &__dialog {
     background-color: $bg-soft;
     border : $border;
@@ -127,7 +117,11 @@ hr {
 
   &__admin {
     display: flex;
+    align-items: center;
+    justify-content: flex-start;
     gap: $space-md;
+    padding: $space-md 0;
+    flex-wrap: wrap;
 
     &-button {
       background-color: $bg-soft;
@@ -168,7 +162,6 @@ hr {
 
   &__actions {
     display: flex;
-    align-items: center;
     justify-content: flex-start;
     gap: $space-md;
     padding: $space-md 0;
@@ -364,13 +357,6 @@ hr {
 }
 
 @media (max-width: $DesktopScreen) {
-  .project-details {
-    &__toolbar {
-      margin: 0;
-      padding: 0;
-    }
-  }
-
   .project-image {
     height: 520px;
   }
@@ -424,21 +410,6 @@ hr {
       overflow-wrap: break-word;
     }
 
-    &__toolbar {
-      flex-direction: column;
-      align-items: flex-start; 
-    }
-    
-    &__admin {
-      align-self: center;
-
-      &-button {
-        display: flex;
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-
     &__description {
       max-width: 100%;
     }
@@ -485,10 +456,11 @@ hr {
   .project-details {
     &__content {
       gap: $space-sm;
-      padding: $space-xs 0;
+      padding: 0;
     }
 
-    &__actions {
+    &__actions,
+    &__admin {
       gap: $space-sm;
       padding: $space-sm 0;
 
