@@ -70,7 +70,7 @@ export default function Apropos() {
   return (
     <div className="container--small" id="apropos">
       <div className="apropos__header">
-        <h1 className="apropos__label">- À Propos</h1>
+        <h2 className="apropos__label">- À Propos</h2>
         <p className="apropos__title">
           {' '}
           Je rends <span className="apropos__title-accent">simple</span> ce qui

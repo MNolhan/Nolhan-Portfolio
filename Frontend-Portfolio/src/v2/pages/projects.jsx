@@ -53,7 +53,7 @@ export default function Projects() {
     <div className="container--small" id="projets">
       <div className="projects">
         <div className="projects__header">
-          <span className="projects__label">- Projets</span>
+          <h2 className="projects__label">- Projets</h2>
           <p className="projects__title">
             Une sélection de mes{' '}
             <span className="projects__title-accent">réalisations</span>.

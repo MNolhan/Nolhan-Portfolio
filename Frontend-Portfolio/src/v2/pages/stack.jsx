@@ -19,7 +19,7 @@ export default function Stack() {
     <div className="container--small" id="stack">
       <div className="stack">
         <div className="stack__header">
-          <h1 className="stack__label">- Stack</h1>
+          <h2 className="stack__label">- Stack</h2>
           <p className="stack__title">
             {' '}
             Les technologies que je{' '}

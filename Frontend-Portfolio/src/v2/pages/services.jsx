@@ -11,7 +11,7 @@ export default function Services() {
     <div className="container--small" id="services">
       <div className="services">
         <div className="services__header">
-          <h1 className="services__label">- Mes Services</h1>
+          <h2 className="services__label">- Mes Services</h2>
           <p className="services__title">
             {' '}
             Une expertise{' '}
