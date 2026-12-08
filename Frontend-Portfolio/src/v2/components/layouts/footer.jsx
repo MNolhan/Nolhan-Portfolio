@@ -23,7 +23,7 @@ export default function Footer() {
           <a href="https://github.com/MNolhan" className="footer__social-link">
             <GithubIcon />
           </a>
-          <a href="mailto:mrt.nolhan@gmail.com" className="footer__social-link">
+          <a href="contact@nolhandev.fr" className="footer__social-link">
             <MailIcon />
           </a>
         </div>

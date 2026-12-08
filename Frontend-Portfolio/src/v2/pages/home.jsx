@@ -51,7 +51,7 @@ export default function Home() {
             </Bouton>
           </div>
 
-          <p className="home__contact">mrt.nolhan@gmail.com - Tours, France</p>
+          <p className="home__contact">contact@nolhandev.fr - Tours, France</p>
         </div>
 
         <div className="home__right">

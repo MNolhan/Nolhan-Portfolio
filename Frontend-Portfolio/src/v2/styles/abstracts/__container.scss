@@ -58,18 +58,14 @@ $container-wide: 1560px;
 
   &-2 {
     @extend %container-base;
-    padding: $space-md $space-2xl;
-
-    @media (max-width: $wideScreen) {
-      padding: $space-xl $space-2xl;
-    }
+    padding: $space-xl $space-2xl;
 
     @media (max-width: $tabletScreen) {
-      padding: $space-xs $space-xs $space-lg;
+      padding: $space-lg $space-xs $space-lg;
     }
 
     @media (max-width: $mobileScreen) {
-      padding: $space-xs $space-xs $space-md;
+      padding: $space-lg $space-xs $space-md;
     }
   }
 }
