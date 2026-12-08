@@ -77,7 +77,7 @@ export default function Contact() {
 
             <CardContact
               Title="Email"
-              information="mrt.nolhan@gmail.com"
+              information="contact@nolhandev.fr"
               Icon={<CopyIcon />}
             />
             <CardContact
