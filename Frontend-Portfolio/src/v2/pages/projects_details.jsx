@@ -131,18 +131,12 @@ export default function ProjectDetails() {
           {project && (
             <div className="project-details__content">
 
-              <div className="project-details__toolbar">
-                <p className="project-details__badge">
-                  <span className="project-details__badge-dot"></span>
-                  Disponible
-                </p>
-                {isAdmin && (
-                  <div className="project-details__admin">
-                    <Link to={`/projects/${project.id}/edit`} className="project-details__admin-button project-details__update"><UpdateIcon /> Mettre à jour le projet</Link>
-                    <button command="show-modal" commandfor="delete-dialog" className="project-details__admin-button project-details__delete"><TrashIcon /> Supprimer le projet</button>
-                  </div>
-                )}
-              </div>
+              {isAdmin && (
+                <div className="project-details__admin">
+                  <Link to={`/projects/${project.id}/edit`} className="project-details__admin-button project-details__update"><UpdateIcon /> Mettre à jour</Link>
+                  <button command="show-modal" commandfor="delete-dialog" className="project-details__admin-button project-details__delete"><TrashIcon /> Supprimer</button>
+                </div>
+              )}
 
               <dialog ref={dialogRef} className="project-details__dialog" id="delete-dialog">
                   <div className="project-details__dialog-icon"><TrashIcon /></div>

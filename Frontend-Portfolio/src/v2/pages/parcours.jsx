@@ -5,7 +5,7 @@ export default function Parcours() {
     <div className="container--small" id="parcours">
       <div className="parcours">
         <div className="parcours__header">
-          <span className="parcours__label">- Parcours</span>
+          <h2 className="parcours__label">- Parcours</h2>
           <p className="parcours__title">
             {' '}
             Mon parcours dans{' '}

@@ -54,7 +54,7 @@ export default function Contact() {
     <div className="container--small" id="contact">
       <div className="contact">
         <div className="contact__header">
-          <span className="contact__label">- Contact</span>
+          <h2 className="contact__label">- Contact</h2>
           <p className="contact__title">
             Un projet en tête ? <br></br> Travaillons{' '}
             <span className="contact__title-accent">ensemble</span>.
