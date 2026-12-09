@@ -19,6 +19,7 @@ import ProjectDetails from '../pages/projects_details'
 import Profil from '../pages/profil'
 import ProjectsCreate from '../pages/projects_create'
 import ProjectsEdit from '../pages/projects_edit'
+import ScrollToTop from '../components/ui/scrolltotop'
 
 import PublicOnlyRoute from '../components/routing/PublicOnlyRoute'
 import AdminOnlyRoute from '../components/routing/AdminOnlyRoute'
@@ -26,6 +27,7 @@ import AdminOnlyRoute from '../components/routing/AdminOnlyRoute'
 export default function AppRouter() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <ScrollWatcher />
       <ReloadTracker />
       <Routes>
