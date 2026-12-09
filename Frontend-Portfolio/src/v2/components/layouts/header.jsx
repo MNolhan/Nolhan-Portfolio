@@ -4,13 +4,14 @@ import { useAuth } from '../../context/AuthContext.jsx'
 import PersonneIcon from '../Icon/personne-icon'
 import BoxArrowRightIcon from '../Icon/Boxarrownright-icon.jsx'
 import ChevronUpIcon from '../Icon/chevronup-icon.jsx'
+import FileTextIcon from '../Icon/filetext-icon.jsx'
 import { Link } from 'react-router-dom'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const closeMenu = () => setIsOpen(false)
 
-  const { user, isLogged, loading, logout } = useAuth()
+  const { user, isLogged, loading, logout, isAdmin } = useAuth()
 
   const handleLogout = async () => {
     await logout()  
@@ -60,6 +61,12 @@ export default function Header() {
               <PersonneIcon/>
               Mon profil
             </Link>
+            {isAdmin && (
+              <Link to="https://devis.nolhandev.fr" className="nav__dropdown-link nav__dropdown-link--devis" target="_blank" rel="noopener noreferrer">
+                <FileTextIcon/>
+                Générer un devis
+              </Link>
+            )}
             <a
               onClick={() => {
                 handleLogout()
