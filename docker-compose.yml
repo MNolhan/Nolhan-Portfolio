@@ -25,8 +25,8 @@ services:
   mysql:
     image: mysql:8.0
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: appdb
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
     ports:
       - "3306:3306"
     volumes:
@@ -42,8 +42,4 @@ services:
 
 volumes:
   portfolio_mysql:
-    external: true
-    name: backend-portfolio_mysql_portfolio
   portfolio_redis:
-    external: true
-    name: backend-portfolio_redis_portfolio
