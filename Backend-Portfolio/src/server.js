@@ -4,6 +4,8 @@ import cors from 'cors';
 import { ensureRedisConnected } from './infra/RedisClient.js';
 import cookieParser from 'cookie-parser';
 
+import './infra/env.js';
+
 //Import Routes
 import CreateUser from './routes/users/CreateUser.js';
 import ReadUser from './routes/users/ReadUser.js';
@@ -27,7 +29,7 @@ const app = express();
 app.set('trust proxy', 1);
 
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174', 'https://www.nolhandev.fr', 'https://nolhandev.fr'],
+    origin: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:8080', 'https://www.nolhandev.fr', 'https://nolhandev.fr'],
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
