@@ -101,7 +101,7 @@ export default function Header() {
   return (
     <div className="navcontainer">
       <header className="nav" id="nav">
-        <a href="#home" className="nav__logo" onClick={closeMenu}>
+        <a href="#" className="nav__logo" onClick={closeMenu}>
           <span className="nav__logo-text">Nolhan</span>
           <span className="nav__logo-accent">Dev</span>
           <span className="nav__logo-text">.</span>
