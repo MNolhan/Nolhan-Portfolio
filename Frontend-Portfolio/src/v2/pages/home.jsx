@@ -35,9 +35,9 @@ export default function Home() {
           </h2>
           <p className="home__description">
             Je conçois des applications web modernes, performantes et bien
-            architecturées - du premier trait d'interface jusqu'à la mise en
-            production. Basé à Tours, je travaille avec des indépendants et des
-            équipes qui veulent du code propre.
+            architecturées, du premier trait d'interface jusqu'à la mise en
+            production. Basé près de Tours, je cherche une alternance et je crée des
+            sites pour les indépendants et les petites entreprises.
           </p>
 
           <div className="home__actions">

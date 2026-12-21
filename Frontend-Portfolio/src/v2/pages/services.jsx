@@ -22,46 +22,46 @@ export default function Services() {
 
         <div className="services__content">
           <CardServices
-            type="Front-end"
-            icon={Developpement}
-            title="Développement Web"
-            Description="Création d'applications web modernes et performantes avec React, Laravel ou Node.js - interfaces rapides et bien structurées."
-            variant="red"
-          />
-          <CardServices
             type="Interface"
             icon={Design}
             title="Web Design"
-            Description="Conception d'interfaces utilisateur élégantes et intuitives, pensées pour capter et retenir l'attention de vos visiteurs."
+            Description="Maquettes et interfaces claires, pensées pour vos visiteurs et adaptées à tous les écrans."
             variant="purple"
           />
           <CardServices
-            type="Mobile"
-            icon={Mobile}
-            title="Applications Mobiles"
-            Description="Développement d'applications mobiles natives et cross-platform, pensées pour offrir une expérience fluide sur Android et iOS."
-            variant="blue"
+            type="Front-end"
+            icon={Developpement}
+            title="Développement Web"
+            Description="Sites et applications web sur mesure, rapides, responsives et bien structurés."
+            variant="red"
           />
           <CardServices
             type="API & Données"
             icon={Backend}
             title="Backend & API"
-            Description="Architecture de bases de données robustes et développement d'API REST solides, pensées pour évoluer avec votre projet."
+            Description="Bases de données et API REST sécurisées, avec gestion des comptes, prêtes à évoluer avec votre projet."
             variant="green"
-          />
-          <CardServices
-            type="Productivité"
-            icon={Automatisation}
-            title="Automatisation"
-            Description="Création de scripts sur mesure pour automatiser vos tâches répétitives et gagner un temps précieux au quotidien."
-            variant="amber"
           />
           <CardServices
             type="Qualité"
             icon={Optimisation}
             title="Optimisation"
-            Description="Amélioration des performances, du SEO et de l'accessibilité pour des sites web plus rapides et mieux référencés."
+            Description="Amélioration de la vitesse, du référencement et de l'accessibilité de votre site."
             variant="red-strong"
+          />
+          <CardServices
+            type="DevOps"
+            icon={Automatisation}
+            title="Déploiement"
+            Description="Mise en ligne de votre site avec Docker, nom de domaine et hébergement, pour qu'il reste en ligne et facile à mettre à jour."
+            variant="amber"
+          />
+          <CardServices
+            type="Intelligence artificielle"
+            icon={Mobile}
+            title="Agents IA"
+            Description="Intégration d'assistants IA dans vos outils, pour répondre à vos clients ou automatiser vos tâches répétitives."
+            variant="blue"
           />
         </div>
       </div>
