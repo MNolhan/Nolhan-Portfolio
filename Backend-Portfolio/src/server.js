@@ -68,6 +68,15 @@ try {
     console.error("Erreur lors de la connexion à Redis:", error);
 }
 
+app.use((req, res, next) => {
+    res.status(404).json({ message: 'Route non trouvée' });
+});
+
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).json({ message: 'Erreur interne du serveur' });
+});
+
 app.listen(process.env.PORT, () => {
     console.log(`Server is running on port ${process.env.PORT}`);
 });
