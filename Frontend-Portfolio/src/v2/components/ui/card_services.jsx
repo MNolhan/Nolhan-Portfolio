@@ -13,7 +13,7 @@ export default function CardServices({
         <p className="card-services__type">{type}</p>
         <div className="card-services__icon">{Icon && <Icon />}</div>
       </div>
-      <h1 className="card-services__title">{title}</h1>
+      <h3 className="card-services__title">{title}</h3>
       <p className="card-services__description">{Description}</p>
     </div>
   )

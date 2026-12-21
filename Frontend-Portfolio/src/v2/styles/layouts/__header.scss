@@ -283,7 +283,8 @@ body:has(.nav__menu--open) {
 
       &-auth {
         display: block;
-        width: 340px;
+        width: 100%;
+        max-width: 340px;
         margin-top: auto;
         padding-top: $space-xl;
       }

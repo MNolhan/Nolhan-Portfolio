@@ -47,11 +47,10 @@ export default function ProjectDetails() {
         } else if (response.status === 404) {
           navigate('/Projet-non-trouve')
           return
-        } 
-
-        console.log(data.message)
+        }
 
       } catch (error) {
+        console.error('Erreur lors de la récupération des détails du projet:', error)
         setMessage(error.message)
       }
     }
@@ -78,12 +77,11 @@ export default function ProjectDetails() {
             return;
         }
 
-        const data = await response.json()
         setMessage("Le projet n'a pas pu être supprimé.")
         setMessageType("error")
 
     } catch (error) {
-        console.log(error.message)
+        console.error(error)
         setMessage("Une erreur est survenue lors de la suppression du projet.")
         setMessageType("error")
     } 
@@ -111,7 +109,7 @@ export default function ProjectDetails() {
         }
 
       } catch (error) {
-        console.log(error.message)
+        console.error(error)
         setReadme("Impossible de charger le README.")
       }
     }
