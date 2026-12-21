@@ -14,7 +14,7 @@ export default function Carroursel() {
     })
       .then((res) => res.json())
       .then((data) => setReload(data.count))
-      .catch(() => setReload('ERROR'))
+      .catch(() => setReload('-'))
   }, [])
 
   // -- Nombre de Jours en Ligne

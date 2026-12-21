@@ -10,9 +10,9 @@ Ce projet est mon portfolio de développeur, mais aussi mon terrain d'entraînem
 
 - Présentation : accueil, à propos, services, stack technique, parcours et projets.
 - Projets : liste filtrable par catégorie, page de détail pour chaque projet, avec le README et les derniers commits récupérés depuis l'API GitHub.
-- Comptes utilisateurs : inscription, connexion et modification du profil. L'authentification repose sur un token JWT stocké dans un cookie httpOnly, avec une expiration d'une heure.
+- Comptes utilisateurs : inscription, connexion et modification du profil. L'authentification repose sur un token JWT stocké dans un cookie httpOnly, avec une expiration de 24h.
 - Rôles : les utilisateurs ont le rôle `USER` par défaut. Les routes de gestion du contenu sont réservées au rôle `ADMIN`.
-- Formulaire de contact : envoi d'un email via Resend, avec une limite d'envoi gérée par Redis et un champ « honeypot » contre les robots.
+- Formulaire de contact : envoi d'un email via Resend.
 - Compteur de visites.
 - Interface responsive, du mobile au grand écran.
 

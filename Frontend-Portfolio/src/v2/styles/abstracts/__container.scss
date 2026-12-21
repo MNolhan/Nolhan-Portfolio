@@ -20,7 +20,7 @@ $container-wide: 1560px;
   padding: $space-5xl $gutter $space-4xl;
 
   @media (max-width: $wideScreen) {
-    padding: $space-2xl $space-4xl;
+    padding: $space-xl $space-4xl;
   }
 
   @media (max-width: $LaptopScreen) {

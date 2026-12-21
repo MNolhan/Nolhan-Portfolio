@@ -81,23 +81,25 @@ export default function Apropos() {
       <div className="apropos__content">
         <div className="apropos__left">
           <p className="apropos__description">
-            Passionné par le développement web depuis plusieurs années, je me
-            suis spécialisé dans la conception d'applications modernes,
-            performantes et évolutives, en explorant aussi bien le front-end
-            que le back-end.<br></br>
+            Développeur{' '}
+            <strong className="apropos__strong">full-stack</strong>, j'aime suivre
+            un projet{' '}
+            <strong className="apropos__strong">de la maquette jusqu'à la mise en production</strong> :
+            interface, back-end, base de données et déploiement, avec une attention
+            constante portée à la qualité du code.<br></br>
             <br></br>
-            Je travaille principalement avec{' '}
-            <strong className="apropos__strong">React</strong>,{' '}
-            <strong className="apropos__strong">Node.js</strong> et{' '}
-            <strong className="apropos__strong">Laravel</strong>, avec une
-            attention constante portée à la qualité du code, à la maintenabilité
-            et aux bonnes pratiques. Un bon produit ne se limite pas à
-            fonctionner : il doit être clair, rapide et agréable à utiliser.
+            Je me forme au{' '}
+            <strong className="apropos__strong">DevOps</strong> (Docker, Linux,
+            CI/CD), que je mets en pratique sur ce portfolio, et je m'intéresse de
+            près aux{' '}
+            <strong className="apropos__strong">agents IA</strong>. Un bon produit
+            ne se limite pas à fonctionner : il doit être clair, rapide et agréable
+            à utiliser.
             <br></br>
             <br></br>
-            Curieux et toujours en quête d'amélioration, j'aime relever des
-            défis techniques et travailler sur des projets qui demandent de la
-            réflexion, de l'architecture et de la créativité.
+            Curieux et perfectionniste, j'aime relever des défis techniques et j'ai
+            envie de travailler en équipe aux côtés de développeurs expérimentés, sur
+            des projets qui demandent de la réflexion et de l'architecture.
           </p>
         </div>
         <div className="apropos__right">
