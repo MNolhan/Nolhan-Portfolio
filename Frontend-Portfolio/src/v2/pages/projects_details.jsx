@@ -47,9 +47,10 @@ export default function ProjectDetails() {
         } else if (response.status === 404) {
           navigate('/Projet-non-trouve')
           return
-        } 
+        }
 
       } catch (error) {
+        console.error('Erreur lors de la récupération des détails du projet:', error)
         setMessage(error.message)
       }
     }
