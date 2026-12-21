@@ -4,8 +4,6 @@ import cors from 'cors';
 import { ensureRedisConnected } from './infra/RedisClient.js';
 import cookieParser from 'cookie-parser';
 
-import './infra/env.js';
-
 //Import Routes
 import CreateUser from './routes/users/CreateUser.js';
 import ReadUser from './routes/users/ReadUser.js';
