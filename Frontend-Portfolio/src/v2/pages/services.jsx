@@ -16,7 +16,7 @@ export default function Services() {
             {' '}
             Une expertise{' '}
             <span className="services__title-accent">complète</span>,<br></br>{' '}
-            du design au déploiment.
+            du design au déploiement.
           </p>
         </div>
 

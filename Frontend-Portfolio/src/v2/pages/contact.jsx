@@ -69,7 +69,7 @@ export default function Contact() {
                 Disponible
               </p>
               <p className="contact-card__info">
-                Ouvert aux missions freelance et de nouvelles opportunitées.
+                Ouvert aux missions freelance et de nouvelles opportunités.
               </p>
               <hr className="contact-card__divider"></hr>
               <p className="contact-card__location">Tours, France</p>

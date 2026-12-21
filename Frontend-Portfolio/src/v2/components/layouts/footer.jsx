@@ -15,7 +15,7 @@ export default function Footer() {
 
         <div className="footer__social">
           <a
-            href="https://www.linkedin.com/in/nolhan-marteau-03455a2ab/"
+            href="https://www.linkedin.com/in/nolhan-marteau/"
             className="footer__social-link"
           >
             <LinkedinIcon />
@@ -23,7 +23,7 @@ export default function Footer() {
           <a href="https://github.com/MNolhan" className="footer__social-link">
             <GithubIcon />
           </a>
-          <a href="contact@nolhandev.fr" className="footer__social-link">
+          <a mailto="contact@nolhandev.fr" className="footer__social-link">
             <MailIcon />
           </a>
         </div>

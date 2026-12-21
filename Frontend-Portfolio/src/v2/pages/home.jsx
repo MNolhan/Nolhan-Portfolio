@@ -23,7 +23,7 @@ export default function Home() {
         <div className="home__left">
           <p className="home__badge">
             <span className="home__badge-dot"></span>
-            Disponible - Fuseau Horaires : UTC+{offsetHeures} (Paris, France)
+            Disponible - Fuseau horaire : UTC+{offsetHeures} (Paris, France)
           </p>
           <h1 className="home__title">
             {message}, je suis <br></br> Nolhan
@@ -60,7 +60,7 @@ export default function Home() {
 
           <div className="home__chip home__chip--1">React</div>
           <div className="home__chip home__chip--2">Node.js</div>
-          <div className="home__chip home__chip--3">Laravel</div>
+          <div className="home__chip home__chip--3">Docker</div>
         </div>
       </div>
 
