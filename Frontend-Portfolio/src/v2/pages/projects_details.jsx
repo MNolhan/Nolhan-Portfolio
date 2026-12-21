@@ -78,7 +78,6 @@ export default function ProjectDetails() {
             return;
         }
 
-        const data = await response.json()
         setMessage("Le projet n'a pas pu être supprimé.")
         setMessageType("error")
 

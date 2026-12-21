@@ -35,6 +35,7 @@ export default function Projects() {
         }
       } catch (error) {
         setMessage('Impossible de contacter le serveur')
+        console.error('Erreur lors de la récupération des projets :', error)
       }
     }
 

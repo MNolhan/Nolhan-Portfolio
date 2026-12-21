@@ -7,17 +7,7 @@ import ChevronUpIcon from '../Icon/chevronup-icon.jsx'
 import FileTextIcon from '../Icon/filetext-icon.jsx'
 import { Link } from 'react-router-dom'
 
-export default function Header() {
-  const [isOpen, setIsOpen] = useState(false)
-  const closeMenu = () => setIsOpen(false)
-
-  const { user, isLogged, loading, logout, isAdmin } = useAuth()
-
-  const handleLogout = async () => {
-    await logout()  
-  }
-
-  const NotLogged = () => {
+const NotLogged = () => {
     return (
       <>
       <Bouton variant="secondary" as={Link} to="/login">
@@ -27,58 +17,64 @@ export default function Header() {
     )
   }
 
-  const Logged = () => {
+const Logged = () => {
+  const { user, logout, isAdmin } = useAuth()
+  const initials = `${user?.firstname?.[0] ?? ''}${user?.name?.[0] ?? ''}`.toUpperCase()
+  const identity = `${user?.firstname} ${user?.name}`
 
-    const initials = `${user?.firstname?.[0] ?? ''}${user?.name?.[0] ?? ''}`.toUpperCase()
-    const identity = `${user?.firstname} ${user?.name}`
+  return (
+    <>
+      <div className="nav__profile-trigger">
+        <Bouton variant="secondary" as="a">
+          {user?.firstname}
+          <span className="nav__chevron">
+            <ChevronUpIcon />
+          </span>
+        </Bouton>
+      </div>
+      <div className="nav__dropdown">
 
-    return (
-      <>
-        <div className="nav__profile-trigger">
-          <Bouton variant="secondary" as="a">
-            {user?.firstname}
-            <span className="nav__chevron">
-              <ChevronUpIcon />
-            </span>
-          </Bouton>
-        </div>
-        <div className="nav__dropdown">
-
-          <div className="nav__dropdown--header">
-            <span className="nav__dropdown--initials">{initials}</span>
-            <div className="nav__dropdown--info">
-              <span className="nav__dropdown--name">{identity}</span>
-              <span className="nav__dropdown--email">{user?.email}</span>
-            </div>
-            <span className={`nav__dropdown-role nav__dropdown-role--${user?.role}`}>{user?.role}</span>
+        <div className="nav__dropdown--header">
+          <span className="nav__dropdown--initials">{initials}</span>
+          <div className="nav__dropdown--info">
+            <span className="nav__dropdown--name">{identity}</span>
+            <span className="nav__dropdown--email">{user?.email}</span>
           </div>
+          <span className={`nav__dropdown-role nav__dropdown-role--${user?.role}`}>{user?.role}</span>
+        </div>
 
-          <div className="nav__dropdown--links">
-            <Link to="/profil" className="nav__dropdown-link nav__dropdown-link--profil">
-              <PersonneIcon/>
-              Mon profil
+        <div className="nav__dropdown--links">
+          <Link to="/profil" className="nav__dropdown-link nav__dropdown-link--profil">
+            <PersonneIcon/>
+            Mon profil
+          </Link>
+          {isAdmin && (
+            <Link to="https://devis.nolhandev.fr" className="nav__dropdown-link nav__dropdown-link--devis" target="_blank" rel="noopener noreferrer">
+              <FileTextIcon/>
+              Générer un devis
             </Link>
-            {isAdmin && (
-              <Link to="https://devis.nolhandev.fr" className="nav__dropdown-link nav__dropdown-link--devis" target="_blank" rel="noopener noreferrer">
-                <FileTextIcon/>
-                Générer un devis
-              </Link>
-            )}
-            <a
-              onClick={() => {
-                handleLogout()
-              }}
-              className="nav__dropdown-link nav__dropdown-link--logout"
-            >
-              <BoxArrowRightIcon />
-              Se déconnecter
-            </a>
-          </div>
-
+          )}
+          <a
+            onClick={() => {
+              logout()
+            }}
+            className="nav__dropdown-link nav__dropdown-link--logout"
+          >
+            <BoxArrowRightIcon />
+            Se déconnecter
+          </a>
         </div>
-      </>
-    )
-  }
+
+      </div>
+    </>
+  )
+}
+
+export default function Header() {
+  const [isOpen, setIsOpen] = useState(false)
+  const closeMenu = () => setIsOpen(false)
+
+  const { isLogged, loading } = useAuth()
 
   // --- User Button ---
 
