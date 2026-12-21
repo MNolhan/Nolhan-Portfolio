@@ -21,10 +21,7 @@ export default function Header() {
     return (
       <>
       <Bouton variant="secondary" as={Link} to="/login">
-        Login
-      </Bouton>
-      <Bouton variant="primary" as={Link} to="/signup">
-        Sign Up
+        Se connecter
       </Bouton>
       </>
     )
