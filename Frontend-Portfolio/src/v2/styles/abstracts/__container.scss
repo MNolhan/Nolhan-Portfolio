@@ -61,11 +61,11 @@ $container-wide: 1560px;
     padding: $space-xl $space-2xl;
 
     @media (max-width: $tabletScreen) {
-      padding: $space-lg $space-xs $space-lg;
+      padding: $space-lg 0 $space-lg;
     }
 
     @media (max-width: $mobileScreen) {
-      padding: $space-xs $space-xs $space-md;
+      padding: $space-xs 0 $space-md;
     }
   }
 }
