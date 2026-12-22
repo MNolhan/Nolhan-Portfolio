@@ -17,18 +17,18 @@ $container-wide: 1560px;
 
 .container {
   @extend %container-base;
-  padding: $space-5xl $gutter $space-4xl;
+  padding: $space-5xl $gutter $space-5xl;
 
   @media (max-width: $wideScreen) {
-    padding: $space-xl $space-4xl;
+    padding: $space-2xl $space-4xl $space-3xl;
   }
 
   @media (max-width: $LaptopScreen) {
-    padding: $space-2xl $space-4xl;
+    padding: $space-xl $space-2xl $space-2xl-plus;
   }
 
   @media (max-width: $tabletScreen) {
-    padding: $space-xl $space-lg $space-2xl;
+    padding: $space-xl $space-lg $space-2xl-plus;
   }
 
   @media (max-width: $mobileScreen) {
