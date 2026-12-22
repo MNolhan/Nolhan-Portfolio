@@ -2,7 +2,6 @@
 @use './abstracts/_container' as *;
 @use './layouts/__header' as *;
 @use './components/__scrollwatcher' as *;
-@use './pages/__home' as *;
 @use './components/__bouton' as *;
 @use './pages/__apropos' as *;
 @use './components/__card_apropos' as *;
@@ -29,6 +28,7 @@
 @use './components/__card_contact' as *;
 @use './pages/__projects_create' as *;
 @use './pages/__projects_edit' as *;
+@use './pages/__home' as *;
 
 *,
 *::before,
