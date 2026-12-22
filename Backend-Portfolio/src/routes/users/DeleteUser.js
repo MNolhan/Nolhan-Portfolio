@@ -9,7 +9,13 @@ router.delete("/", auth, async (req, res) => {
     try {
         const userId = req.user.userId;
 
-        await pool.query("DELETE FROM users WHERE id = ?", [userId]);   
+        await pool.query("DELETE FROM users WHERE id = ?", [userId]);  
+        
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+        });
 
         res.status(204).send();
         

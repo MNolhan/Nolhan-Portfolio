@@ -24,11 +24,11 @@ $container-wide: 1560px;
   }
 
   @media (max-width: $LaptopScreen) {
-    padding: $space-2xl-plus $space-2xl;
+    padding: $space-2xl $space-4xl;
   }
 
   @media (max-width: $tabletScreen) {
-    padding: 0 $space-lg $space-2xl;
+    padding: $space-xl $space-lg $space-2xl;
   }
 
   @media (max-width: $mobileScreen) {

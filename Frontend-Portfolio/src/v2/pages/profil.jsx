@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
 import Bouton from '../components/ui/bouton.jsx'
 import Loader from '../components/ui/loader.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -47,6 +48,7 @@ export default function Profil() {
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState('')
   const [submit, ISSubmitting] = useState(false)
+  const { refreshUser } = useAuth()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -76,6 +78,7 @@ export default function Profil() {
         setName('')
         setEmail('')
         fetchUser()
+        await refreshUser()
       } else {
         setMessage(data.message || 'Une erreur est survenue')
         setMessageType('error')

@@ -43,6 +43,7 @@ app.use('/users', UpdateUser);
 app.use('/users', DeleteUser);
 app.use('/auth/login', LoginUser);
 app.use('/auth/logout', LogoutUser);
+app.use('/users', DeleteUser);
 
 //Routes Projects
 app.use('/projects/count', CountProject);

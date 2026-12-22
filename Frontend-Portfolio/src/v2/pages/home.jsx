@@ -1,6 +1,7 @@
 import Bouton from '../components/ui/bouton'
 import DownloadIcon from '../components/Icon/download-icon'
 import ArrowRightIcon from '../components/Icon/arrowright-icon'
+import ArrowDownIcon from '../components/Icon/arrowdown-icon'
 import Me from '../../assets/NolhanPortfolioPDP.webp'
 import CV from '../../assets/CV.pdf'
 
@@ -21,10 +22,13 @@ export default function Home() {
     <div className="container" id="home">
       <div className="home">
         <div className="home__left">
-          <p className="home__badge">
-            <span className="home__badge-dot"></span>
-            Disponible - Fuseau horaire : UTC+{offsetHeures} (Paris, France)
-          </p>
+          <div className="home__left-header">
+            <img src={Me} alt="Nolhan" className="home__left-header-img" />
+            <p className="home__badge">
+              <span className="home__badge-dot"></span>
+              Disponible - Fuseau horaire : UTC+{offsetHeures}
+            </p>
+          </div>
           <h1 className="home__title">
             {message}, je suis <br></br> Nolhan
             <span className="home__title-accent">.</span>
@@ -41,11 +45,11 @@ export default function Home() {
           </p>
 
           <div className="home__actions">
-            <Bouton variant="primary" as="a" href="#projets">
+            <Bouton variant="primary" className="home__actions-btn" as="a" href="#projets">
               <span>Voir mes projets</span>
               <ArrowRightIcon />
             </Bouton>
-            <Bouton variant="secondary" as="a" href={CV} download>
+            <Bouton variant="secondary" className="home__actions-btn" as="a" href={CV} download>
               <span>Télécharger mon CV</span>
               <DownloadIcon />
             </Bouton>
@@ -65,9 +69,8 @@ export default function Home() {
       </div>
 
       <a href="#apropos" className="home__scroll">
-        <span>Scroller</span>
-        <div className="home__scroll-line">
-          <i></i>
+        <div className="home__scroll-svg">
+          <ArrowDownIcon />
         </div>
       </a>
     </div>

@@ -7,6 +7,8 @@ import ChevronUpIcon from '../Icon/chevronup-icon.jsx'
 import FileTextIcon from '../Icon/filetext-icon.jsx'
 import { Link } from 'react-router-dom'
 
+const API_URL = import.meta.env.VITE_API_URL
+
 const NotLogged = () => {
     return (
       <>
@@ -18,9 +20,26 @@ const NotLogged = () => {
   }
 
 const Logged = () => {
-  const { user, logout, isAdmin } = useAuth()
+  const { user, logout, isAdmin, refreshUser } = useAuth()
   const initials = `${user?.firstname?.[0] ?? ''}${user?.name?.[0] ?? ''}`.toUpperCase()
   const identity = `${user?.firstname} ${user?.name}`
+
+  const handleDeleteAccount = async () => {
+    try {
+      const response = await fetch(`${API_URL}/users`, {
+        method: 'DELETE',
+        credentials: 'include',
+        body: JSON.stringify({userId: user.id}),
+      })
+
+      if (response.ok) {
+        await logout()
+      }
+
+    } catch (error) {
+      console.error('Erreur lors de la suppression du compte :', error)
+    }
+  }
 
   return (
     <>
@@ -35,12 +54,16 @@ const Logged = () => {
       <div className="nav__dropdown">
 
         <div className="nav__dropdown--header">
-          <span className="nav__dropdown--initials">{initials}</span>
-          <div className="nav__dropdown--info">
-            <span className="nav__dropdown--name">{identity}</span>
-            <span className="nav__dropdown--email">{user?.email}</span>
+          <div className="nav__dropdown--user">
+            <span className="nav__dropdown--initials">{initials}</span>
+            <div className="nav__dropdown--info">
+              <span className="nav__dropdown--name">{identity}</span>
+              <span className="nav__dropdown--email">{user?.email}</span>
+            </div>
           </div>
-          <span className={`nav__dropdown-role nav__dropdown-role--${user?.role}`}>{user?.role}</span>
+          <div className="nav__dropdown--role">
+            <span className={`nav__dropdown-role nav__dropdown-role--${user?.role}`}>{user?.role}</span>
+          </div>
         </div>
 
         <div className="nav__dropdown--links">
@@ -62,6 +85,15 @@ const Logged = () => {
           >
             <BoxArrowRightIcon />
             Se déconnecter
+          </a>
+          <a
+            onClick={() => {
+              handleDeleteAccount()
+            }}
+            className="nav__dropdown-link nav__dropdown-link--delete"
+          >
+            <PersonneIcon/>
+            Supprimer le compte
           </a>
         </div>
 
