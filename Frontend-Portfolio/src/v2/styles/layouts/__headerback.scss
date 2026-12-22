@@ -2,9 +2,11 @@
 
 .header-back {
   display: flex;
+  align-items: center;
   font-family: $font-family;
   padding: $space-xl $space-2xl;
   justify-content: space-between;
+  height: 95px;
 
   &__nav {
     display: flex;
