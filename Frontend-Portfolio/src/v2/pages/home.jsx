@@ -22,13 +22,10 @@ export default function Home() {
     <div className="container" id="home">
       <div className="home">
         <div className="home__left">
-          <div className="home__left-header">
-            <img src={Me} alt="Nolhan" className="home__left-header-img" />
-            <p className="home__badge">
-              <span className="home__badge-dot"></span>
-              Disponible - Fuseau horaire : UTC+{offsetHeures}
-            </p>
-          </div>
+          <p className="home__badge">
+            <span className="home__badge-dot"></span>
+            Disponible - Fuseau horaire : UTC+{offsetHeures}
+          </p>
           <h1 className="home__title">
             {message}, je suis <br></br> Nolhan
             <span className="home__title-accent">.</span>

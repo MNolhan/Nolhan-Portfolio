@@ -7,26 +7,6 @@
   gap: $space-2xl;
   align-content: center;
 
-  &__left {
-    display: flex;
-    flex-direction: column;
-
-    &-header {
-      display: flex;
-      align-items: center;
-      gap: $space-md;
-
-      &-img {
-        display: none;
-        width: 88px;
-        height: 88px;
-        border-radius: $radius-circle;
-        object-fit: cover;
-        border: 2px solid rgba($textred, 0.5);
-      }
-    }
-  }
-
   &__badge {
     width: fit-content;
     display: flex;
@@ -289,24 +269,11 @@
     &__right {
       display: none;
     }
-
-    &__left {
-      &-header {
-        &-img {
-          display: block;
-        }
-      }
-    }
-
   }
 }
 
 @media (max-width: $mobileScreen) {
   .home {
-    &__right{
-      display: none;
-    }
-
     &__contact {
       display: none;
     }
