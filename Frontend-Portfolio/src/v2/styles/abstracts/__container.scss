@@ -65,7 +65,7 @@ $container-wide: 1560px;
     }
 
     @media (max-width: $mobileScreen) {
-      padding: $space-lg $space-xs $space-md;
+      padding: $space-xs $space-xs $space-md;
     }
   }
 }
