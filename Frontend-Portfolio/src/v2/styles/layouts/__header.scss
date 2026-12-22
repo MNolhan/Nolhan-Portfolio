@@ -124,10 +124,16 @@
     &--header {
       display: flex;
       align-items: center;
-      gap: $space-sm;
+      justify-content: space-between;
       padding: $space-sm 0 $space-lg;
       border-bottom: $border;
       font-family: $font-family;
+    }
+
+    &--user {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
     }
 
     &--initials {
@@ -198,7 +204,8 @@
         border: $border;
       }
 
-      &--logout {
+      &--logout,
+      &--delete {
         border: $border;
         color: $textred-soft;
       }
