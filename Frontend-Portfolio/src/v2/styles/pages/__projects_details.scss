@@ -256,7 +256,7 @@ hr {
     font-family: $font-family;
     color: $textColor-dim;
     line-height: $lh-base;
-    margin: $space-xl 0;
+    margin: $space-xl 0 0;
 
     h1,
     h2,
@@ -432,7 +432,7 @@ hr {
     }
 
     &__readme {
-      margin: $space-lg 0;
+      margin: $space-lg 0 0;
 
       &-title {
         font-size: $fs-xl;

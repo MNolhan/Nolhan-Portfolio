@@ -249,7 +249,7 @@ export default function ProjectDetails() {
             </div>
           )}
 
-          <p className="project-details__message">{message}</p>
+          { message && <p className="project-details__message">{message}</p> }
 
         </div>
       </div>
