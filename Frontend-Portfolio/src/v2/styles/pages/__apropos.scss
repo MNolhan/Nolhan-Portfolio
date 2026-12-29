@@ -39,10 +39,22 @@
 
   &__description {
     font-size: $fs-lg;
-    color: $textColor-dim;
     font-family: $font-family;
     font-weight: $fw-regular;
     line-height: $lh-relaxed;
+
+    span {
+      color: $textColor-dim;
+      opacity: 0.1;
+      filter: blur(1px);
+      transition: $transition-slow;
+    }
+
+    span.actif {
+      color: $textColor;
+      filter: blur(0);
+      opacity: 1;
+    }
   }
 
   &__right {

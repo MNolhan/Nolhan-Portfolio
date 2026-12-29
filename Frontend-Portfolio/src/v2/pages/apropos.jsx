@@ -1,9 +1,40 @@
 import CardApropos from '../components/ui/card_apropos'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 const API_URL = import.meta.env.VITE_API_URL
 
+function Mots({ children }) {
+  return children
+    .split(/(\s+)/)
+    .map((mot, i) => (mot.trim() ? <span key={i}>{mot}</span> : mot))
+}
+
 export default function Apropos() {
+
+  // -- Animation Description
+  
+  const descriptionRef = useRef(null)
+
+  useEffect(() => {
+    const p = descriptionRef.current
+    const mots = p.querySelectorAll('span')
+
+    function animer() {
+      const pos = p.getBoundingClientRect()
+      const ecran = window.innerHeight
+      const avancement = (ecran * 0.8 - pos.top) / (pos.height * 0.1 + ecran * 0.4)
+
+      mots.forEach((mot, i) => {
+        mot.classList.toggle('actif', i / mots.length < avancement)
+      })
+    }
+
+    animer()
+    window.addEventListener('scroll', animer)
+    return () => window.removeEventListener('scroll', animer)
+  }, [])
+
+  
   // -- Count Project
 
   const [count, setCount] = useState('')
@@ -80,26 +111,35 @@ export default function Apropos() {
 
       <div className="apropos__content">
         <div className="apropos__left">
-          <p className="apropos__description">
-            Développeur{' '}
-            <strong className="apropos__strong">full-stack</strong>, j'aime suivre
-            un projet{' '}
-            <strong className="apropos__strong">de la maquette jusqu'à la mise en production</strong> :
-            interface, back-end, base de données et déploiement, avec une attention
-            constante portée à la qualité du code.<br></br>
-            <br></br>
-            Je me forme au{' '}
-            <strong className="apropos__strong">DevOps</strong> (Docker, Linux,
-            CI/CD), que je mets en pratique sur ce portfolio, et je m'intéresse de
-            près aux{' '}
-            <strong className="apropos__strong">agents IA</strong>. Un bon produit
-            ne se limite pas à fonctionner : il doit être clair, rapide et agréable
-            à utiliser.
-            <br></br>
-            <br></br>
-            Curieux et perfectionniste, j'aime relever des défis techniques et j'ai
-            envie de travailler en équipe aux côtés de développeurs expérimentés, sur
-            des projets qui demandent de la réflexion et de l'architecture.
+          <p className="apropos__description" ref={descriptionRef}>
+            <Mots>Développeur</Mots>{' '}
+            <strong><Mots>full-stack</Mots></strong>
+            <Mots>, j'aime suivre un projet</Mots>{' '}
+            <strong><Mots>de la maquette jusqu'à la mise en production</Mots></strong>{' '}
+            <Mots>
+              : interface, back-end, base de données et déploiement, avec une attention
+              constante portée à la qualité du code.
+            </Mots>
+            <br />
+            <br />
+            <Mots>Je me forme au</Mots>{' '}
+            <strong><Mots>DevOps</Mots></strong>{' '}
+            <Mots>
+              (Docker, Linux, CI/CD), que je mets en pratique sur ce portfolio, et je
+              m'intéresse de près aux
+            </Mots>{' '}
+            <strong><Mots>agents IA</Mots></strong>
+            <Mots>
+              . Un bon produit ne se limite pas à fonctionner : il doit être clair, rapide
+              et agréable à utiliser.
+            </Mots>
+            <br />
+            <br />
+            <Mots>
+              Curieux et perfectionniste, j'aime relever des défis techniques et j'ai envie
+              de travailler en équipe aux côtés de développeurs expérimentés, sur des
+              projets qui demandent de la réflexion et de l'architecture.
+            </Mots>
           </p>
         </div>
         <div className="apropos__right">
