@@ -112,6 +112,10 @@
       align-items: center;
     }
 
+    &__filter {
+      gap: $space-sm;
+    }
+
     &__message {
       font-size: $fs-sm;
     }
@@ -134,12 +138,25 @@
       }
     }
 
+    &__filter {
+      gap: $space-xs;
+    }
+
     &__add { 
       font-size: $fs-sm;
     }
 
     &__message {
       font-size: $fs-md;
+    }
+  }
+}
+
+@media (max-width: $mobileScreen) {
+  .projects {
+    &__toolbar {
+      flex-wrap: wrap;
+      row-gap: $space-xs;
     }
   }
 }
