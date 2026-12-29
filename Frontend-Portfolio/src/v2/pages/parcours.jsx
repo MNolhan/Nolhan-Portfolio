@@ -29,7 +29,7 @@ export default function Parcours() {
           <CardParcours
             date="2024 - 2026"
             title="Développeur d'applications métier"
-            sub="SKF Saint-Cyr-sur-Loire"
+            sub="SKF"
             description="Alternance en développement d'applications métier low-code, au service d'un environnement industriel, automatisation de processus internes et intégration avec les systèmes existants."
           />
           <CardParcours
