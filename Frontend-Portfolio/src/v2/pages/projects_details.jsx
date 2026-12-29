@@ -124,8 +124,7 @@ export default function ProjectDetails() {
       <div className="detailsprojectcontainer">
         <HeaderBack />
 
-        <div className="container--small-2">
-
+        <div className="container container-page">
           {project && (
             <div className="project-details__content">
 
@@ -248,9 +247,7 @@ export default function ProjectDetails() {
               </div>
             </div>
           )}
-
           { message && <p className="project-details__message">{message}</p> }
-
         </div>
       </div>
     </>

@@ -123,7 +123,7 @@ export default function UpdateProject() {
       <div className="authcontainer">
         <HeaderBack />
 
-        <div className="container--small-2">
+        <div className="container container-page">
           <div className="update-project">
             <div className="update-project__header">
               <h1 className="update-project__title">

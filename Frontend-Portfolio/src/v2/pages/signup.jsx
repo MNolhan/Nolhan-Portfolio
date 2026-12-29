@@ -73,114 +73,115 @@ export default function Signup() {
       <Loader />
       <title>NolhanDev - Inscription</title>
       <div className="authcontainer">
-        <div className="signup">
-          <HeaderBack />
+        <HeaderBack />
+        <div className="container container-page--auth">
+          <div className="signup">
+            <div className="signup__content">
+              <h2 className="signup__logo">
+                Nolhan<span className="signup__logo-accent">Dev</span>.
+              </h2>
+              <h1 className="signup__title">
+                Bienvenue sur mon <span className="signup__title-accent">site</span>
+                .
+              </h1>
+              <p className="signup__subtitle">
+                Veuillez créer un compte pour continuer.
+              </p>
 
-          <div className="signup__content">
-            <h2 className="signup__logo">
-              Nolhan<span className="signup__logo-accent">Dev</span>.
-            </h2>
-            <h1 className="signup__title">
-              Bienvenue sur mon <span className="signup__title-accent">site</span>
-              .
-            </h1>
-            <p className="signup__subtitle">
-              Veuillez créer un compte pour continuer.
-            </p>
-
-            <form className="signup__form" onSubmit={handleSubmit}>
-              <div className="signup__group">
-                <label htmlFor="firstname" className="signup__label">
-                  Prénom
-                </label>
-                <input
-                  type="text"
-                  id="firstname"
-                  name="firstname"
-                  className="signup__input"
-                  placeholder="Entrez votre prénom"
-                  value={firstname}
-                  onChange={(e) => setFirstname(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="signup__group">
-                <label htmlFor="name" className="signup__label">
-                  Nom
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  className="signup__input"
-                  placeholder="Entrez votre nom"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="signup__group">
-                <label htmlFor="email" className="signup__label">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="signup__input"
-                  placeholder="Entrez votre email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="signup__group">
-                <label htmlFor="password" className="signup__label">
-                  Mot de passe
-                </label>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  id="password"
-                  name="password"
-                  className="signup__input"
-                  placeholder="Entrez votre mot de passe"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-                <div className="signup__show-password">
-                  <input
-                    type="checkbox"
-                    id="showPassword"
-                    onChange={(e) => setShowPassword(e.target.checked)}
-                  />
-                  <label
-                    htmlFor="showPassword"
-                    className="signup__label--password"
-                  >
-                    Afficher le mot de passe
+              <form className="signup__form" onSubmit={handleSubmit}>
+                <div className="signup__group">
+                  <label htmlFor="firstname" className="signup__label">
+                    Prénom
                   </label>
+                  <input
+                    type="text"
+                    id="firstname"
+                    name="firstname"
+                    className="signup__input"
+                    placeholder="Entrez votre prénom"
+                    value={firstname}
+                    onChange={(e) => setFirstname(e.target.value)}
+                    required
+                  />
                 </div>
-              </div>
 
-              <Bouton type="submit" disabled={submit} variant="primary">
-                S'inscrire
-              </Bouton>
+                <div className="signup__group">
+                  <label htmlFor="name" className="signup__label">
+                    Nom
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    className="signup__input"
+                    placeholder="Entrez votre nom"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                  />
+                </div>
 
-            </form>
+                <div className="signup__group">
+                  <label htmlFor="email" className="signup__label">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    className="signup__input"
+                    placeholder="Entrez votre email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
 
-            {message && <p className={`signup__message signup__message--${messageType}`}>{message}</p>}
-            
-            <p className="signup__switch">
-              {' '}
-              Déjà un compte ?{' '}
-              <a className="signup__switch-accent" href="/login">
-                Se connecter
-              </a>
-            </p>
+                <div className="signup__group">
+                  <label htmlFor="password" className="signup__label">
+                    Mot de passe
+                  </label>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    id="password"
+                    name="password"
+                    className="signup__input"
+                    placeholder="Entrez votre mot de passe"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                  <div className="signup__show-password">
+                    <input
+                      type="checkbox"
+                      id="showPassword"
+                      onChange={(e) => setShowPassword(e.target.checked)}
+                    />
+                    <label
+                      htmlFor="showPassword"
+                      className="signup__label--password"
+                    >
+                      Afficher le mot de passe
+                    </label>
+                  </div>
+                </div>
+
+                <Bouton type="submit" disabled={submit} variant="primary">
+                  S'inscrire
+                </Bouton>
+
+              </form>
+
+              {message && <p className={`signup__message signup__message--${messageType}`}>{message}</p>}
+              
+              <p className="signup__switch">
+                {' '}
+                Déjà un compte ?{' '}
+                <a className="signup__switch-accent" href="/login">
+                  Se connecter
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </div>

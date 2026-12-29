@@ -68,7 +68,7 @@ export default function Apropos() {
   }
 
   return (
-    <div className="container--small" id="apropos">
+    <div className="container container-section" id="apropos">
       <div className="apropos__header">
         <h2 className="apropos__label">- À Propos</h2>
         <p className="apropos__title">

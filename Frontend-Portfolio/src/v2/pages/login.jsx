@@ -65,80 +65,82 @@ export default function Login() {
       <Loader />
       <title>NolhanDev - Connexion</title>
       <div className="authcontainer">
-        <div className="login">
-          <HeaderBack />
+        <HeaderBack />
 
-          <div className="login__content">
-            <h2 className="login__logo">
-              Nolhan<span className="login__logo-accent">Dev</span>.
-            </h2>
-            <h1 className="login__title">
-              Content de te <span className="login__title-accent">revoir</span>.
-            </h1>
-            <p className="login__subtitle">
-              Veuillez vous connecter pour continuer.
-            </p>
+        <div className="container container-page--auth">
+          <div className="login">
+            <div className="login__content">
+              <h2 className="login__logo">
+                Nolhan<span className="login__logo-accent">Dev</span>.
+              </h2>
+              <h1 className="login__title">
+                Content de te <span className="login__title-accent">revoir</span>.
+              </h1>
+              <p className="login__subtitle">
+                Veuillez vous connecter pour continuer.
+              </p>
 
-            <form className="login__form" onSubmit={handleSubmit}>
-              <div className="login__group">
-                <label htmlFor="email" className="login__label">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="login__input"
-                  placeholder="Entrez votre email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="login__group">
-                <label htmlFor="password" className="login__label">
-                  Mot de passe
-                </label>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  id="password"
-                  name="password"
-                  className="login__input"
-                  placeholder="Entrez votre mot de passe"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-                <div className="login__show-password">
-                  <input
-                    type="checkbox"
-                    id="showPassword"
-                    onChange={(e) => setShowPassword(e.target.checked)}
-                  />
-                  <label
-                    htmlFor="showPassword"
-                    className="login__label--password"
-                  >
-                    Afficher le mot de passe
+              <form className="login__form" onSubmit={handleSubmit}>
+                <div className="login__group">
+                  <label htmlFor="email" className="login__label">
+                    Email
                   </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    className="login__input"
+                    placeholder="Entrez votre email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
                 </div>
-              </div>
 
-              <Bouton type="submit" disabled={submit} variant="primary">
-                Se connecter
-              </Bouton>
+                <div className="login__group">
+                  <label htmlFor="password" className="login__label">
+                    Mot de passe
+                  </label>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    id="password"
+                    name="password"
+                    className="login__input"
+                    placeholder="Entrez votre mot de passe"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                  <div className="login__show-password">
+                    <input
+                      type="checkbox"
+                      id="showPassword"
+                      onChange={(e) => setShowPassword(e.target.checked)}
+                    />
+                    <label
+                      htmlFor="showPassword"
+                      className="login__label--password"
+                    >
+                      Afficher le mot de passe
+                    </label>
+                  </div>
+                </div>
 
-            </form>
+                <Bouton type="submit" disabled={submit} variant="primary">
+                  Se connecter
+                </Bouton>
 
-            {message && <p className={`login__message login__message--${messageType}`}>{message}</p>}
-            <p className="login__switch">
-              {' '}
-              Pas encore de compte ?{' '}
-              <a className="login__switch-accent" href="/signup">
-                Créer un compte
-              </a>
-            </p>
+              </form>
+
+              {message && <p className={`login__message login__message--${messageType}`}>{message}</p>}
+              <p className="login__switch">
+                {' '}
+                Pas encore de compte ?{' '}
+                <a className="login__switch-accent" href="/signup">
+                  Créer un compte
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </div>

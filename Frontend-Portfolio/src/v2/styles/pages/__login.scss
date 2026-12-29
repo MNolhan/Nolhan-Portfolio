@@ -2,7 +2,8 @@
 
 .login {
   font-family: $font-family;
-  min-height: 95vh;
+  min-height: calc(100vh - #{$header-height});
+  padding-bottom: $header-height;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -22,6 +23,7 @@
 
   &__logo {
     font-size: $fs-xl;
+    margin: $space-md;
 
     &-accent {
       color: $textred;
@@ -121,7 +123,7 @@
   &__switch {
     font-size: $fs-sm;
     font-weight: $fw-regular;
-    margin: $space-xs 0 $space-lg 0;
+    margin: $space-xs 0 $space-md 0;
     color: $textColor-dim;
 
     &-accent {

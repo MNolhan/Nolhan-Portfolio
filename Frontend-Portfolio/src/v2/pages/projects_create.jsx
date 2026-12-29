@@ -90,7 +90,7 @@ export default function CreateProject() {
       <div className="authcontainer">
         <HeaderBack />
 
-        <div className="container--small-2">
+        <div className="container container-page">
           <div className="create-project">
             <div className="create-project__header">
               <h1 className="create-project__title">
