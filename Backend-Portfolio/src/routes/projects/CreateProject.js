@@ -8,7 +8,7 @@ const router = express.Router();
 
 const projectSchema = z.object({
     name: z.string().min(1).max(255),
-    type: z.enum(["Développement Web", "Développement Application", "Autres"]).default("Autres"),
+    type: z.enum(["Full-stack", "Front-end", "Mobile", "Autres"]).default("Autres"),
     description: z.string().min(1).max(5000),
     status: z.enum(["Terminé", "En cours", "Archivé"]).default("Terminé"),
     live_url: z.string().url().max(500).optional(),

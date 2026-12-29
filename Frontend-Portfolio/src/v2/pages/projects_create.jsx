@@ -114,8 +114,9 @@ export default function CreateProject() {
                   <div className="create-project__group">
                     <label htmlFor="type" className="create-project__label">Type</label>
                     <select id="type" name="type" className="create-project__input" value={type} onChange={(e) => setType(e.target.value)}>
-                      <option>Développement Web</option>
-                      <option>Développement Application</option>
+                      <option>Full-stack</option>
+                      <option>Front-end</option>
+                      <option>Mobile</option>
                       <option>Autres</option>
                     </select>
                   </div>

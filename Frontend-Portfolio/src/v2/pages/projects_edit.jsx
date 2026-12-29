@@ -7,6 +7,9 @@ import Loader from '../components/ui/loader.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL
 
+const TYPES = ['Full-stack', 'Front-end', 'Mobile', 'Autres']
+const STATUTS = ['En cours', 'Terminé', 'Archivé']
+
 export default function UpdateProject() {
   const { id } = useParams()
   const navigate = useNavigate()
@@ -41,6 +44,8 @@ export default function UpdateProject() {
 
         if (response.ok) {
           setProject(data)
+          setStatus(data.status)
+          setType(data.type)
           setTechnologies(data.technologies ?? [])
           return
         }
@@ -144,19 +149,17 @@ export default function UpdateProject() {
                   <div className="update-project__group">
                     <label htmlFor="type" className="update-project__label">Type</label>
                     <select id="type" className="update-project__input" value={type} onChange={(e) => setType(e.target.value)}>
-                      <option value="">{project?.type || 'Type'} (actuel)</option>
-                      <option value="Développement Web">Développement Web</option>
-                      <option value="Développement Application">Développement Application</option>
-                      <option value="Autres">Autres</option>
+                      {TYPES.map((t) => (
+                        <option key={t} value={t}>{t}</option>
+                      ))}
                     </select>
                   </div>
                   <div className="update-project__group">
                     <label htmlFor="status" className="update-project__label">Statut</label>
                     <select id="status" className="update-project__input" value={status} onChange={(e) => setStatus(e.target.value)}>
-                      <option value="">{project?.status || 'Statut'} (actuel)</option>
-                      <option value="Terminé">Terminé</option>
-                      <option value="En cours">En cours</option>
-                      <option value="Archivé">Archivé</option>
+                      {STATUTS.map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
                     </select>
                   </div>
                 </div>
