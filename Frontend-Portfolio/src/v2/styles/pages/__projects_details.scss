@@ -82,7 +82,7 @@ hr {
       display: flex;
       justify-content: center;
       gap: $space-md;
-      padding: $space-md 0 0 0;
+      margin: $space-sm 0;
     }
 
     &::backdrop {
@@ -120,7 +120,7 @@ hr {
     align-items: center;
     justify-content: flex-start;
     gap: $space-md;
-    padding: 0 0 $space-xs ;
+    margin: 0 0 $space-sm;
     flex-wrap: wrap;
 
     &-button {
@@ -164,7 +164,7 @@ hr {
     display: flex;
     justify-content: flex-start;
     gap: $space-md;
-    padding: $space-md 0;
+    margin: $space-sm 0;
     flex-wrap: wrap;
   }
 
@@ -416,7 +416,7 @@ hr {
     }
 
     &__details {
-      margin: $space-lg 0;
+      margin: 0;
     }
 
     &__detail {
@@ -442,6 +442,11 @@ hr {
         padding: $space-lg;
       }
     }
+
+    &__actions,
+    &__admin {
+      gap: $space-xs;
+    }
   }
 
   .project-image {
@@ -460,12 +465,10 @@ hr {
       padding: 0;
     }
 
-    &__actions,
-    &__admin {
-      gap: $space-sm;
-
-      > * {
-        max-width: 100%;
+    &__actions {
+      &-btn {
+        width: 100%;
+        justify-content: space-between;  
       }
     }
 

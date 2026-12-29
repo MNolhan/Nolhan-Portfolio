@@ -51,7 +51,7 @@ export default function Projects() {
   }
 
   return (
-    <div className="container--small" id="projets">
+    <div className="container container-section" id="projets">
       <div className="projects">
         <div className="projects__header">
           <h2 className="projects__label">- Projets</h2>

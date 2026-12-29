@@ -124,8 +124,7 @@ export default function ProjectDetails() {
       <div className="detailsprojectcontainer">
         <HeaderBack />
 
-        <div className="container--small-2">
-
+        <div className="container container-page">
           {project && (
             <div className="project-details__content">
 
@@ -168,13 +167,13 @@ export default function ProjectDetails() {
 
               <div className="project-details__actions">
                 {project.live_url ? (
-                  <Bouton variant="primary" as="a" href={project.live_url}>
+                  <Bouton variant="primary" as="a" className="project-details__actions-btn" href={project.live_url}>
                     Découvrez le projet <ArrowRightIcon />
                   </Bouton>
                 ) : null}
 
                 {project.github_url ? (
-                  <Bouton variant="secondary" as="a" href={project.github_url}>
+                  <Bouton variant="secondary" className="project-details__actions-btn" as="a" href={project.github_url}>
                     Github <ArrowRightIcon />
                   </Bouton>
                 ) : null}
@@ -248,9 +247,7 @@ export default function ProjectDetails() {
               </div>
             </div>
           )}
-
           { message && <p className="project-details__message">{message}</p> }
-
         </div>
       </div>
     </>

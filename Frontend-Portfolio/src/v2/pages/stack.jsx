@@ -16,7 +16,7 @@ export default function Stack() {
   }, [])
 
   return (
-    <div className="container--small" id="stack">
+    <div className="container container-section" id="stack">
       <div className="stack">
         <div className="stack__header">
           <h2 className="stack__label">- Stack</h2>

@@ -8,7 +8,7 @@ import Mobile from '../components/Icon/mobiledev-icon'
 
 export default function Services() {
   return (
-    <div className="container--small" id="services">
+    <div className="container container-section" id="services">
       <div className="services">
         <div className="services__header">
           <h2 className="services__label">- Mes Services</h2>

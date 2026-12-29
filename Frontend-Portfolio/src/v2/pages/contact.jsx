@@ -51,7 +51,7 @@ export default function Contact() {
   }
 
   return (
-    <div className="container--small" id="contact">
+    <div className="container-section container-section--last" id="contact">
       <div className="contact">
         <div className="contact__header">
           <h2 className="contact__label">- Contact</h2>

@@ -2,7 +2,7 @@ import CardParcours from '../components/ui/card_parcours'
 
 export default function Parcours() {
   return (
-    <div className="container--small" id="parcours">
+    <div className="container container-section" id="parcours">
       <div className="parcours">
         <div className="parcours__header">
           <h2 className="parcours__label">- Parcours</h2>
