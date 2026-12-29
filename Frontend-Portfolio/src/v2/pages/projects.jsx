@@ -81,12 +81,6 @@ export default function Projects() {
             >
               Front-end
             </button>
-            <button 
-              className={`projects__toolbar-button ${filter === 'Développement Application' ? 'active' : ''}`}
-              onClick={() => handleFilterChange('Développement Application')}
-            >
-              Mobile
-            </button>
           </div>
           {isAdmin && (
             <Link to="/projects/new" className="projects__toolbar-button projects__add"><PlusIcon /></Link>
