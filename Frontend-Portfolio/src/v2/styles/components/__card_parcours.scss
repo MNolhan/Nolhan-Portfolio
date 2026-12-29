@@ -109,6 +109,10 @@
     width: 85%;
     flex-direction: column;
 
+    &__date {
+      margin: 0 0 $space-xs 0;
+    }
+
     &__left {
       width: 100%;
       margin-bottom: $space-md;

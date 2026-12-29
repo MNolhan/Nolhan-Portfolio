@@ -12,7 +12,7 @@ const idSchema = z.object({
 
 const projectSchema = z.object({
     name: z.string().min(1).max(255).optional(),
-    type: z.enum(["Développement Web", "Développement Application", "Autres"]).optional(),
+    type: z.enum(["Full-stack", "Front-end", "Mobile", "Autres"]).optional(),
     description: z.string().min(1).max(5000).optional(),
     status: z.enum(["Terminé", "En cours", "Archivé"]).optional(),
     thumbnail: z.string().max(500).nullable().optional(),

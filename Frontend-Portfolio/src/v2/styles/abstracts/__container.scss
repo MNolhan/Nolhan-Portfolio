@@ -18,7 +18,7 @@ $container-wide: 1560px;
 .container {
   &-hero{
     @extend %container-base;
-    padding: $space-5xl $gutter $space-5xl;
+    padding: $space-6xl $gutter $space-5xl;
 
     @media (max-width: $wideScreen) {
       padding: $space-2xl $space-4xl $space-3xl;

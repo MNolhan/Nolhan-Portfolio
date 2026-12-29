@@ -70,10 +70,16 @@ export default function Projects() {
               Tous
             </button>
             <button
-              className={`projects__toolbar-button ${filter === 'Développement Web' ? 'active' : ''}`}
-              onClick={() => handleFilterChange('Développement Web')}
+              className={`projects__toolbar-button ${filter === 'Full-stack' ? 'active' : ''}`}
+              onClick={() => handleFilterChange('Full-stack')}
             >
-              Web
+              Full-stack
+            </button>
+            <button
+              className={`projects__toolbar-button ${filter === 'Front-end' ? 'active' : ''}`}
+              onClick={() => handleFilterChange('Front-end')}
+            >
+              Front-end
             </button>
             <button 
               className={`projects__toolbar-button ${filter === 'Développement Application' ? 'active' : ''}`}
