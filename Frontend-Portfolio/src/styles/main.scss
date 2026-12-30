@@ -29,6 +29,7 @@
 @use './pages/__projects_create' as *;
 @use './pages/__projects_edit' as *;
 @use './pages/__home' as *;
+@use './pages/__info_legale' as *;
 
 *,
 *::before,
@@ -44,6 +45,7 @@
 body {
   margin: 0;
   background-color: $bg;
+  font-family: $font-family;
 }
 
 html {
