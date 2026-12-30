@@ -222,11 +222,10 @@ Nolhan-Portfolio/
 ├── Frontend-Portfolio/
 │   ├── src/
 │   │   ├── assets/         # images, CV
-│   │   └── v2/
-│   │       ├── components/ # composants réutilisables
-│   │       ├── pages/      # pages et sections du site
-│   │       ├── router/     # routes de l'application
-│   │       └── styles/     # SCSS : variables, composants, layouts, pages
+│   │   ├── components/     # composants réutilisables
+│   │   ├── pages/          # pages et sections du site
+│   │   ├── router/         # routes de l'application
+│   │   └── styles/         # SCSS : variables, composants, layouts, pages
 │   ├── Dockerfile          # build avec Node, service avec nginx
 │   ├── nginx.conf.template
 │   └── .env.example
