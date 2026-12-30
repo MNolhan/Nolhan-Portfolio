@@ -1,7 +1,6 @@
 @use '../abstracts/_variables' as *;
 
 .infolegale {
-
     &__content {
         display: flex;
         flex-direction: column;
@@ -52,5 +51,73 @@
 
     &__list {
         margin: 0;
+    }
+}
+
+@media (max-width: $wideScreen) {
+    .infolegale {
+        &__title {
+            &--main{
+                font-size: $fs-6xl;
+            }
+        }
+    }
+}
+
+@media (max-width: $LaptopScreen) {
+    .infolegale {
+        &__title {
+            &--main{
+                font-size: $fs-5xl;
+            }
+        }
+
+        &__content {
+            gap: $space-xl;
+        }
+
+        &__subtitle {
+            font-size: $fs-sm;
+        }
+
+        &__text {
+            font-size: $fs-sm;
+        }
+    }
+}
+
+@media (max-width: $tabletScreen) {
+    .infolegale {
+        &__title {
+            font-size: $fs-2xl;
+
+            &--main{
+                font-size: $fs-3xl;
+            }
+        }
+
+        &__section {
+            gap: $space-xs;
+        }
+    }
+
+    ul {
+        padding-left: $space-md;
+    }
+}
+
+@media (max-width: $mobileScreen) {
+    .infolegale {
+        &__title {
+            font-size: $fs-xl;
+            
+            &--main{
+                font-size: $fs-3xl;
+            }
+        }
+
+        &__subtitle {
+            font-size: $fs-xs;
+        }
     }
 }

@@ -1,7 +1,6 @@
 import LinkedinIcon from '../Icon/linkedin-icon'
 import GithubIcon from '../Icon/github-icon'
 import MailIcon from '../Icon/mail-icon'
-import ArrowUpIcon from '../Icon/arrowup-icon'
 import { Link } from 'react-router-dom'
 
 export default function Footer() {
@@ -36,7 +35,7 @@ export default function Footer() {
              Infos légales
           </Link>
           <a href="#" className="footer__nav-link">
-            Haut de page <ArrowUpIcon />
+            Haut de page
           </a>
         </div>
       </footer>

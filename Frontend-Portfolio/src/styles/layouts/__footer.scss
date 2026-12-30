@@ -88,3 +88,14 @@
     }
   }
 }
+
+@media (max-width: $mobileScreen) {
+  .footer {
+    &__nav {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+}
