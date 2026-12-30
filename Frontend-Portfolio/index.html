@@ -14,7 +14,7 @@
         script-src 'self';
         worker-src 'self' blob:;
         style-src 'self' 'unsafe-inline';
-        font-src 'self';
+        font-src 'self' data:;
         img-src 'self' data: https:;
         connect-src 'self' %VITE_API_URL% https://api.nolhandev.fr https://api.github.com;
         base-uri 'self';
