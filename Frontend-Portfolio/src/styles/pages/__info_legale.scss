@@ -96,6 +96,10 @@
             }
         }
 
+        &__subtitle {
+            margin: 0;
+        }
+
         &__section {
             gap: $space-xs;
         }
@@ -110,7 +114,7 @@
     .infolegale {
         &__title {
             font-size: $fs-xl;
-            
+
             &--main{
                 font-size: $fs-3xl;
             }
