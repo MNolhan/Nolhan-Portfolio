@@ -44,7 +44,7 @@ export default function InfoLegale() {
                         </div>
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Qui y a accès</h2>
-                            <p className="infolegale__text">Moi, Railway (hébergement) et Resend (envoi des emails). Google Fonts (polices) et GitHub (infos des projets) reçoivent aussi votre adresse IP quand la page se charge. Ces services sont américains : des données peuvent donc sortir de l'Union européenne.</p>
+                            <p className="infolegale__text">Moi, Railway (hébergement) et Resend (envoi des emails). GitHub (infos des projets) reçoit aussi votre adresse IP quand la page se charge. Ces services sont américains : des données peuvent donc sortir de l'Union européenne.</p>
                         </div>
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Cookies</h2>

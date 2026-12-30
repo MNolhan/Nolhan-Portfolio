@@ -12,6 +12,8 @@
     "preview": "vite preview --port $PORT --host 0.0.0.0"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource/instrument-serif": "^6.0.0",
     "canvas-confetti": "^1.9.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
