@@ -2,15 +2,18 @@ import LinkedinIcon from '../Icon/linkedin-icon'
 import GithubIcon from '../Icon/github-icon'
 import MailIcon from '../Icon/mail-icon'
 import ArrowUpIcon from '../Icon/arrowup-icon'
+import { Link } from 'react-router-dom'
 
 export default function Footer() {
   return (
     <div className="footercontainer">
       <footer className="footer" id="footer">
         <div className="footer__credit">
-          <span className="footer__credit-text">Nolhan</span>
-          <span className="footer__credit-accent">Dev</span>
-          <span className="footer__credit-text">. - © 2026</span>
+          <div className="footer__credit-logo">
+            <span className="footer__credit-text">Nolhan</span>
+            <span className="footer__credit-accent">Dev</span>
+            <span className="footer__credit-text">. - © 2026</span>
+          </div>
         </div>
 
         <div className="footer__social">
@@ -29,6 +32,9 @@ export default function Footer() {
         </div>
 
         <div className="footer__nav">
+          <Link to="/info-legale" className="footer__nav-link">
+             Infos légales
+          </Link>
           <a href="#" className="footer__nav-link">
             Haut de page <ArrowUpIcon />
           </a>
