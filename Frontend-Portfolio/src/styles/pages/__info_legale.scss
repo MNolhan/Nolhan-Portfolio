@@ -34,7 +34,6 @@
     &__subtitle {
         font-size: $fs-md;
         color: $textColor-dim;
-        margin-bottom: $space-2xl;
         margin: 0 0 $space-sm 0;
     }
 
@@ -42,6 +41,7 @@
         font-size: $fs-md;
         color: $textColor-dim;
         margin: 0;
+        line-height: $lh-base;
 
         &-accent{
             color: $textred-soft;
@@ -89,8 +89,6 @@
 @media (max-width: $tabletScreen) {
     .infolegale {
         &__title {
-            font-size: $fs-2xl;
-
             &--main{
                 font-size: $fs-3xl;
             }

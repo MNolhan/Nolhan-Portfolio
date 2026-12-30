@@ -84,6 +84,10 @@ $container-wide: 1560px;
       @extend %container-base;
       padding: $space-xl $space-7xl $space-2xl;
 
+      @media (max-width: $LaptopScreen) {
+        padding: $space-lg $space-2xl $space-lg;
+      }
+
       @media (max-width: $tabletScreen) {
         padding: $space-lg 0 $space-lg;
       }
