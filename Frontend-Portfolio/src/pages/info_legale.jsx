@@ -13,7 +13,7 @@ export default function InfoLegale() {
                     <div className="infolegale__content">
                         <div className="infolegale__section">
                             <h1 className="infolegale__title infolegale__title--main">Informations <span className="infolegale__title-accent">légales</span></h1>
-                            <h3 className="infolegale__subtitle">Mis à jour le 30 décembre 2026</h3>
+                            <p className="infolegale__subtitle">Mis à jour le 30 décembre 2026</p>
                         </div>
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Éditeur</h2>
@@ -23,7 +23,7 @@ export default function InfoLegale() {
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Hébergeur</h2>
                             <p className="infolegale__text">Railway Corporation, 548 Market St Suite 68956, San Francisco, CA 94104, États-Unis.</p>
-                            <p className="infolegale__text">Team@railway.com, +1 (415) 707-7675</p>
+                            <p className="infolegale__text">team@railway.com, +1 (415) 707-7675</p>
                         </div>
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Contenu du site</h2>
