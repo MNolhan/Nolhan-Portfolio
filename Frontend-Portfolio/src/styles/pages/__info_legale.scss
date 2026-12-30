@@ -103,10 +103,10 @@
         &__section {
             gap: $space-xs;
         }
-    }
 
-    ul {
-        padding-left: $space-md;
+        &__list {
+            padding-left: $space-md;
+        }
     }
 }
 

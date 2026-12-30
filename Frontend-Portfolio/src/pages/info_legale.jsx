@@ -18,7 +18,7 @@ export default function InfoLegale() {
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Éditeur</h2>
                             <p className="infolegale__text">Ce site est édité et publié par Nolhan Marteau.</p>
-                            <p className="infolegale__text">Contact : <span className="infolegale__text-accent">contact@nolhandev.fr</span></p>
+                            <p className="infolegale__text">Contact : <a href="mailto:contact@nolhandev.fr" className="infolegale__text-accent">contact@nolhandev.fr</a></p>
                         </div>
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Hébergeur</h2>
@@ -27,7 +27,7 @@ export default function InfoLegale() {
                         </div>
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Contenu du site</h2>
-                            <p className="infolegale__text">Les textes et images m'appartiennent, sauf mention contraire. Le code est sous licence MIT sur <span className="infolegale__text-accent">Github</span></p>
+                            <p className="infolegale__text">Les textes et images m'appartiennent, sauf mention contraire. Le code est sous licence MIT sur <a href="https://github.com/MNolhan/Nolhan-Portfolio" className="infolegale__text-accent">Github</a>.</p>
                         </div>
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Données collectées</h2>
@@ -52,7 +52,7 @@ export default function InfoLegale() {
                         </div>
                         <div className="infolegale__section">
                             <h2 className="infolegale__title">Vos droits</h2>
-                            <p className="infolegale__text">Vous pouvez demander l'accès, la correction, l'effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur utilisation, en écrivant à <span className="infolegale__text-accent">contact@nolhandev.fr</span>. Vous pouvez aussi supprimer votre compte depuis le menu du site. En cas de problème, vous pouvez saisir la <span className="infolegale__text-accent">CNIL</span>.</p>
+                            <p className="infolegale__text">Vous pouvez demander l'accès, la correction, l'effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur utilisation, en écrivant à <a href="mailto:contact@nolhandev.fr" className="infolegale__text-accent">contact@nolhandev.fr</a>. Vous pouvez aussi supprimer votre compte depuis le menu du site. En cas de problème, vous pouvez saisir la <a href="https://www.cnil.fr/" className="infolegale__text-accent">CNIL</a>.</p>
                         </div>
                     </div>
                 </div>
