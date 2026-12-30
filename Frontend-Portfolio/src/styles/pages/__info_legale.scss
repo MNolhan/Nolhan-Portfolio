@@ -1,0 +1,56 @@
+@use '../abstracts/_variables' as *;
+
+.infolegale {
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: $space-2xl;
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: $space-sm;
+    }
+
+    &__title {
+        font-size: $fs-2xl;
+        color: $textColor;
+        margin: 0;
+
+        &--main{
+            font-size: $fs-7xl;
+            color: $textColor;
+        }
+
+        &-accent {
+            color: $textred-soft;
+            font-family: $font-family-secondary;
+            font-style: italic;
+            font-weight: $fw-regular;
+        }
+    }
+
+    &__subtitle {
+        font-size: $fs-md;
+        color: $textColor-dim;
+        margin-bottom: $space-2xl;
+        margin: 0 0 $space-sm 0;
+    }
+
+    &__text {
+        font-size: $fs-md;
+        color: $textColor-dim;
+        margin: 0;
+
+        &-accent{
+            color: $textred-soft;
+            text-decoration: underline;
+        }
+    }
+
+    &__list {
+        margin: 0;
+    }
+}

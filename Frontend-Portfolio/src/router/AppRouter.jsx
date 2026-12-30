@@ -20,6 +20,7 @@ import Profil from '../pages/profil'
 import ProjectsCreate from '../pages/projects_create'
 import ProjectsEdit from '../pages/projects_edit'
 import ScrollToTop from '../components/ui/scrolltotop'
+import InfoLegale from '../pages/info_legale'
 
 import PublicOnlyRoute from '../components/routing/PublicOnlyRoute'
 import AdminOnlyRoute from '../components/routing/AdminOnlyRoute'
@@ -106,6 +107,16 @@ export default function AppRouter() {
               <Footer />
             </AdminOnlyRoute>
           }
+        />
+
+        <Route 
+          path="/info-legale" 
+          element={
+            <>
+              <InfoLegale />
+              <Footer />
+            </>
+          } 
         />
 
       </Routes>
