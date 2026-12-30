@@ -1,4 +1,4 @@
-import AppRouterV2 from './v2/router/AppRouter'
+import AppRouterV2 from './router/AppRouter'
 
 function App() {
   return <AppRouterV2 />

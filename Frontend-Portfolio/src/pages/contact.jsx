@@ -2,7 +2,7 @@ import CardContact from '../components/ui/card_contact'
 import { CopyIcon } from '../components/Icon/copy-icon'
 import ArrowRightIcon from '../components/Icon/arrowright-icon'
 import DownloadIcon from '../components/Icon/download-icon'
-import CV from '../../assets/CV.pdf'
+import CV from '../assets/CV.pdf'
 import Bouton from '../components/ui/bouton'
 import { useState } from 'react'
 
