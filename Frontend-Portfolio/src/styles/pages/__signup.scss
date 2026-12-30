@@ -23,7 +23,7 @@
 
   &__logo {
     font-size: $fs-xl;
-    margin: $space-md;
+    margin: $space-xs;
 
     &-accent {
       color: $textred;
@@ -129,6 +129,12 @@
     &-accent {
       color: $textred-soft;
     }
+  }
+
+  &__legal {
+    font-size: $fs-sm;
+    font-weight: $fw-regular;
+    color: $textred-soft;
   }
 }
 

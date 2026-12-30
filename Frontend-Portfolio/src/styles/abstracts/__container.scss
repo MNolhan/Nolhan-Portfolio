@@ -70,7 +70,7 @@ $container-wide: 1560px;
 
   &-page {
     @extend %container-base;
-    padding: $space-xl $space-2xl;
+    padding: $space-xl $space-2xl $space-2xl;
 
     @media (max-width: $tabletScreen) {
       padding: $space-lg 0 $space-lg;
@@ -78,6 +78,23 @@ $container-wide: 1560px;
 
     @media (max-width: $mobileScreen) {
       padding: $space-xs 0 $space-md;
+    }
+
+    &--infolegale{
+      @extend %container-base;
+      padding: $space-xl $space-7xl $space-2xl;
+
+      @media (max-width: $LaptopScreen) {
+        padding: $space-lg $space-2xl $space-lg;
+      }
+
+      @media (max-width: $tabletScreen) {
+        padding: $space-lg 0 $space-lg;
+      }
+
+      @media (max-width: $mobileScreen) {
+        padding: $space-xs 0 $space-md;
+      }
     }
 
     &--auth {
@@ -116,7 +133,8 @@ $container-wide: 1560px;
 
 .authcontainer,
 .detailsprojectcontainer,
-.admincontainer {
+.admincontainer,
+.infolegalecontainer {
   width: 100%;
   max-width: 1875px;
   margin-inline: auto;

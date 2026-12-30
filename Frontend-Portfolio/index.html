@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0c" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/logo-nolhandev.svg" />
     <link rel="canonical" href="https://www.nolhandev.fr/" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -13,8 +13,8 @@
         default-src 'self';
         script-src 'self';
         worker-src 'self' blob:;
-        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-        font-src 'self' https://fonts.gstatic.com;
+        style-src 'self' 'unsafe-inline';
+        font-src 'self' data:;
         img-src 'self' data: https:;
         connect-src 'self' %VITE_API_URL% https://api.nolhandev.fr https://api.github.com;
         base-uri 'self';

@@ -1,8 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './v2/styles/main.scss'
+import './styles/main.scss'
 import App from './App.jsx'
-import { AuthProvider } from './v2/context/AuthContext.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
+
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

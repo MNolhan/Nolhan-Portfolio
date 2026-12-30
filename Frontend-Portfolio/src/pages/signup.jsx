@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import HeaderBack from '../components/layouts/headerback'
 import confetti from 'canvas-confetti'
 import Bouton from '../components/ui/bouton.jsx'
@@ -175,12 +175,15 @@ export default function Signup() {
               {message && <p className={`signup__message signup__message--${messageType}`}>{message}</p>}
               
               <p className="signup__switch">
-                {' '}
                 Déjà un compte ?{' '}
                 <a className="signup__switch-accent" href="/login">
                   Se connecter
                 </a>
               </p>
+
+              <Link className="signup__legal" to="/info-legale">
+                Voir les infos légales
+              </Link>
             </div>
           </div>
         </div>

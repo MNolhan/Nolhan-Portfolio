@@ -2,8 +2,8 @@ import Bouton from '../components/ui/bouton'
 import DownloadIcon from '../components/Icon/download-icon'
 import ArrowRightIcon from '../components/Icon/arrowright-icon'
 import ArrowDownIcon from '../components/Icon/arrowdown-icon'
-import Me from '../../assets/NolhanPortfolioPDP.webp'
-import CV from '../../assets/CV.pdf'
+import Me from '../assets/NolhanPortfolioPDP.webp'
+import CV from '../assets/CV.pdf'
 
 export default function Home() {
   const date = new Date().getHours()
