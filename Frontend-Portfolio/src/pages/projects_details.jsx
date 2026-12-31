@@ -128,12 +128,17 @@ export default function ProjectDetails() {
           {project && (
             <div className="project-details__content">
 
-              {isAdmin && (
-                <div className="project-details__admin">
-                  <Link to={`/projects/${project.id}/edit`} className="project-details__admin-button project-details__update"><UpdateIcon /> Mettre à jour</Link>
-                  <button command="show-modal" commandfor="delete-dialog" className="project-details__admin-button project-details__delete"><TrashIcon /> Supprimer</button>
-                </div>
-              )}
+              <div className="project-details__header">
+                <h1 className="project-details__title">
+                  {project.name}{' '}
+                </h1>
+                {isAdmin && (
+                  <div className="project-details__admin">
+                    <Link to={`/projects/${project.id}/edit`} className="project-details__admin-button project-details__update"><UpdateIcon /></Link>
+                    <button command="show-modal" commandfor="delete-dialog" className="project-details__admin-button project-details__delete"><TrashIcon /></button>
+                  </div>
+                )}
+              </div>
 
               <dialog ref={dialogRef} className="project-details__dialog" id="delete-dialog">
                   <div className="project-details__dialog-icon"><TrashIcon /></div>
@@ -153,13 +158,6 @@ export default function ProjectDetails() {
                     </p>
                   )}
               </dialog>
-
-              <h1 className="project-details__title">
-                {project.name}{' '}
-                <span className="project-details__title-accent">
-                  - {project.type}
-                </span>
-              </h1>
 
               <p className="project-details__description">
                 {project.description}
