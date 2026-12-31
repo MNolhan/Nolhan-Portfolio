@@ -120,7 +120,6 @@ hr {
     align-items: center;
     justify-content: flex-start;
     gap: $space-md;
-    margin: 0 0 $space-sm;
     flex-wrap: wrap;
 
     &-button {
@@ -168,6 +167,14 @@ hr {
     flex-wrap: wrap;
   }
 
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-md;
+    flex-wrap: wrap;
+  }
+
   &__title {
     margin: 0;
     padding: 0;
@@ -175,13 +182,6 @@ hr {
     font-weight: $fw-extrabold;
     color: $textColor;
     line-height: $lh-snug;
-
-    &-accent {
-      font-family: $font-family-secondary;
-      font-style: italic;
-      color: $textred-soft;
-      font-weight: $fw-regular;
-    }
   }
 
   &__description {
